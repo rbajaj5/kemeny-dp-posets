@@ -333,21 +333,49 @@ efficient approximation and utility analysis remain open.
 
 ## 5. Exact smooth sensitivity of the scalar optimal score
 
-For the scalar `OPT`, the code computes
+**Proved.** For any finite profile, including ties and the empty profile,
+under add/remove adjacency and for positive beta,
 
 ```text
 SS_beta(x) = max_y LS_OPT(y) exp(-beta d_H(x,y))
+           = max(LS_OPT(x), D exp(-beta)).
 ```
 
-by complete Hasse-shell search. The search is exact when it stops: after shell
-`k`, every unseen contribution is at most
+**Proof.** Every term away from the input is at most `D exp(-beta)`.
+Choose any optimum `s` and add it to the profile. The optimal cost stays
+unchanged. Adding the reverse of `s` next adds exactly `D` to every
+original cost, since the two new ballots disagree on every pair. Thus
+the first neighbor has local sensitivity `D`, proving equality.
+
+### Computing all one-ballot changes
+
+Write `A(r)` for the increase after adding `r`. By section 2 and the
+identity `d(r,s) + d(reverse(r),s) = D`,
 
 ```text
-D exp(-beta (k+1))
+A(r) = min_s [g_x(s) + d(r,s)]
+OPT(x) - OPT(x - e_r) = D - A(reverse(r))   whenever x_r > 0.
 ```
 
-because `D` is the global sensitivity. Once this tail is no larger than the
-best observed contribution, no unseen profile can improve the maximum.
+The adjacent-swap graph on rankings has shortest-path metric equal to
+Kendall distance. Each swap changes one pair, and sorting toward the
+target swaps each inverted pair once. Give each vertex `s` the initial
+label `g_x(s)`. Propagating these labels along unit edges in increasing
+distance order finds the minimum over all starting vertices of initial
+label plus path length, precisely `A(r)`. A zero-gap source reaches every
+vertex within `D` steps, so capping initial labels at `D` is safe.
+The code processes integer labels in buckets and ignores superseded entries.
+
+[`exact_score_sensitivity`](../src/kemeny_dp/sensitivity.py) computes all
+scores from pair counts and returns a maximizing addition and a maximizing
+valid removal. For `n` ballots, computing pair counts and scores costs
+`O((n + m!) m²)` time. Each of the `m!` rankings has `m-1` neighbors,
+with `O(m)` tuple work per edge under standard hash-table assumptions.
+Total space is `O(n m + m m!)`, including normalized ballots. The function
+requires a nonempty sequence to infer the candidates. The existing
+`SensitivityAnalyzer` accepts a specified space and handles empty profiles.
+
+### Scalar release
 
 `release_optimum_score` then instantiates the one-dimensional Laplace
 calibration from Nissim, Raskhodnikova, and Smith (2007):
@@ -358,7 +386,10 @@ beta  = epsilon / (2 log(2/delta))
 release = OPT(x) + SS_beta(x)/alpha * Laplace(1).
 ```
 
-This mechanism releases the **optimal score**, not an optimal ranking.
+Only `released_value` models the noisy score. The returned simulation
+record also contains `exact_value` and data-dependent diagnostics.
+The [game note](ADVERSARIAL_BALLOTS.md) applies the same reversal identity
+to deterministic, random and adaptive ballot additions.
 
 ## 6. Where the 2026 three-voter hardness result enters
 

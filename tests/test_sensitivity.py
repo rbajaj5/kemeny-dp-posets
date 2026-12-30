@@ -2,7 +2,7 @@ import math
 import unittest
 
 from kemeny_dp.core import KemenyAnalyzer, RankingSpace
-from kemeny_dp.poset import children, profiles_of_size
+from kemeny_dp.poset import children, neighbors, profiles_of_size
 from kemeny_dp.sensitivity import SensitivityAnalyzer
 
 
@@ -62,18 +62,37 @@ class SensitivityTests(unittest.TestCase):
                     self.assertLessEqual(child_bound, math.exp(beta) * bound + 1e-12)
 
     def test_exact_scalar_smooth_sensitivity(self):
-        profile = self.space.profile_from_ballots([(0, 1, 2)] * 3)
-        beta = 0.8
-        result = (
-            self.sensitivity.exact_smooth_sensitivity_optimum_value(
-                profile, beta
-            )
-        )
-        self.assertGreaterEqual(
-            result.value,
-            self.sensitivity.local_sensitivity_optimum_value(profile),
-        )
-        self.assertLessEqual(result.unseen_tail_bound, result.value)
+        local = self.sensitivity.local_sensitivity_optimum_value
+        smooth = self.sensitivity.exact_smooth_sensitivity_optimum_value
+        for size in range(5):
+            for profile in profiles_of_size(self.space, size):
+                # Check a literal neighbor attaining the global bound.
+                winner = self.kemeny.selected_optimum(profile)
+                witness = children(profile)[self.space.rankings.index(winner)]
+                self.assertEqual(local(witness), self.space.diameter)
+                next_max = max(local(q) for q in neighbors(profile))
+                for beta in (0.1, 0.7, 1.2, 4.2):
+                    result = smooth(profile, beta)
+                    tail = next_max * math.exp(-beta)
+                    self.assertAlmostEqual(result.value, max(local(profile), tail))
+                    self.assertEqual(result.explored_radius, int(tail > local(profile)))
+                    self.assertEqual(result.profiles_examined, 1)
+                    self.assertLessEqual(result.unseen_tail_bound, result.value)
+
+    def test_smooth_radius_limit_and_beta_validation(self):
+        empty = self.space.empty_profile()
+        smooth = self.sensitivity.exact_smooth_sensitivity_optimum_value
+        with self.assertRaises(RuntimeError):
+            smooth(empty, 0.5, max_radius=0)
+        self.assertEqual(smooth(empty, 0.5, max_radius=1).explored_radius, 1)
+        self.assertEqual(smooth(children(empty)[0], 0.5, max_radius=0).value, 3)
+        for beta in (0, -0.5, math.nan, math.inf):
+            with self.assertRaises(ValueError):
+                smooth(empty, beta)
+
+    def test_integer_radius_beyond_float_precision(self):
+        analyzer = SensitivityAnalyzer(KemenyAnalyzer(RankingSpace.create(2)))
+        self.assertEqual(analyzer.uniqueness_radius((2**53 + 1, 0)), 2**53 + 1)
 
     def test_four_candidate_unanimous_radius(self):
         space = RankingSpace.create(4)

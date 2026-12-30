@@ -1,5 +1,25 @@
 # Changelog
 
+## 0.10.0 - 2026-12-30
+
+- Derived the exact smooth sensitivity of the scalar Kemeny score from one
+  maximizing neighbor. Replaced the search over profiles with this formula.
+- Added an adjacent-swap algorithm for one-ballot changes and their witnesses
+  that avoids the all-pairs ranking distance table.
+- Added replayable adversarial ballot games with restricted menus, fair
+  random turns and exact rational payoffs. Proved the alternating score
+  formula and a turn-count criterion for loss of a unique ranking.
+- Matched backward induction in 1,045 score checks and 1,260 checks of
+  deterministic and fair-turn uniqueness. Compared three turn laws on a
+  five-ballot example.
+- Exported the stability certificate and solver. Reused pair counts across
+  both subset passes and rejected ballots with no candidates.
+- Fixed rounding of large integer radii and exponential weights, checked
+  for finite privacy parameters and avoided overflow for tiny positive delta.
+  Documented the exact score in simulation records.
+- Reorganized the introduction around runnable examples and consolidated
+  the research policy in RESEARCH_PHILOSOPHY.md.
+
 ## 0.9.0 - 2026-07-30
 
 - Implemented independent columns uniform on the sphere via normalized
@@ -91,11 +111,6 @@
 
 ## 0.4.1 - 2026-07-30
 
-- Added a source-checked research-policy note for Tagore's untitled section 26
-  of *The Fugitive-III*, often circulated as "A Wrong Man in Workers'
-  Paradise."
-- Corrected the supplied transcript's bibliographic ambiguity: the underlying
-  English work is in *The Fugitive* (1921), not *Gitanjali*.
 - Distinguished non-instrumental exploration from claim certification and
   added five concrete criteria for useful automated research increments.
 - Updated the quiet-public-program core to include the exact Boolean, Y-circuit,

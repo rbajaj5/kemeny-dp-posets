@@ -11,6 +11,37 @@ Ranking = tuple[int, ...]
 Profile = tuple[int, ...]
 
 
+def _normalize_and_count_preferences(
+    ballots: Sequence[Ranking],
+) -> tuple[tuple[Ranking, ...], int, list[list[int]]]:
+    if not ballots:
+        raise ValueError("at least one ballot is required")
+    normalized = tuple(tuple(ballot) for ballot in ballots)
+    candidate_count = len(normalized[0])
+    if candidate_count == 0:
+        raise ValueError("at least one candidate is required")
+    candidates = set(range(candidate_count))
+    if any(
+        len(ballot) != candidate_count or set(ballot) != candidates
+        for ballot in normalized
+    ):
+        raise ValueError("ballots must be permutations of the same range(m)")
+
+    preference_counts = [
+        [0 for _ in range(candidate_count)]
+        for _ in range(candidate_count)
+    ]
+    for ballot in normalized:
+        positions = {
+            candidate: position for position, candidate in enumerate(ballot)
+        }
+        for first in range(candidate_count):
+            for second in range(candidate_count):
+                if positions[first] < positions[second]:
+                    preference_counts[first][second] += 1
+    return normalized, candidate_count, preference_counts
+
+
 def kendall_distance(left: Sequence[int], right: Sequence[int]) -> int:
     """Return the number of pairwise disagreements between two rankings."""
     if len(left) != len(right) or set(left) != set(right):

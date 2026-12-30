@@ -1,178 +1,148 @@
 # Kemeny DP Posets
 
-**Authors:** Ravi Andrew Bajaj and Alexander Burns
+**Ravi Andrew Bajaj and Alexander Burns** · [Paper](paper/PAPER.md) · [Proofs](notes/RESULTS.md) · [Adversarial games](notes/ADVERSARIAL_BALLOTS.md) · [Results](results/) · [Citation](CITATION.cff)
 
-An executable research note connecting three ideas:
+How many ballots would it take to change the consensus? A **Kemeny ranking**
+minimizes the total number of pairwise disagreements with the voters.
+This Python package computes that ranking, finds the smallest change that
+breaks its uniqueness, and measures how much one ballot can change its score.
 
-1. rank-profile adjacency as a covering relation in a graded multiset poset;
-2. Kemeny-optimum stability measured by distance in that Hasse graph; and
-3. local and smooth sensitivity for differentially private rank aggregation.
+The differential privacy model treats adding or removing one ballot as a
+single change. The ranking solver uses dynamic programming over candidate
+subsets to find a competitor and the ballots needed to make it catch up.
 
-The main proved observation is an exact certificate for a **unique** Kemeny
-ranking. If `sigma` is the unique optimum for profile `P`, define
+## Try five ballots
 
-```text
-gap_P(tau) = cost_P(tau) - cost_P(sigma).
+From this checkout, install with `python -m pip install -e .`. Python 3.10+
+is required. There are no third-party runtime dependencies.
+
+```python
+from kemeny_dp import exact_kemeny_stability_subset_dp, exact_kemeny_subset_dp
+
+abc, bca, cab = (0, 1, 2), (1, 2, 0), (2, 0, 1)
+votes = [abc, abc, abc, bca, cab]
+cert = exact_kemeny_stability_subset_dp(votes)
+assert cert.solution.selected_ranking == abc
+assert cert.solution.optimum_cost == 4
+assert cert.uniqueness_radius == 2
+assert cert.destabilizing_ranking == bca
+
+after = exact_kemeny_subset_dp(votes + [bca] * cert.added_witness_copies)
+assert (after.optimum_cost, after.optimum_count) == (8, 2)
 ```
 
-Under add/remove-one-ballot adjacency, the exact Hasse distance at which
-`sigma` can cease to be uniquely optimal is
+ABC wins outright. The runner-up ACB costs 7 and needs three copies to
+catch ABC. BCA costs 8, yet each new BCA ballot closes the gap by two.
+**Two BCA ballots force a tie.** The [subset DP audit](results/subset_dp_certificates.json)
+finds 84 such cases among 3,002 three-candidate profiles through eight ballots.
 
-```text
-R(P) = min_{tau != sigma} ceil(gap_P(tau) / Kendall(sigma, tau)).
+## Who gets to move?
+
+Max adds ballots to disrupt the result. Min adds ballots to defend it.
+With all rankings available, Max can break uniqueness at the end precisely
+when Max has at least `cert.uniqueness_radius` more moves than Min.
+
+For the same five votes and four additional turns, the chance that ABC
+loses its unique lead under optimal play depends on how turns are assigned.
+
+| Rule | Probability of changing players after turns 1, 2, 3 | Chance of losing the unique lead |
+|---|---|---:|
+| Strict alternation | 1, 1, 1 | 0 |
+| [Gradual shift toward random play](https://mathoverflow.net/questions/191353/algorithm-interpolating-between-alternation-and-randomness) | 1, 3/4, 2/3 | 1/6 |
+| Independent fair turns | 1/2, 1/2, 1/2 | 5/16 |
+
+Move order can change the **score** even with the same number of moves.
+Start with one ABC voter. Compare two attacks made in advance with an
+attack that can adapt to the defense.
+
+```python
+from itertools import permutations
+from kemeny_dp import solve_ballot_game
+
+menu = tuple(permutations(range(3)))
+attack, defend = ("max", menu), ("min", menu)
+start = [(0, 1, 2)]
+fixed = solve_ballot_game(start, [attack, attack, defend])
+adaptive = solve_ballot_game(start, [attack, defend, attack])
+assert (fixed.value, adaptive.value) == (4, 6)
+
+# After the opening CBA, Max can reverse any ballot Min plays.
+for reply in menu:
+    assert adaptive.after(adaptive.move).after(reply).move == reply[::-1]
 ```
 
-This turns the score-gap landscape into an instance-specific robustness
-certificate. It also yields a beta-smooth upper bound for the Kendall-metric
-local sensitivity of a deterministic Kemeny selector:
+See the [proofs and game rules](notes/ADVERSARIAL_BALLOTS.md) and the
+[complete replies](results/ballot_games.json). The solver accepts restricted
+menus, fair coin turns and a separate `break_uniqueness` objective.
 
-```text
-B_beta(P) = choose(m, 2) * exp(-beta * max(R(P) - 1, 0)).
+## Sensitivity and privacy
+
+For the scalar optimum, write `D = m(m-1)/2` for the Kendall diameter.
+A neighbor always attains the global sensitivity, giving the exact formula
+
+```math
+SS_\beta(P) = \max\{LS(P), D e^{-\beta}\}.
 ```
 
-For the empirical law `p=P/|P|`, define
+```python
+from kemeny_dp import exact_score_sensitivity
 
-```text
-mu(P) = min_{tau != sigma}
-        gap_P(tau) / (|P| Kendall(sigma,tau)).
+cycle = [(0, 1, 2), (1, 2, 0), (2, 0, 1)]
+score = exact_score_sensitivity(cycle)
+assert (score.max_addition, score.max_removal) == (1, 2)
+assert round(score.smooth_sensitivity(beta=0.1), 6) == 2.714512
 ```
 
-The repository now computes the exact zero-plus contamination breakdown under
-the standard convention `TV(p,q)=||p-q||_1/2`. It proves
+The [score solver](notes/RESULTS.md#5-exact-smooth-sensitivity-of-the-scalar-optimal-score)
+enumerates rankings and avoids a table of all pairwise distances. It still
+requires factorial space. The stability certificate uses exponential subset
+DP. The general game solver retains all reachable states for replay.
 
-```text
-R(P) = ceil(|P| mu(P))
-b_TV(p) >= mu(P)/2.
+**Privacy boundary.** Scores, strategies and certificates reveal information
+about the ballots. The [mechanisms](src/kemeny_dp/mechanisms.py) are research
+simulations with floating-point arithmetic. Only `ScalarRelease.released_value`
+models a noisy output. The full record includes the exact score.
+
+## Core results
+
+For a unique optimum `s`, write `gap(t) = cost(t) - cost(s)`. The shortest
+add/remove path to loss of uniqueness and the smooth upper bound for a
+deterministic ranking selector are
+
+```math
+R(P)=\min_{t\ne s}\left\lceil\frac{\mathrm{gap}(t)}{d_K(s,t)}\right\rceil,
+\qquad B_\beta(P)=D e^{-\beta\max(R(P)-1,0)}.
 ```
 
-When `mu(P) <= 2p(sigma)`, the second relation is an equality and
-`R(P)=ceil(2|P|b_TV(p))`. The [comparison note](notes/BREAKDOWN_COMPARISON.md)
-also identifies a factor-of-two normalization inconsistency between Equation
-(4) and Appendix C.2 of the closest ICML 2023 paper. This is a comparison of
-two distinct perturbation models, not a claim that Hasse adjacency equals TV.
+Set `R=0` on ties. For three voters and at least two candidates, the radius
+of a unique optimum is 3 under unanimity and 1 otherwise. For empirical
+laws, the [breakdown comparison](notes/BREAKDOWN_COMPARISON.md) relates the
+integer radius to the zero-plus contamination threshold under half-L1
+total variation and explains when the bound is strict.
 
-The distance-stratified subset DP computes the complete profile
-
-```text
-F_P(d) = min_{tau: Kendall(sigma, tau) = d} cost_P(tau)
-```
-
-in `O(m D 2^m)` time after transition precomputation, where
-`D = choose(m, 2)`. It returns the second-best ranking, the exact radius, and
-a constructive competitor whose repeated addition makes the selected optimum
-lose uniqueness. This avoids factorial enumeration while remaining
-exponential, as the three-voter hardness result requires.
-
-A further proved corollary is especially sharp at the Peters boundary:
-every unique, non-unanimous three-voter profile has `R(P)=1`, whereas every
-unanimous three-voter profile has `R(P)=3`. Thus computational hardness and
-cover stability separate cleanly: finding the optimum is hard in the candidate
-count even though its three-voter stability radius has only this dichotomy.
-
-The formal write-up is [`paper/PAPER.md`](paper/PAPER.md). Supporting proof
-notes, literature positioning, limits, and proposed research directions are in
-[`notes/RESULTS.md`](notes/RESULTS.md). Dedicated application notes cover the
-[`PDF's three-voter directions`](notes/THREE_VOTER_APPLICATIONS.md) and
-[`robust market design`](notes/MARKET_MICROSTRUCTURE.md). A separate
-[`Hex/Y laboratory`](notes/HEX_Y.md) formalizes the coloring Boolean lattice,
-the majority reduction, pivotality, and exact binary smooth sensitivity.
-The [`TUFT source assessment`](notes/TUFT_SOURCE_ASSESSMENT.md) records the
-strict heuristic-only boundary for the latest supplied source. This is a
-research scaffold, not a peer-reviewed novelty claim.
-
-The [`KAN/Hex assessment`](notes/KAN_HEX_ASSESSMENT.md) applies the supplied
-critical KAN survey as an evaluation guardrail: it derives and benchmarks the
-exact majority circuit instead of assuming that smooth spline models help on
-a discontinuous combinatorial target. The
-[`AI-risk governance note`](notes/AI_RISK_GOVERNANCE.md) keeps scenario
-taxonomy separate from probability claims and deployment.
-
-The [`picture-language transport audit`](notes/PICTURE_LANGUAGE.md) follows
-Jaffe and Liu's separation of language `L`, target reality `R`, and simulation
-`S`. It records exactly which Hasse, Hex, JL, and market diagrams transport
-proved statements and which remain heuristic.
-
-The [`loop-equations source assessment`](notes/LOOP_EQUATIONS_ASSESSMENT.md)
-uses Bourgade and Huang's uniqueness proof as a guardrail for local-to-global
-claims. Its executable finite analogue shows that the full upper-set
-probability hierarchy on a bounded profile poset determines a random-profile
-law exactly by Möbius inversion, while first moments do not, even on the
-three-voter layer. No random-matrix or privacy theorem is inferred.
-
-The [`Tagore source and policy note`](notes/TAGORE_USELESS_WORK.md) protects
-room for exploratory work whose use is not yet known, while keeping the
-proof-and-provenance threshold unchanged. It also identifies the supplied
-story as section 26 of *The Fugitive-III*, rather than *Gitanjali*.
-
-The [`sample-and-center audit`](notes/SAMPLE_AGGREGATE_AUDIT.md) proves the
-sharp factor-two input-center lemma, implements a linear-time exact
-two-ballot shortcut and a Borda block option, and exhaustively tests metric
-witnesses, relabeling, approximation, and invalid-remainder validation. It
-does not claim an end-to-end private mechanism.
-
-The [`OvercookedV2 benchmark assessment`](notes/OVERCOOKEDV2_BENCHMARK_ASSESSMENT.md)
-separates state-coverage failures from incompatible conventions with two
-exact finite games. The
-[`AlphaZero oracle assessment`](notes/ALPHAZERO_ORACLE_ASSESSMENT.md) adds
-generic move-level oracle metrics and an exact small-board Chomp laboratory.
-The [`PIKS assessment`](notes/PIKS_SOURCE_ASSESSMENT.md) adopts the narrower
-discipline of measuring fit and structural residual separately while
-documenting why no RKHS/PDE consistency theorem transfers here.
-
-The [`zero-mass counterexample assessment`](notes/ZERO_MASS_SOURCE_ASSESSMENT.md)
-checks Li and Xia's exact finite-stage degree normalization while leaving the
-pluripotential-theoretic limiting argument to the source. It also explains
-why plurisubharmonic functions and the zero-mass conjecture are distinct from
-the one-variable Bieberbach coefficient problem.
-
-The [`independent-column JL assessment`](notes/JL_CONSTRUCTION_ASSESSMENT.md)
-implements Li's binary-coin and spherical-column constructions, computes the
-source's explicit fixed-vector and finite-family sufficient dimensions, and
-compares both on all five-candidate ranking pairs. It makes no privacy or
-projected-Kemeny theorem claim.
-
-## What runs
-
-- exact Kemeny enumeration for small candidate sets;
-- exact subset-DP Kemeny optimization in `O(m^2 2^m)` time;
-- distance-stratified subset DP for score-gap and instability witnesses;
-- exact zero-plus standard-TV breakdown and cover-radius comparison;
-- cover-graph parents, children, distances, and finite Hasse diagrams;
-- exact local sensitivity of the optimal Kemeny score;
-- exact smooth sensitivity of that scalar score by certified shell search;
-- the uniqueness-radius formula plus exhaustive verification;
-- a global-sensitivity exponential-mechanism baseline;
-- the one-dimensional Nissim-Raskhodnikova-Smith smooth-sensitivity release
-  for the optimal score;
-- exact block Kemeny outputs and the efficient NRS center-of-attention in
-  Kendall space as a non-private sample-and-aggregate utility prototype;
-- exact attention certificates, a two-ballot Kemeny shortcut, and Borda block
-  outputs with exhaustive component audits;
-- three-voter JL, private-learning, and market-priority experiments;
-- matched binary-coin and spherical-column JL audits with explicit source
-  bounds;
-- exact triangular Y-game connectivity and majority reduction;
-- exact small-board pivotality, outcome radii, and binary smooth sensitivity;
-- exact majority-circuit size and repeated connectivity-versus-circuit timings;
-- exact upper-set transforms and Möbius inversion for laws on bounded profile
-  posets, including a three-voter first-moment counterexample;
-- exact grounded-coverage and ungrounded binary-protocol coordination games;
-- exact oracle-match, longest-chain, first-failure, and perfect-trace metrics;
-- a memoized exact Chomp Grundy oracle and exhaustive states through a
-  six-by-six bounding box;
-- exact finite-stage degree, Lelong-number, and normalized-mass scaling for
-  the supplied zero-mass counterexample source;
-- reproducible CSV/JSON experiments and SVG Hasse diagrams for both profile
-  and coloring cover relations.
-
-## Quick start
+## Reproduce the checks
 
 ```bash
-python -m pip install -e .
 python -m unittest discover -s tests -v
+python scripts/run_ballot_games.py
 python scripts/run_experiments.py
-python scripts/run_three_voter_applications.py
 python scripts/run_subset_dp_certificates.py
+```
+
+The [provenance ledger](PROVENANCE.md) separates proofs, finite computations
+and open questions. Bibliographic novelty remains unconfirmed.
+See the [literature map](notes/LITERATURE.md) and [roadmap](ROADMAP.md).
+
+<details>
+<summary>Applications and supporting experiments</summary>
+
+- [Three-voter aggregation](notes/THREE_VOTER_APPLICATIONS.md), [sample and aggregate](notes/SAMPLE_AGGREGATE_AUDIT.md), [random projections](notes/JL_CONSTRUCTION_ASSESSMENT.md) and [market design](notes/MARKET_MICROSTRUCTURE.md)
+- [Hex and Y](notes/HEX_Y.md), [majority circuits](notes/KAN_HEX_ASSESSMENT.md), [coordination](notes/OVERCOOKEDV2_BENCHMARK_ASSESSMENT.md) and [game oracles](notes/ALPHAZERO_ORACLE_ASSESSMENT.md)
+- [Profile laws](notes/LOOP_EQUATIONS_ASSESSMENT.md), [diagram interpretation](notes/PICTURE_LANGUAGE.md) and [structural residuals](notes/PIKS_SOURCE_ASSESSMENT.md)
+- [Governance](notes/AI_RISK_GOVERNANCE.md), [topology](notes/TUFT_SOURCE_ASSESSMENT.md) and [zero-mass scaling](notes/ZERO_MASS_SOURCE_ASSESSMENT.md)
+
+```bash
+python scripts/run_three_voter_applications.py
 python scripts/run_breakdown_comparison.py
 python scripts/run_sample_aggregate_audit.py
 python scripts/run_market_microstructure.py
@@ -186,24 +156,10 @@ python scripts/generate_hasse.py
 python scripts/generate_hex_hasse.py
 ```
 
-The code uses only the Python standard library.
+</details>
 
-## Research status
-
-The repository deliberately separates:
-
-- `PROVED`: statements proved in the note and checked exhaustively on small
-  instances;
-- `KNOWN`: prior results with citations;
-- `COMPUTATIONAL`: finite experiments;
-- `CONJECTURE` or `OPEN`: directions that still require proof.
-
-The closest prior robustness work is the breakdown-function analysis of
-ranking medians by Goibert et al. (ICML 2023). The repository now gives the
-exact zero-plus comparison under standard half-`L1` TV, including the
-factor-two bridge and its limits. Novelty is still unconfirmed.
-
-## Sources
+<details>
+<summary>Selected sources</summary>
 
 - [Dwork, *Differential Privacy: A Survey of Results* (2008)](https://www.microsoft.com/en-us/research/wp-content/uploads/2008/04/dwork_tamc.pdf)
 - [Nissim, Raskhodnikova, and Smith, *Smooth Sensitivity and Sampling in Private Data Analysis* (2007)](https://people.csail.mit.edu/asmith/PS/stoc321-nissim.pdf)
@@ -219,16 +175,15 @@ factor-two bridge and its limits. Novelty is still unconfirmed.
 - [Critch and Tsimerman, *A Taxonomy of Omnicidal Futures Involving Artificial Intelligence*](https://arxiv.org/abs/2507.09369)
 - [Jaffe and Liu, *A Mathematical Picture Language Program*](https://doi.org/10.1073/pnas.1710707114)
 - [Bourgade and Huang, *Loop Equations Characterize Random Matrix Statistics*](https://arxiv.org/abs/2607.07617)
-- [Tagore, *The Fugitive*, section 26 of *The Fugitive-III*](https://www.gutenberg.org/ebooks/7971)
 - [Gessler et al., *OvercookedV2: Rethinking Overcooked for Zero-Shot Coordination*](https://arxiv.org/abs/2503.17821)
 - [Kong, Ram, and Yu, *AlphaZero in Sparsely Rewarded Games: Limits and Auxiliary Supervision*](https://arxiv.org/abs/2607.08984)
 - [Bona-Pellissier et al., *PIKS: Universal Physics-Informed Kernel Methods*](https://arxiv.org/abs/2607.27062)
 - [Li and Xia, *A counterexample to the zero-mass conjecture*](https://arxiv.org/abs/2607.26549)
 - [Li, *Simple, unified analysis of Johnson-Lindenstrauss with applications*](https://arxiv.org/abs/2402.10232)
 
+</details>
+
 ## Authorship and assistance
 
-The research note is co-authored by Ravi Andrew Bajaj and Alexander Burns.
-Ravi's verified contact address is `rbajaj5@jh.edu`; no address is published
-for Alexander because one has not been verified. OpenAI Codex provided
-computational and editorial assistance and is not an author.
+See [AUTHORS.md](AUTHORS.md) for authorship, correspondence and the role
+of OpenAI Codex in computational and editorial assistance.

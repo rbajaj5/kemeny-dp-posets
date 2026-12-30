@@ -3,9 +3,11 @@
 from __future__ import annotations
 
 from dataclasses import dataclass
+from fractions import Fraction
+from math import comb
 from typing import Sequence
 
-from .core import Ranking
+from .core import Ranking, _normalize_and_count_preferences
 
 
 @dataclass(frozen=True)
@@ -34,34 +36,30 @@ class SubsetDPStabilityCertificate:
     augmented_state_count: int
     minimum_cost_by_distance: tuple[int | None, ...]
 
+    def loss_probability(
+        self, *, max_turns: int = 0, min_turns: int = 0, coin_turns: int = 0
+    ) -> Fraction:
+        """Probability of losing the unique incumbent at the end of play.
 
-def _normalize_and_count_preferences(
-    ballots: Sequence[Ranking],
-) -> tuple[tuple[Ranking, ...], int, list[list[int]]]:
-    if not ballots:
-        raise ValueError("at least one ballot is required")
-    normalized = tuple(tuple(ballot) for ballot in ballots)
-    candidate_count = len(normalized[0])
-    candidates = set(range(candidate_count))
-    if any(
-        len(ballot) != candidate_count or set(ballot) != candidates
-        for ballot in normalized
-    ):
-        raise ValueError("ballots must be permutations of the same range(m)")
-
-    preference_counts = [
-        [0 for _ in range(candidate_count)]
-        for _ in range(candidate_count)
-    ]
-    for ballot in normalized:
-        positions = {
-            candidate: position for position, candidate in enumerate(ballot)
-        }
-        for first in range(candidate_count):
-            for second in range(candidate_count):
-                if positions[first] < positions[second]:
-                    preference_counts[first][second] += 1
-    return normalized, candidate_count, preference_counts
+        All rankings must be available on every turn. Each independent
+        fair coin awards one move. Repeating the destabilizing ranking
+        against repeated incumbent ballots is optimal for every coin path.
+        See notes/ADVERSARIAL_BALLOTS.md.
+        """
+        if self.solution.optimum_count != 1:
+            raise ValueError("loss probability requires a unique initial optimum")
+        counts = (max_turns, min_turns, coin_turns)
+        if any(type(n) is not int or n < 0 for n in counts):
+            raise ValueError("turn counts must be nonnegative integers")
+        # With j coin wins the net attack is max - min + 2*j - coin_turns.
+        needed = self.uniqueness_radius - max_turns + min_turns + coin_turns
+        cutoff = (needed + 1) // 2
+        if cutoff <= 0:
+            return Fraction(1)
+        if cutoff > coin_turns:
+            return Fraction(0)
+        wins = sum(comb(coin_turns, j) for j in range(cutoff, coin_turns + 1))
+        return Fraction(wins, 1 << coin_turns)
 
 
 def exact_kemeny_subset_dp(ballots: Sequence[Ranking]) -> SubsetDPResult:
@@ -75,8 +73,14 @@ def exact_kemeny_subset_dp(ballots: Sequence[Ranking]) -> SubsetDPResult:
         _normalize_and_count_preferences(ballots)
     )
 
+    return _solve_subset_dp(len(normalized), candidate_count, preference_counts)
+
+
+def _solve_subset_dp(
+    ballot_count: int, candidate_count: int, preference_counts: list[list[int]]
+) -> SubsetDPResult:
     state_count = 1 << candidate_count
-    infinity = candidate_count * candidate_count * len(normalized) + 1
+    infinity = candidate_count * candidate_count * ballot_count + 1
     costs = [infinity] * state_count
     optimum_counts = [0] * state_count
     selected: list[Ranking | None] = [None] * state_count
@@ -151,7 +155,7 @@ def exact_kemeny_stability_subset_dp(
     )
     if candidate_count < 2:
         raise ValueError("a stability certificate needs at least two candidates")
-    solution = exact_kemeny_subset_dp(normalized)
+    solution = _solve_subset_dp(len(normalized), candidate_count, preference_counts)
     optimum = solution.selected_ranking
     optimum_positions = {
         candidate: position for position, candidate in enumerate(optimum)

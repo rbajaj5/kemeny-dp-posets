@@ -20,6 +20,9 @@ item. Git history supplies the exact timestamps.
 | P12 | An input-restricted center containing a target number of metric points has optimum radius between one and two times the unrestricted optimum; the factor two is sharp in Kendall space. | PROVED; STANDARD METRIC LEMMA | 0.7.0 | Nissim-Raskhodnikova-Smith center-of-attention construction. |
 | P13 | Returning either input ballot is an exact two-ballot Kemeny solution by triangle inequality. | PROVED; STANDARD METRIC FACT | 0.7.0 | Metric 1-median and Kemeny aggregation basics. |
 | P14 | In the two-convention ungrounded binary protocol game, paired accuracy is one, crossed accuracy is zero, every fixed decoder averages one half, and one labeled interaction identifies the convention. | PROVED FINITE TOY MODEL; NO KEMENY/DP CLAIM | 0.8.0 | OvercookedV2 grounded communication and test-time protocol motivation. |
+| P15 | Scalar smooth sensitivity equals the larger of local sensitivity and `D exp(-beta)` for unrestricted add/remove adjacency. | PROVED | 0.10.0 | Nissim et al. smooth sensitivity and the reversal identity in [Proposition 5.1](paper/PAPER.md#7-exact-scalar-smooth-sensitivity). |
+| P16 | With unrestricted alternating additions, Max starts with a worst addition and can reverse each subsequent Min move to attain the score value. | PROVED, NOVELTY UNCONFIRMED | 0.10.0 | [Alternation and sequential voting](notes/LITERATURE.md#alternation-and-sequential-voting). |
+| P17 | The terminal loss of a unique incumbent under optimal unrestricted play occurs exactly when Max's excess turn count reaches the initial radius. This holds for each realized schedule. | PROVED, NOVELTY UNCONFIRMED | 0.10.0 | [Game proof](notes/ADVERSARIAL_BALLOTS.md#protecting-a-unique-ranking) using P3. |
 | K1 | The three-cell majority reduction preserves the unique Y-game winner. | KNOWN; IMPLEMENTED | 0.3.0 | Karlin and Peres, *Game Theory, Alive*. |
 | K2 | In finite Chomp, Sprague-Grundy recursion labels a winning move exactly by transition to Grundy zero. | KNOWN; IMPLEMENTED | 0.8.0 | Standard Sprague-Grundy theory; Kong-Ram-Yu oracle evaluation. |
 | K3 | In Li-Xia's finite stages, `degree(H_j)=4^j`, scale `2^-j`, normalized two-dimensional Monge-Ampere mass one, and Lelong number `2^-j`. | KNOWN SOURCE FORMULAS; IMPLEMENTED | 0.8.1 | Li-Xia Proposition 3.2. |
@@ -37,10 +40,12 @@ item. Git history supplies the exact timestamps.
 | C11 | Exact Chomp evaluation covers 923 states in a six-by-six box, including 875 labeled winning states, plus 25 full-game starts; the oracle is exact everywhere and the largest-bite negative control matches `2/175` sampled labeled states. | EXACT COMPUTATIONAL; NO ALPHAZERO CLAIM | 0.8.0 | Kong-Ram-Yu trace and sampled-state oracle metrics. |
 | C12 | Exact rational arithmetic verifies K3 through stage 20: mass remains one, Lelong numbers strictly decrease, and the mass-to-Lelong ratio reaches `2^20`. | EXACT ARITHMETIC AUDIT; NO ANALYTIC-LIMIT CLAIM | 0.8.1 | Finite-stage mechanism in Li-Xia. |
 | C13 | Matched seeded trials compare binary-coin and spherical-column projections on all 7,140 five-candidate ranking pairs; the explicit 1,476 fixed-vector and 5,025 all-pair sufficient dimensions exceed ambient dimension 10. | MONTE CARLO + EXACT BOUND EVALUATION; NO PRIVACY/ARGMIN CLAIM | 0.9.0 | Li Proposition 8 and finite-family union bound. |
+| C14 | All 1,045 score, 630 deterministic loss and 630 fair-turn loss comparisons match full backward induction. | EXACT COMPUTATIONAL | 0.10.0 | [Recorded game audit](results/ballot_games.json) of P16 and P17. |
+| C15 | For the five-ballot example and four turns, loss probabilities are 0, 1/6 and 5/16 under strict alternation, gradual switching and independent fair turns. | EXACT COMPUTATIONAL | 0.10.0 | [2014 switching rule](https://mathoverflow.net/questions/191353/algorithm-interpolating-between-alternation-and-randomness) and [2015 motivation](https://rabajaj.wordpress.com/2015/05/05/discrete-stochastic-processes-2-potential-theory/). The voting calculation is derived here. |
 | A1 | Kemeny aggregation could combine stakeholder rankings of high-level risk-mitigation priorities. | OPEN APPLICATION; NO PROBABILITY OR POLICY CLAIM | 0.3.0 | Critch-Tsimerman scenario taxonomy; social-choice caveats. |
 | A2 | Language/reality/simulation ledger for every cross-domain diagram. | METHODOLOGICAL AUDIT; NO NEW DOMAIN THEOREM | 0.3.0 | Jaffe-Liu picture-language program. |
 | A3 | Loop-equation proof audit separating identities, error control, and branch selection; no random-matrix theorem is transported to Kemeny or privacy. | METHODOLOGICAL AUDIT | 0.4.0 | Bourgade-Huang characterization theorems. |
-| A4 | Non-instrumental exploration is permitted, but certification still requires correct sources, defined maps, evidence, and status labels. | RESEARCH POLICY; NO MATHEMATICAL CLAIM | 0.4.1 | Tagore, *The Fugitive-III*, section 26. |
+| A4 | Exploratory work may precede an application. Claims require definitions, sources, evidence, and status labels. | RESEARCH POLICY | 0.4.1 | [Exploration and evidence](RESEARCH_PHILOSOPHY.md#exploration-and-evidence). |
 | A5 | State coverage, convention compatibility, oracle consistency, and aggregate outcome are reported as distinct benchmark properties. | METHODOLOGICAL AUDIT | 0.8.0 | Gessler et al.; Kong, Ram, and Yu. |
 | A6 | Value fit and structural residual should be measured separately, but PIKS's RKHS/PDE consistency theorem does not transfer to finite ranking transitivity. | METHODOLOGICAL AUDIT; NO TRANSPORTED THEOREM | 0.8.0 | Bona-Pellissier et al. |
 | A7 | A one-sided lower bound from a coarse local invariant is not treated as reversible without additional structure; the Li-Xia theorem is recorded without transport to Kemeny or privacy. | METHODOLOGICAL AUDIT | 0.8.1 | Li-Xia zero-mass counterexample; strictness in P11. |
@@ -54,6 +59,9 @@ item. Git history supplies the exact timestamps.
   checking by landing in an incomplete discarded block.
 - Version 0.8.0 tightened oracle-flag validation so integer `1` is not
   silently accepted as a Boolean annotation.
+- Version 0.10.0 keeps radius ceilings and score differences in integer
+  arithmetic before any floating-point conversion. The previous calculation
+  could lose a one-vote gap above the binary64 precision limit.
 
 ## Authorship
 

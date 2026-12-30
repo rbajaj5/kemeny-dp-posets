@@ -1,0 +1,159 @@
+{
+  "candidates": 3,
+  "initial_ballots": [
+    1,
+    2,
+    3,
+    4
+  ],
+  "profiles": 209,
+  "unique_initial_optima": 126,
+  "turn_counts": [
+    0,
+    1,
+    2,
+    3,
+    4
+  ],
+  "score_formula_matches": 1045,
+  "uniqueness_formula_matches": 630,
+  "random_turn_formula_matches": 630,
+  "random_turn_example": {
+    "initial_ballots": [
+      [
+        0,
+        1,
+        2
+      ],
+      [
+        0,
+        1,
+        2
+      ],
+      [
+        0,
+        1,
+        2
+      ],
+      [
+        1,
+        2,
+        0
+      ],
+      [
+        2,
+        0,
+        1
+      ]
+    ],
+    "fair_turns": 4,
+    "loss_probability": "5/16",
+    "interpolated_switches": [
+      "1",
+      "3/4",
+      "2/3"
+    ],
+    "interpolated_balance": {
+      "-2": "1/6",
+      "0": "2/3",
+      "2": "1/6"
+    },
+    "interpolated_loss_probability": "1/6"
+  },
+  "example": {
+    "initial_ballots": [
+      [
+        0,
+        1,
+        2
+      ]
+    ],
+    "max_max_min": 4,
+    "max_min_max": 6,
+    "adaptive_opening": [
+      2,
+      1,
+      0
+    ],
+    "adaptive_replies": [
+      {
+        "defender": [
+          0,
+          1,
+          2
+        ],
+        "attacker_reply": [
+          2,
+          1,
+          0
+        ],
+        "final_cost": 6
+      },
+      {
+        "defender": [
+          0,
+          2,
+          1
+        ],
+        "attacker_reply": [
+          1,
+          2,
+          0
+        ],
+        "final_cost": 6
+      },
+      {
+        "defender": [
+          1,
+          0,
+          2
+        ],
+        "attacker_reply": [
+          2,
+          0,
+          1
+        ],
+        "final_cost": 6
+      },
+      {
+        "defender": [
+          1,
+          2,
+          0
+        ],
+        "attacker_reply": [
+          0,
+          2,
+          1
+        ],
+        "final_cost": 6
+      },
+      {
+        "defender": [
+          2,
+          0,
+          1
+        ],
+        "attacker_reply": [
+          1,
+          0,
+          2
+        ],
+        "final_cost": 6
+      },
+      {
+        "defender": [
+          2,
+          1,
+          0
+        ],
+        "attacker_reply": [
+          0,
+          1,
+          2
+        ],
+        "final_cost": 6
+      }
+    ]
+  }
+}

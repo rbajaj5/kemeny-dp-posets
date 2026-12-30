@@ -2,12 +2,19 @@
 
 ## Immediate
 
+- Characterize which restricted ballot menus still admit an optimal
+  strategy independent of future turns. Identify the loss threshold when
+  either the incumbent or its closest competitor is unavailable.
 - Compare subset DP with an ILP or fixed-parameter oracle.
 - Prove utility bounds for pairwise-vector smooth perturbation followed by a
   transitive ranking projection.
 
 ## Recently completed
 
+- [Adversarial ballots](notes/ADVERSARIAL_BALLOTS.md) with exact strategies,
+  fair turns, a switching schedule and replayable restricted games.
+- Exact scalar smooth sensitivity from one profile and a distance transform
+  on adjacent swaps for local score sensitivity.
 - Implemented Li's binary-coin and independent-column spherical JL
   constructions and explicit sufficient-dimension calculator.
 - Compared both constructions on all 7,140 five-candidate ranking pairs and

@@ -155,13 +155,16 @@ used as a novelty claim.
   identities, not as a claim that its diagrams form a TQFT.
   <https://doi.org/10.1073/pnas.1710707114>
 
-## Research practice and non-instrumental exploration
+## Alternation and sequential voting
 
-- Rabindranath Tagore, **The Fugitive** (1921), section 26 of
-  *The Fugitive-III*. The untitled prose-poem is often circulated as "A Wrong
-  Man in Workers' Paradise." It is used here only to distinguish open-ended
-  exploration from certification. It supplies no mathematical premise.
-  <https://www.gutenberg.org/ebooks/7971>
+- Ashok K. Chandra, Dexter C. Kozen, and Larry J. Stockmeyer,
+  [**Alternation**](https://research.ibm.com/publications/alternation)
+  (JACM, 1981). Existential and universal states give the semantics of
+  the two players in the [ballot game](ADVERSARIAL_BALLOTS.md).
+- [**The Complexity of Online Manipulation of Sequential Elections**](https://arxiv.org/abs/1310.6997)
+  studies voting with past votes visible and future votes unknown.
+  Our payoffs concern the optimal Kendall cost and the uniqueness of a
+  complete ranking. We make no complexity hardness claim for these games.
 
 ## Benchmark validity and structural supervision
 

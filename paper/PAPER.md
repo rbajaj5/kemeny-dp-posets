@@ -4,7 +4,7 @@
 
 Correspondence: Ravi Andrew Bajaj, `rbajaj5@jh.edu`
 
-Research note, updated 30 July 2026
+Research note, updated 30 December 2026
 
 > **Status.** The propositions in this note are proved below and accompanied by
 > executable finite verification. Their novelty relative to the complete
@@ -39,10 +39,12 @@ keeping continuous contamination distinct from add/remove cover adjacency.
 We also prove exact formulas for the one-step local sensitivity of the scalar
 optimal Kemeny score and derive a \(\beta\)-smooth upper bound for the
 Kendall-metric local sensitivity of a deterministic Kemeny selector. The
-repository computes exact smooth sensitivity of the scalar score by certified
-Hasse-shell search, implements the corresponding one-dimensional approximate
-DP release, and exhaustively checks the finite identities for all profiles of
-at most four ballots over three candidates. Finally, we explain how the
+scalar score has exact smooth sensitivity
+\(\max\{LS_{\operatorname{OPT}}(x),D e^{-\beta}\}\) because a neighbor
+always attains the global sensitivity. We simulate the corresponding scalar
+release and check the identities on all profiles of at most four ballots
+over three candidates. We also derive optimal strategies for adversarial
+ballot additions with fixed and random turns. Finally, we explain how the
 three-voter NP-hardness of exact Kemeny aggregation constrains
 sample-and-aggregate designs and provide a non-private center-of-attention
 utility prototype.
@@ -79,7 +81,8 @@ diagrams, ranking-vector embeddings, and market encodings.
 This note makes six contributions:
 
 1. it identifies the exact profile cover graph and its metric;
-2. it derives exact local-sensitivity identities for the scalar optimal score;
+2. it derives exact local and smooth sensitivity of the optimal score,
+   and game values for adversarial ballot additions;
 3. it proves an exact cover-distance certificate for a unique Kemeny ranking
    and a smooth upper bound derived from that certificate;
 4. it derives the exact finite zero-plus TV contamination problem and a
@@ -487,15 +490,31 @@ SS_\beta(x)=
 \max_y LS_{\operatorname{OPT}}(y)e^{-\beta d_H(x,y)}.
 \]
 
-The implementation explores complete Hasse shells. After shell \(k\), every
-unseen term is at most
+**Proposition 5.1 (a maximizing neighbor).** Under unrestricted one-ballot
+additions and removals, for every profile and every \(\beta>0\),
 
 \[
-D e^{-\beta(k+1)}
+SS_\beta(x)=\max\{LS_{\operatorname{OPT}}(x),D e^{-\beta}\}.
 \]
 
-by Proposition 2. Search terminates exactly when this certified tail cannot
-exceed the best observed term.
+**Proof.** Choose any optimum \(s\) at \(x\), including when the minimum is
+tied. At \(y=x+e_s\) the optimum is unchanged. For each ranking \(u\),
+the opposite ballots \(s,\bar s\) contribute exactly one disagreement
+per pair, so
+
+\[
+C_{y+e_{\bar s}}(u)=C_x(u)+D.
+\]
+
+Taking minima, the second addition increases the optimum by \(D\).
+Thus \(LS_{\operatorname{OPT}}(y)=D\) by Proposition 2. No point at
+positive distance can contribute more than \(D e^{-\beta}\), and this
+neighbor attains it. The distance-zero term completes the proof. \(\square\)
+
+The formula also covers the empty profile. It concerns scalar cost under
+add/remove adjacency. Theorem 5 treats the different query returning a
+ranking. The [computation note](../notes/RESULTS.md) gives an adjacent-swap
+algorithm for the local term.
 
 For \(\varepsilon>0\) and \(0<\delta<1\), the implemented one-dimensional
 Nissim–Raskhodnikova–Smith calibration uses
@@ -512,7 +531,37 @@ and releases
 \qquad Z\sim\operatorname{Laplace}(1).
 \]
 
-This releases the scalar optimal score, not a ranking.
+Only this noisy scalar models the release. The simulation record also
+contains the unnoised value and must remain private.
+
+### 7.1. Adversarial ballot additions
+
+Let Max and Min add complete rankings, observing previous votes and
+evaluating the result only after the final turn. For the scalar payoff
+\(\operatorname{OPT}\), let \(A(x)\) be the maximum one-ballot increase
+from Proposition 3. When all rankings are legal and Max starts, strict
+alternation for \(h\ge1\) turns has value
+
+\[
+\operatorname{OPT}(x)+A(x)+\lfloor(h-1)/2\rfloor D.
+\]
+
+Max opens with a maximizing ballot, then reverses each Min ballot when a
+reply remains. Each completed pair adds \(D\) to every cost. Conversely
+Min reverses every Max ballot before the final Max move and, if given
+the last turn, adds a current optimum. These strategies give matching
+lower and upper bounds.
+
+For a unique initial optimum \(s\), instead give Max payoff one for a
+tie or displacement of \(s\) at the end. With \(a\) Max moves and
+\(b\) Min moves in any order, the value is \(\mathbf 1\{a-b\ge R(x)\}\).
+Indeed, playing \(s\) increases every gap by its Kendall distance from
+\(s\). Playing a minimizing competitor in Theorem 4 reduces that
+competitor's gap by the same distance. By the triangle inequality neither
+player can change that gap faster. These strategies hold for every turn
+sequence, so an exogenous random schedule gives the corresponding tail
+probability. See the [game note](../notes/ADVERSARIAL_BALLOTS.md) for
+the quantifiers, proofs, restricted menus and exact experiments.
 
 ## 8. Computation and the three-voter barrier
 

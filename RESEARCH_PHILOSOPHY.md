@@ -17,43 +17,38 @@ organizational analogy:
   transport; and
 - computational evidence is not promoted into the core.
 
-The current core is:
+The current core includes the following results.
 
-1. the profile Hasse graph equals add/remove-one-ballot adjacency;
-2. the exact uniqueness-radius formula;
+1. the profile Hasse graph equals add/remove-one-ballot adjacency,
+2. the exact uniqueness-radius formula,
 3. the `n-2` non-unanimous metric-median bound and three-voter radius
-   dichotomy;
-4. the resulting smooth upper bound; and
-5. the price/time/size hardness encoding;
-6. exact binary-query smooth sensitivity on finite Hamming graphs;
-7. the exact Y majority circuit derived from the known reduction; and
-8. finite-poset law reconstruction by the full upper-set hierarchy;
-9. distance-stratified subset-DP stability certificates; and
+   dichotomy,
+4. the resulting smooth upper bound,
+5. the price/time/size hardness encoding,
+6. exact binary-query smooth sensitivity on finite Hamming graphs,
+7. the exact Y majority circuit derived from the known reduction,
+8. finite-poset law reconstruction by the full upper-set hierarchy,
+9. distance-stratified subset-DP stability certificates,
 10. the exact finite zero-plus TV breakdown formula and its factor-explicit
-    bridge to integer cover stability; and
+    bridge to integer cover stability,
 11. the sharp metric factor-two input-center lemma and exact two-ballot
-    Kemeny shortcut.
+    Kemeny shortcut, and
+12. exact scalar smooth sensitivity and the value of unrestricted
+    alternating ballot additions.
 
 The analogy is not a mathematical claim about cusp forms or representations.
 It is a rule for keeping a growing research program intelligible.
 
-## Useful uselessness
+## Exploration and evidence
 
-Tagore's untitled section 26 of *The Fugitive-III*, often circulated as "A
-Wrong Man in Workers' Paradise," introduces art into a society that recognizes
-only immediately useful work. The patterns on a water pitcher have no stated
-purpose, yet they reveal attention and preference that the society's schedule
-could not represent.
+An unexplained pattern or a failed experiment can motivate a question.
+To report a result, define the objects and assumptions, identify the
+closest source, give a proof or reproducible computation, and label the
+claim's status. Record counterexamples alongside successful checks.
 
-The repository takes this as permission to explore questions before their
-utility is known. It does not take it as permission to publish unsupported
-claims. Exploration may begin with a pattern, analogy, or failed experiment;
-certification still requires a correct source, a defined target, a proof or
-reproducible computation, and an explicit status label.
-
-The dedicated [source and policy note](notes/TAGORE_USELESS_WORK.md) also
-corrects a bibliographic ambiguity in the supplied transcript: the English
-piece is in *The Fugitive* (1921), not *Gitanjali*.
+An automated contribution should establish a result, narrow a conjecture,
+make an experiment reproducible, correct the record, or pose a clearly
+identified open question.
 
 ## Local rules and global invariants
 
@@ -191,7 +186,3 @@ execute a mechanism against people or infrastructure.
   [*Simple, unified analysis of Johnson-Lindenstrauss with
   applications*](https://arxiv.org/abs/2402.10232),
   for the independent-column concentration theorem.
-- Rabindranath Tagore,
-  [*The Fugitive*](https://www.gutenberg.org/ebooks/7971), section 26 of
-  *The Fugitive-III*, for the distinction between exploration and compulsory
-  utility.

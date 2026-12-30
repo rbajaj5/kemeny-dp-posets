@@ -1,5 +1,6 @@
 """Small-instance laboratory for private Kemeny aggregation."""
 
+from .ballot_game import BallotGameResult, solve_ballot_game, turn_balance_distribution
 from .breakdown import (
     BreakdownComparison,
     compare_cover_radius_and_breakdown,
@@ -72,8 +73,18 @@ from .sample_aggregate import (
     two_ballot_kemeny,
     unrestricted_attention_certificate,
 )
-from .sensitivity import SensitivityAnalyzer, SmoothSensitivityResult
-from .subset_dp import SubsetDPResult, exact_kemeny_subset_dp
+from .sensitivity import (
+    ScoreSensitivity,
+    SensitivityAnalyzer,
+    SmoothSensitivityResult,
+    exact_score_sensitivity,
+)
+from .subset_dp import (
+    SubsetDPResult,
+    SubsetDPStabilityCertificate,
+    exact_kemeny_stability_subset_dp,
+    exact_kemeny_subset_dp,
+)
 from .zero_mass_scaling import (
     ZeroMassFiniteStage,
     zero_mass_finite_stage,
@@ -81,15 +92,18 @@ from .zero_mass_scaling import (
 )
 
 __all__ = [
+    "BallotGameResult",
     "BreakdownComparison",
     "AggregateOracleMetrics",
     "AttentionCertificate",
     "KemenyAnalyzer",
     "BernoulliSummary",
     "RankingSpace",
+    "ScoreSensitivity",
     "SensitivityAnalyzer",
     "SmoothSensitivityResult",
     "SubsetDPResult",
+    "SubsetDPStabilityCertificate",
     "TriangularYBoard",
     "TraceOracleMetrics",
     "ZeroMassFiniteStage",
@@ -112,8 +126,10 @@ __all__ = [
     "expected_profile",
     "evaluate_oracle_trace",
     "exact_block_outputs",
+    "exact_kemeny_stability_subset_dp",
     "exact_kemeny_subset_dp",
     "exact_pivotality",
+    "exact_score_sensitivity",
     "exact_winner_radii",
     "grounded_accuracy",
     "grounded_bulb",
@@ -137,8 +153,10 @@ __all__ = [
     "release_optimum_score",
     "rectangular_chomp_state",
     "sample_and_center",
+    "solve_ballot_game",
     "spherical_column_projection",
     "squared_euclidean",
+    "turn_balance_distribution",
     "upper_set_probabilities",
     "two_ballot_kemeny",
     "unrestricted_attention_certificate",
