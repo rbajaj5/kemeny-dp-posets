@@ -253,6 +253,12 @@ assert turns.game_value([(0, 1, 2)], [menu] * 3) == Fraction(33, 8)
 
 ### Long games
 
+The [convergence comparison](CONVERGENCE_RATES.md) separates the chance
+that the next turn changes hands from the probability of losing the lead.
+With a fair start and radius two, both loss probabilities approach one half
+at the same inverse-square-root rate. The first logarithmic correction
+is smaller for Bajaj's rule.
+
 **Proved.** For any fixed positive uniqueness radius, the probability
 that the incumbent is tied or displaced at the end tends to **one half**
 under Kjos-Hanssen's rule, for either assignment. This is a terminal

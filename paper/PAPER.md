@@ -563,6 +563,14 @@ sequence, so an exogenous random schedule gives the corresponding tail
 probability. See the [game note](../notes/ADVERSARIAL_BALLOTS.md) for
 the quantifiers, proofs, restricted menus and exact experiments.
 
+The [rate comparison](../notes/CONVERGENCE_RATES.md) considers two laws
+for assigning turns, with an equal chance of either player starting.
+For fixed positive radius, let $`b_h`$ count the integers strictly between
+$`-R`$ and $`R`$ with the parity of $`h`$. When $`b_h=0`$ the loss
+probability is exactly one half. Otherwise both shortfalls have leading
+term $`b_h/\sqrt{2\pi h}`$. The coefficient of the relative correction
+$`(\log h)/h`$ is one for Bajaj's rule and two for Kjos-Hanssen's.
+
 ## 8. Computation and the three-voter barrier
 
 The repository implements exact Kemeny enumeration for small candidate sets,
@@ -729,7 +737,7 @@ cell; the undirected Hasse graph joins colorings differing at one cell, and
 its metric is Hamming distance. Let $`w(B)\in\{0,1\}`$ be the unique winner and
 
 ```math
-R_Y(B)=\min\{|B\triangleB'|:w(B')\ne w(B)\}.
+R_Y(B)=\min\{|B\triangle B'|:w(B')\ne w(B)\}.
 ```
 
 In picture-language terms, the local rewrite is sound because the winner maps

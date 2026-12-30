@@ -1,0 +1,133 @@
+{
+  "radius": 2,
+  "arithmetic": "binary64, checked against exact fractions through 20 turns",
+  "constant": "h*(sqrt(2*pi*h)*(0.5-P_fair)/m-1)-a*log(h)",
+  "a": {
+    "bajaj": 1,
+    "kh": 2
+  },
+  "targets": {
+    "even": {
+      "m": 1,
+      "bajaj": -0.469384,
+      "kh": -3.481863
+    },
+    "odd": {
+      "m": 2,
+      "bajaj": -0.969384,
+      "kh": -3.981863
+    }
+  },
+  "rows": [
+    {
+      "h": 4,
+      "bajaj_fair": 0.166666666667,
+      "kh_fair": 0.214409722222,
+      "bajaj_one_max": 0.25,
+      "bajaj_one_min": 0.083333333333,
+      "kh_one_max": 0.381944444444,
+      "kh_one_min": 0.046875,
+      "bajaj_constant": 1.298048,
+      "kh_constant": -1.045639
+    },
+    {
+      "h": 8,
+      "bajaj_fair": 0.30625,
+      "kh_fair": 0.309169851119,
+      "bajaj_one_max": 0.373363095238,
+      "bajaj_one_min": 0.239136904762,
+      "kh_one_max": 0.450784917535,
+      "kh_one_min": 0.167554784704,
+      "bajaj_constant": 0.909772,
+      "kh_constant": -1.335279
+    },
+    {
+      "h": 10,
+      "bajaj_fair": 0.335204475309,
+      "kh_fair": 0.334287172381,
+      "bajaj_one_max": 0.393442735891,
+      "bajaj_one_min": 0.276966214727,
+      "kh_one_max": 0.462404440973,
+      "kh_one_min": 0.206169903789,
+      "bajaj_constant": 0.760187,
+      "kh_constant": -1.469687
+    },
+    {
+      "h": 20,
+      "bajaj_fair": 0.395748653967,
+      "kh_fair": 0.392572879523,
+      "bajaj_one_max": 0.433546355743,
+      "bajaj_one_min": 0.357950952191,
+      "kh_one_max": 0.483712667854,
+      "kh_one_min": 0.301433091192,
+      "bajaj_constant": 0.377383,
+      "kh_constant": -1.906342
+    },
+    {
+      "h": 100,
+      "bajaj_fair": 0.458323841926,
+      "kh_fair": 0.457522238486,
+      "bajaj_one_max": 0.473621454986,
+      "bajaj_one_min": 0.443026228867,
+      "kh_one_max": 0.497762877021,
+      "kh_one_min": 0.41728159995,
+      "bajaj_constant": -0.138534,
+      "kh_constant": -2.734382
+    },
+    {
+      "h": 101,
+      "bajaj_fair": 0.417534668973,
+      "kh_fair": 0.415975393486,
+      "bajaj_one_max": 0.432506471862,
+      "bajaj_one_min": 0.402562866083,
+      "kh_one_max": 0.455388527718,
+      "kh_one_min": 0.376562259254,
+      "bajaj_constant": -0.705961,
+      "kh_constant": -3.337433
+    },
+    {
+      "h": 1000,
+      "bajaj_fair": 0.487302217994,
+      "kh_fair": 0.487251601717,
+      "bajaj_one_max": 0.491972508056,
+      "bajaj_one_min": 0.482631927932,
+      "kh_one_max": 0.499882358397,
+      "kh_one_min": 0.474620845038,
+      "bajaj_constant": -0.398434,
+      "kh_constant": -3.294012
+    },
+    {
+      "h": 1001,
+      "bajaj_fair": 0.474630098938,
+      "kh_fair": 0.47452914892,
+      "bajaj_one_max": 0.47929094923,
+      "bajaj_one_min": 0.469969248646,
+      "kh_one_max": 0.487134549899,
+      "kh_one_min": 0.461923747941,
+      "bajaj_constant": -0.907925,
+      "kh_constant": -3.809697
+    },
+    {
+      "h": 4096,
+      "bajaj_fair": 0.493754544685,
+      "kh_fair": 0.493746401415,
+      "bajaj_one_max": 0.496052004754,
+      "bajaj_one_min": 0.491457084616,
+      "kh_one_max": 0.49998181691,
+      "kh_one_min": 0.48751098592,
+      "bajaj_constant": -0.444303,
+      "kh_constant": -3.411146
+    },
+    {
+      "h": 4097,
+      "bajaj_fair": 0.487512148776,
+      "kh_fair": 0.487495873471,
+      "bajaj_one_max": 0.489808483383,
+      "bajaj_one_min": 0.485215814168,
+      "kh_one_max": 0.493728241372,
+      "kh_one_min": 0.481263505571,
+      "bajaj_constant": -0.947104,
+      "kh_constant": -3.915924
+    }
+  ]
+}

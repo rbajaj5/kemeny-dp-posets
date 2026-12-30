@@ -58,6 +58,12 @@ it to Min gives 3/64. The [switching analysis](notes/ADVERSARIAL_BALLOTS.md#coun
 explains why the difference fades and how to compute the score when
 future moves are unknown.
 
+**How fast do the probabilities approach one half?** With a fair opening
+draw and radius two, the shortfall for either rule is asymptotic to
+$`1/\sqrt{2\pi h}`$ on even turns and twice that on odd turns. The
+[convergence proof](notes/CONVERGENCE_RATES.md) compares the next terms
+and explains why the order can reverse in short games.
+
 Move order can change the **score** even with the same number of moves.
 Start with one ABC voter. Compare two attacks made in advance with an
 attack that can adapt to the defense.
@@ -132,6 +138,7 @@ total variation and explains when the bound is strict.
 ```bash
 python -m unittest discover -s tests -v
 python scripts/run_ballot_games.py
+python scripts/run_convergence.py
 python scripts/run_experiments.py
 python scripts/run_subset_dp_certificates.py
 ```

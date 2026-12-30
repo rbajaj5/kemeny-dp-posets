@@ -1,5 +1,15 @@
 # Changelog
 
+## 0.12.0 - 2026-12-30
+
+- Derived parity-dependent convergence rates for Bajaj and Kjos-Hanssen
+  turns, including the first logarithmic corrections and fixed-role cases.
+- Compared both laws through 4,097 turns. Checked the numerical recursion
+  against exact fractions for all six rule and role combinations through
+  20 turns.
+- Fixed GitHub math rendering in the paper and notes. The long-game gap
+  probabilities and moments now appear in a Markdown table.
+
 ## 0.11.0 - 2026-12-30
 
 - Added Bjørn Kjos-Hanssen's count-dependent turn rule and a solver for
