@@ -1,6 +1,12 @@
 """Small-instance laboratory for private Kemeny aggregation."""
 
-from .ballot_game import BallotGameResult, solve_ballot_game, turn_balance_distribution
+from .ballot_game import (
+    BallotGameResult,
+    SwitchingTurns,
+    kjos_hanssen_switch,
+    solve_ballot_game,
+    turn_balance_distribution,
+)
 from .breakdown import (
     BreakdownComparison,
     compare_cover_radius_and_breakdown,
@@ -104,6 +110,7 @@ __all__ = [
     "SmoothSensitivityResult",
     "SubsetDPResult",
     "SubsetDPStabilityCertificate",
+    "SwitchingTurns",
     "TriangularYBoard",
     "TraceOracleMetrics",
     "ZeroMassFiniteStage",
@@ -140,6 +147,7 @@ __all__ = [
     "exponential_kemeny",
     "exponential_kemeny_probabilities",
     "kendall_distance",
+    "kjos_hanssen_switch",
     "largest_bite_policy",
     "lexicographic_oracle_policy",
     "memorized_button_guess",

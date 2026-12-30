@@ -157,6 +157,12 @@ used as a novelty claim.
 
 ## Alternation and sequential voting
 
+- Ravi Andrew Bajaj's [MathOverflow question](https://mathoverflow.net/questions/191353/algorithm-interpolating-between-alternation-and-randomness)
+  and [Bjørn Kjos-Hanssen's answer](https://mathoverflow.net/questions/191353/algorithm-interpolating-between-alternation-and-randomness#191373)
+  (2014) give two switching laws. The first uses the turn number and the
+  second counts ones. The [game analysis](ADVERSARIAL_BALLOTS.md#counting-ones)
+  applies them to ballot control. We draw the bit-to-player assignment once
+  to implement the symmetry discussed in the comments.
 - Ashok K. Chandra, Dexter C. Kozen, and Larry J. Stockmeyer,
   [**Alternation**](https://research.ibm.com/publications/alternation)
   (JACM, 1981). Existential and universal states give the semantics of

@@ -12,11 +12,45 @@ ROOT = Path(__file__).resolve().parents[1]
 sys.path.insert(0, str(ROOT / "src"))
 
 from kemeny_dp import (
+    SwitchingTurns,
     exact_kemeny_stability_subset_dp,
     exact_score_sensitivity,
+    kjos_hanssen_switch,
     solve_ballot_game,
     turn_balance_distribution,
 )
+
+
+def switching_examples(menu, start, five, radius):
+    """Compare forward turn counts with optimal play under unknown future roles."""
+    rules = {
+        "bajaj": SwitchingTurns(lambda i, k: Fraction(i + 1, 2 * i)),
+        "kjos_hanssen_max": SwitchingTurns(kjos_hanssen_switch, "max"),
+        "kjos_hanssen_min": SwitchingTurns(kjos_hanssen_switch, "min"),
+        "kjos_hanssen_random": SwitchingTurns(kjos_hanssen_switch, "random"),
+        "independent": SwitchingTurns(lambda i, k: Fraction(1, 2)),
+    }
+    report = {}
+    for name, rule in rules.items():
+        tails = {}
+        for h in (2, 4, 6, 8, 10, 20):
+            law = rule.balance_distribution(h)
+            probability = sum((p for z, p in law.items() if z >= radius), Fraction())
+            if h <= 4:
+                value = rule.game_value(five, [menu] * h, objective="break_uniqueness")
+                if probability != value:
+                    raise AssertionError((name, h, probability, value))
+            tails[h] = str(probability)
+        report[name] = {
+            "four_turn_balance": {
+                k: str(v) for k, v in rule.balance_distribution(4).items()
+            },
+            "five_ballot_loss_by_horizon": tails,
+            "one_ballot_expected_cost_three_turns": str(
+                rule.game_value(start, [menu] * 3)
+            ),
+        }
+    return report
 
 
 def main() -> None:
@@ -78,6 +112,7 @@ def main() -> None:
         "score_formula_matches": score_checks,
         "uniqueness_formula_matches": uniqueness_checks,
         "random_turn_formula_matches": coin_checks,
+        "switching_examples": switching_examples(menu, start, five, radius),
         "random_turn_example": {
             "initial_ballots": five,
             "fair_turns": 4,

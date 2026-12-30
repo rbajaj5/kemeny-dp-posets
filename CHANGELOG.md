@@ -1,5 +1,14 @@
 # Changelog
 
+## 0.11.0 - 2026-12-30
+
+- Added Bjørn Kjos-Hanssen's count-dependent turn rule and a solver for
+  games where players learn control one move at a time.
+- Compared both fixed bit assignments and a single fair assignment.
+  Recorded exact loss probabilities and expected scores alongside
+  Bajaj's rule and independent fair turns.
+- Derived the long-game limit from the waiting times between ones.
+
 ## 0.10.0 - 2026-12-30
 
 - Derived the exact smooth sensitivity of the scalar Kemeny score from one

@@ -3,7 +3,7 @@
 from __future__ import annotations
 
 from collections import defaultdict
-from collections.abc import Sequence
+from collections.abc import Callable, Sequence
 from dataclasses import dataclass, field
 from fractions import Fraction
 from functools import cache
@@ -13,6 +13,148 @@ from .core import Ranking
 from .subset_dp import SubsetDPResult, exact_kemeny_subset_dp
 
 Turn = tuple[Literal["max", "min", "coin"], Sequence[Ranking]]
+Objective = Literal["score", "break_uniqueness"]
+Menu = Sequence[Ranking]
+
+
+def _prepare_game(
+    ballots: Sequence[Ranking], menus: Sequence[Menu], objective: Objective
+) -> tuple[
+    tuple[tuple[Ranking, ...], ...],
+    Callable[[tuple[Ranking, ...]], tuple[int, SubsetDPResult]],
+]:
+    """Validate all legal actions and share the terminal subset-DP oracle."""
+    if objective not in ("score", "break_uniqueness"):
+        raise ValueError("unknown game objective")
+    initial = tuple(tuple(ballot) for ballot in ballots)
+    baseline = exact_kemeny_subset_dp(initial)
+    if objective == "break_uniqueness" and baseline.optimum_count != 1:
+        raise ValueError("break_uniqueness requires a unique initial optimum")
+    candidates = set(baseline.selected_ranking)
+    normalized = []
+    for menu in menus:
+        choices = tuple(dict.fromkeys(tuple(ballot) for ballot in menu))
+        if not choices or any(
+            len(b) != len(candidates) or set(b) != candidates for b in choices
+        ):
+            raise ValueError("each turn needs a nonempty menu of valid ballots")
+        normalized.append(choices)
+
+    @cache
+    def terminal(added: tuple[Ranking, ...]) -> tuple[int, SubsetDPResult]:
+        result = exact_kemeny_subset_dp(initial + added) if added else baseline
+        value = result.optimum_cost
+        if objective == "break_uniqueness":
+            value = int(
+                result.optimum_count != 1
+                or result.selected_ranking != baseline.selected_ranking
+            )
+        return value, result
+
+    return tuple(normalized), terminal
+
+
+def kjos_hanssen_switch(turn: int, ones: int) -> Fraction:
+    """Probability of switching after turn i with k ones (MathOverflow 191373)."""
+    if (
+        type(turn) is not int or type(ones) is not int
+        or turn < 1 or not 0 <= ones <= turn
+    ):
+        raise ValueError("require a positive turn and an integer count from 0 to turn")
+    return Fraction(ones + 2, 2 * (ones + 1))
+
+
+@dataclass(frozen=True)
+class SwitchingTurns:
+    """Public binary turn process starting with bit 1.
+
+    switch(i, k) is the conditional flip probability after i turns containing
+    k ones. The player assigned bit 1 is fixed for the game. 'random' draws
+    this assignment once, fairly, before play. Future bits stay unknown.
+    """
+
+    switch: Callable[[int, int], Fraction | int]
+    one_player: Literal["max", "min", "random"] = "random"
+
+    def __post_init__(self) -> None:
+        if self.one_player not in ("max", "min", "random"):
+            raise ValueError("one_player must be 'max', 'min' or 'random'")
+
+    def _probability(self, turn: int, ones: int) -> Fraction:
+        p = self.switch(turn, ones)
+        if type(p) not in (int, Fraction) or not 0 <= p <= 1:
+            raise ValueError("use integer or Fraction probabilities in [0, 1]")
+        return Fraction(p)
+
+    def _orientations(self) -> tuple[int, ...]:
+        if self.one_player == "random":
+            return (1, -1)
+        return (1,) if self.one_player == "max" else (-1,)
+
+    def balance_distribution(self, turns: int) -> dict[int, Fraction]:
+        """Forward probabilities for Max moves minus Min moves."""
+        if type(turns) is not int or turns < 0:
+            raise ValueError("turns must be a nonnegative integer")
+        if turns == 0:
+            return {0: Fraction(1)}
+        states = {(1, 1): Fraction(1)}  # (number of ones, current bit)
+        for i in range(1, turns):
+            updated: dict[tuple[int, int], Fraction] = defaultdict(Fraction)
+            for (ones, bit), mass in states.items():
+                p = self._probability(i, ones)
+                if p < 1:
+                    updated[ones + bit, bit] += mass * (1 - p)
+                if p > 0:
+                    updated[ones + 1 - bit, 1 - bit] += mass * p
+            states = updated
+        law: dict[int, Fraction] = defaultdict(Fraction)
+        signs = self._orientations()
+        for (ones, _), mass in states.items():
+            for sign in signs:
+                law[sign * (2 * ones - turns)] += mass / len(signs)
+        return dict(sorted(law.items()))
+
+    def game_value(
+        self,
+        ballots: Sequence[Ranking],
+        menus: Sequence[Menu],
+        *,
+        objective: Objective = "score",
+    ) -> Fraction:
+        """Optimal expected payoff with only the current and past roles known.
+
+        Small games only. Each player chooses one ballot from the current
+        menu before learning whether control will change hands.
+        """
+        choices, terminal = _prepare_game(ballots, menus, objective)
+        if not choices:
+            return Fraction(terminal(())[0])
+
+        @cache
+        def value(
+            added: tuple[Ranking, ...], ones: int, bit: int, sign: int
+        ) -> Fraction:
+            turn = len(added) + 1
+            choose = max if sign * (2 * bit - 1) == 1 else min
+            last = turn == len(choices)
+            p = Fraction(0) if last else self._probability(turn, ones)
+            payoffs = []
+            for ballot in choices[turn - 1]:
+                child = tuple(sorted(added + (ballot,)))
+                if last:
+                    payoffs.append(Fraction(terminal(child)[0]))
+                    continue
+                # Average the two possible futures *before* comparing actions.
+                payoff = Fraction(0)
+                if p < 1:
+                    payoff += (1 - p) * value(child, ones + bit, bit, sign)
+                if p > 0:
+                    payoff += p * value(child, ones + 1 - bit, 1 - bit, sign)
+                payoffs.append(payoff)
+            return choose(payoffs)
+
+        signs = self._orientations()
+        return sum(value((), 1, 1, sign) for sign in signs) / len(signs)
 
 
 def turn_balance_distribution(
@@ -24,22 +166,9 @@ def turn_balance_distribution(
     Thus an empty sequence represents one turn. A sequence of ones gives
     strict alternation, and halves give independent fair turns.
     """
-    half = Fraction(1, 2)
-    states = {(1, 1): half, (-1, -1): half}
-    for switch in switch_probabilities:
-        if type(switch) not in (int, Fraction) or not 0 <= switch <= 1:
-            raise ValueError("use integer or Fraction probabilities in [0, 1]")
-        updated: dict[tuple[int, int], Fraction] = defaultdict(Fraction)
-        for (balance, last), mass in states.items():
-            if switch < 1:
-                updated[balance + last, last] += mass * (1 - switch)
-            if switch > 0:
-                updated[balance - last, -last] += mass * switch
-        states = updated
-    law: dict[int, Fraction] = defaultdict(Fraction)
-    for (balance, _), mass in states.items():
-        law[balance] += mass
-    return dict(sorted(law.items()))
+    probabilities = tuple(switch_probabilities)
+    rule = SwitchingTurns(lambda i, _: probabilities[i - 1])
+    return rule.balance_distribution(len(probabilities) + 1)
 
 
 def _best_reply(
@@ -81,7 +210,7 @@ def solve_ballot_game(
     ballots: Sequence[Ranking],
     turns: Sequence[Turn],
     *,
-    objective: Literal["score", "break_uniqueness"] = "score",
+    objective: Objective = "score",
 ) -> BallotGameResult:
     """Solve a small sequential game by backward induction and subset DP.
 
@@ -97,37 +226,19 @@ def solve_ballot_game(
     score games starting with Max, ScoreSensitivity.alternating_value avoids
     this exponential game tree.
     """
-    if objective not in ("score", "break_uniqueness"):
-        raise ValueError("unknown game objective")
-    initial = tuple(tuple(ballot) for ballot in ballots)
-    baseline = exact_kemeny_subset_dp(initial)
-    if objective == "break_uniqueness" and baseline.optimum_count != 1:
-        raise ValueError("break_uniqueness requires a unique initial optimum")
-    candidates = set(baseline.selected_ranking)
-    schedule: list[Turn] = []
-    for player, menu in turns:
-        if player not in ("max", "min", "coin"):
-            raise ValueError("turn player must be 'max', 'min' or 'coin'")
-        choices = tuple(dict.fromkeys(tuple(ballot) for ballot in menu))
-        if not choices or any(
-            len(b) != len(candidates) or set(b) != candidates for b in choices
-        ):
-            raise ValueError("each turn needs a nonempty menu of valid ballots")
-        schedule.append((player, choices))
+    schedule = tuple(turns)
+    players = tuple(player for player, _ in schedule)
+    if any(player not in ("max", "min", "coin") for player in players):
+        raise ValueError("turn player must be 'max', 'min' or 'coin'")
+    menus, terminal = _prepare_game(ballots, [menu for _, menu in schedule], objective)
 
     @cache
     def solve(added: tuple[Ranking, ...]) -> BallotGameResult:
-        if len(added) == len(schedule):
-            result = exact_kemeny_subset_dp(initial + added) if added else baseline
-            value = result.optimum_cost
-            if objective == "break_uniqueness":
-                value = int(
-                    result.optimum_count != 1
-                    or result.selected_ranking != baseline.selected_ranking
-                )
+        if len(added) == len(menus):
+            value, result = terminal(added)
             return BallotGameResult(value, None, result, ())
 
-        player, choices = schedule[len(added)]
+        player, choices = players[len(added)], menus[len(added)]
         # At a fixed depth the remaining menus depend only on the schedule.
         # Histories reaching the same multiset therefore have the same game.
         children = tuple(

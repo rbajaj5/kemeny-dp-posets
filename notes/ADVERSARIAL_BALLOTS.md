@@ -162,6 +162,130 @@ The first two turns in the middle row cancel. Max must get both remaining
 turns, with probability `(1/2)(1-2/3) = 1/6`. With independent turns
 Max needs at least three of four tosses, giving `(4+1)/16`.
 
+## Counting ones
+
+[Bjørn Kjos-Hanssen's answer on MathOverflow](https://mathoverflow.net/questions/191353/algorithm-interpolating-between-alternation-and-randomness#191373)
+uses the number of ones seen so far. We follow his example with the first
+bit fixed at 1. Given the current bit and the count `k` including that bit,
+flip the bit with conditional probability
+
+```math
+p_k = \frac12\left(1+\frac1{k+1}\right)=\frac{k+2}{2(k+1)}.
+```
+
+For example, after 10 the probability of changing players is still 3/4.
+After 11 it is 2/3. Ballots have no effect on these probabilities.
+The answer supplies the switching law. The game calculations below
+are applications of that law.
+
+### Four turns and a radius of two
+
+**Proved.** The optimal unrestricted strategies for losing or preserving
+uniqueness still work for every turn history. Only the distribution of the
+turn balance changes. Write `K_h` for the count of ones after `h` turns.
+The attacker's excess is `2 K_h - h` if Max gets bit 1, and its negative
+if Min gets bit 1. To treat both players symmetrically we also consider
+one public fair draw assigning bit 1 before play, as suggested by the
+discussion of symmetry under the answer. The assignment lasts all game.
+
+With the same five ballots as above, Max needs at least three of four
+turns to tie or displace ABC. Multiplying conditional probabilities gives
+the successful paths.
+
+| Bit 1 belongs to | Winning bit strings | Loss probability |
+|---|---|---:|
+| Max | 1011, 1101, 1110, 1111 | 3/16 + 1/9 + 5/96 + 1/32 = 55/144 |
+| Min | 1000 | (3/4)(1/4)(1/4) = 3/64 |
+| Fair draw once | Average of the two cases | 247/1152 |
+
+Randomizing only the initial bit while continuing to count Max turns
+produces a different game. A first bit of 0 gives `p_0 = 1` and forces
+the next bit to be 1. In that branch only 0111 succeeds, with conditional
+probability `(1/4)(1/3) = 1/12`. The overall loss probability would be
+`(55/144 + 1/12)/2 = 67/288`. A fair assignment of labels instead preserves
+the entire path law under exchanging players.
+
+**Computational.** Under the fair assignment, neither switching rule
+consistently gives Max a higher chance of success. The comparison changes
+between eight and ten turns. Entries below are rounded from
+[exact rational calculations](../results/ballot_games.json).
+
+| Turns | Bajaj | Kjos-Hanssen | Independent fair turns |
+|---:|---:|---:|---:|
+| 4 | 16.67% | 21.44% | 31.25% |
+| 8 | 30.63% | 30.92% | 36.33% |
+| 10 | 33.52% | 33.43% | 37.70% |
+| 20 | 39.57% | 39.26% | 41.19% |
+
+### What changes when the payoff is the score?
+
+**Computational.** Return to one initial ABC ballot and three additional
+turns. All six rankings are legal. Players observe who has control now
+and the past history. They choose the current ballot before learning the
+next bit.
+
+| Rule | Expected optimal cost with a fair assignment |
+|---|---:|
+| Bajaj | 9/2 |
+| Kjos-Hanssen | 33/8 |
+| Independent fair turns | 15/4 |
+
+For Kjos-Hanssen, Max opens with CBA when given bit 1, obtaining 79/16
+in expectation. If Min gets bit 1, Min opens with ABC and the value is
+53/16. The fair average is 33/8. Announcing the entire schedule before
+play would give 101/24. This difference is why the solver computes the
+conditional expected value **for each ballot before taking the maximum
+or minimum**. Its state includes the added multiset, current bit, count
+of ones and assignment. The terminal solver uses subset DP as before.
+
+```python
+from fractions import Fraction
+from itertools import permutations
+from kemeny_dp import SwitchingTurns, kjos_hanssen_switch
+
+turns = SwitchingTurns(kjos_hanssen_switch, one_player="random")
+law = turns.balance_distribution(4)
+assert sum(p for z, p in law.items() if z >= 2) == Fraction(247, 1152)
+
+menu = tuple(permutations(range(3)))
+assert turns.game_value([(0, 1, 2)], [menu] * 3) == Fraction(33, 8)
+```
+
+### Long games
+
+**Proved.** For any fixed positive uniqueness radius, the probability
+that the incumbent is tied or displaced at the end tends to **one half**
+under Kjos-Hanssen's rule, for either assignment. This is a terminal
+event. The probability of ever losing the lead is a different question.
+
+Let `G_k` count zeros between the k-th and (k+1)-st ones. During that
+gap the count stays at k. With independent fresh draws, successive gaps
+are independent because each starts from the known state of a new one.
+Writing `r_k = 1 - p_k`, their exact laws and moments are
+
+```math
+\Pr(G_k=0)=r_k,\quad
+\Pr(G_k=j)=p_k^2 r_k^{j-1}\quad(j\ge1),\quad
+\mathbb E G_k=1,\quad
+\operatorname{Var}(G_k)=\frac{2k}{k+2}.
+```
+
+Indeed, conditional on moving to zero, the number of zeros has a
+geometric distribution with success probability `p_k` on the positive
+integers. The time of the n-th one is `T_n = n + sum_{k<n} G_k`, with
+mean `2n-1` and variance asymptotic to `2n`. Since every `p_k >= 1/2`,
+the third absolute centered moments are uniformly bounded. The
+[central limit theorem for independent variables](https://people.math.harvard.edu/~knill/teaching/math464_1997/math464-565_1997.pdf#page=39)
+therefore gives a standard normal limit for the centered and standardized
+arrival time.
+
+For Max assigned 1 the loss event is `T_n <= h` at
+`n = ceil((h+R)/2)`. For Max assigned 0 it is `T_n > h` at
+`n = floor((h-R)/2)+1`. Both standardized cutoffs tend to zero for
+fixed radius R. More generally if `R / sqrt(h)` tends to a finite
+nonnegative number `a`, both probabilities tend to `1 - Phi(a)`, where
+`Phi` is the standard normal distribution function.
+
 ## Restricted menus and verification
 
 [`solve_ballot_game`](../src/kemeny_dp/ballot_game.py) supports different
@@ -190,7 +314,7 @@ backward induction with the two unrestricted formulas on all 209 nonempty
 three-candidate profiles through four ballots. For horizons zero through
 four this gives 1,045 score checks, 630 deterministic uniqueness checks
 and 630 independent fair-turn checks on the 126 unique profiles. The test
-suite enumerates all switching paths through eight turns and independently
-enumerates rankings on a restricted game. The formulas require the stated
+suite enumerates Bajaj paths through eight turns, Kjos-Hanssen paths
+through seven, and rankings on a restricted game. The formulas require the stated
 unrestricted rules.
 Neither these strategies nor the exact costs are private releases.

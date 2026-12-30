@@ -45,11 +45,18 @@ when Max has at least `cert.uniqueness_radius` more moves than Min.
 For the same five votes and four additional turns, the chance that ABC
 loses its unique lead under optimal play depends on how turns are assigned.
 
-| Rule | Probability of changing players after turns 1, 2, 3 | Chance of losing the unique lead |
+| Rule | Probability of changing players | Chance of losing the unique lead |
 |---|---|---:|
 | Strict alternation | 1, 1, 1 | 0 |
-| [Gradual shift toward random play](https://mathoverflow.net/questions/191353/algorithm-interpolating-between-alternation-and-randomness) | 1, 3/4, 2/3 | 1/6 |
+| [Bajaj](https://mathoverflow.net/questions/191353/algorithm-interpolating-between-alternation-and-randomness) | 1, 3/4, 2/3 | 1/6 |
+| [Kjos-Hanssen](https://mathoverflow.net/questions/191353/algorithm-interpolating-between-alternation-and-randomness#191373) | `(k+2)/(2k+2)` after `k` ones | 247/1152 |
 | Independent fair turns | 1/2, 1/2, 1/2 | 5/16 |
+
+Kjos-Hanssen's example starts with bit 1. The table assigns that bit to
+one player by a single fair draw. Fixing it to Max gives 55/144 and fixing
+it to Min gives 3/64. The [switching analysis](notes/ADVERSARIAL_BALLOTS.md#counting-ones)
+explains why the difference fades and how to compute the score when
+future moves are unknown.
 
 Move order can change the **score** even with the same number of moves.
 Start with one ABC voter. Compare two attacks made in advance with an
