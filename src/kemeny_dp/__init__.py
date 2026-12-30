@@ -56,6 +56,7 @@ from .law_hierarchy import (
     upper_set_probabilities,
     validate_probability_mass,
 )
+from .majority import MajorityCertificate, majority_certificate
 from .mechanisms import (
     exponential_kemeny,
     exponential_kemeny_probabilities,
@@ -68,6 +69,7 @@ from .oracle_eval import (
     evaluate_oracle_trace,
     oracle_match_flags,
 )
+from .panel_bounds import TailBound, tail_bounds
 from .sample_aggregate import (
     AttentionCertificate,
     borda_block_outputs,
@@ -90,7 +92,9 @@ from .subset_dp import (
     SubsetDPResult,
     SubsetDPStabilityCertificate,
     exact_kemeny_stability_subset_dp,
+    exact_kemeny_stability_subset_dp_counts,
     exact_kemeny_subset_dp,
+    exact_kemeny_subset_dp_counts,
 )
 from .zero_mass_scaling import (
     ZeroMassFiniteStage,
@@ -105,6 +109,7 @@ __all__ = [
     "AttentionCertificate",
     "KemenyAnalyzer",
     "LossPaths",
+    "MajorityCertificate",
     "BernoulliSummary",
     "RankingSpace",
     "ScoreSensitivity",
@@ -113,6 +118,7 @@ __all__ = [
     "SubsetDPResult",
     "SubsetDPStabilityCertificate",
     "SwitchingTurns",
+    "TailBound",
     "TriangularYBoard",
     "TraceOracleMetrics",
     "ZeroMassFiniteStage",
@@ -136,12 +142,15 @@ __all__ = [
     "evaluate_oracle_trace",
     "exact_block_outputs",
     "exact_kemeny_stability_subset_dp",
+    "exact_kemeny_stability_subset_dp_counts",
     "exact_kemeny_subset_dp",
+    "exact_kemeny_subset_dp_counts",
     "exact_pivotality",
     "exact_score_sensitivity",
     "exact_winner_radii",
     "grounded_accuracy",
     "grounded_bulb",
+    "majority_certificate",
     "majority_circuit_gate_count",
     "invert_upper_set_probabilities",
     "inverse_decoder",
@@ -166,6 +175,7 @@ __all__ = [
     "solve_ballot_game",
     "spherical_column_projection",
     "squared_euclidean",
+    "tail_bounds",
     "turn_balance_distribution",
     "upper_set_probabilities",
     "two_ballot_kemeny",

@@ -4,8 +4,9 @@ from __future__ import annotations
 
 from dataclasses import dataclass
 from fractions import Fraction
+from itertools import combinations
 from math import comb
-from typing import Sequence
+from typing import Mapping, Sequence
 
 from .core import Ranking, _normalize_and_count_preferences
 
@@ -74,6 +75,46 @@ def exact_kemeny_subset_dp(ballots: Sequence[Ranking]) -> SubsetDPResult:
     )
 
     return _solve_subset_dp(len(normalized), candidate_count, preference_counts)
+
+
+def _preferences_from_counts(
+    counts: Mapping[Ranking, int],
+) -> tuple[int, int, list[list[int]]]:
+    if not isinstance(counts, Mapping) or not counts:
+        raise ValueError("expected a nonempty mapping of rankings to counts")
+    first = next(iter(counts))
+    if not isinstance(first, tuple) or not first:
+        raise ValueError("rankings must be nonempty tuples")
+    m = len(first)
+    candidates = set(range(m))
+    preferences = [[0] * m for _ in range(m)]
+    total = 0
+    for ranking, copies in counts.items():
+        if (
+            not isinstance(ranking, tuple)
+            or len(ranking) != m
+            or any(type(item) is not int for item in ranking)
+            or set(ranking) != candidates
+        ):
+            raise ValueError("rankings must be permutations of the same range(m)")
+        if type(copies) is not int or copies < 0:
+            raise ValueError("ballot counts must be nonnegative integers")
+        total += copies
+        for earlier, later in combinations(ranking, 2):
+            preferences[earlier][later] += copies
+    if not total:
+        raise ValueError("at least one ballot is required")
+    return total, m, preferences
+
+
+def exact_kemeny_subset_dp_counts(counts: Mapping[Ranking, int]) -> SubsetDPResult:
+    """Solve a histogram of rankings without expanding repeated ballots.
+
+    Keys are permutations of range(m) as tuples. Counts must be nonnegative
+    integers of positive total mass. For k keys, building the preference
+    matrix takes O(k m^2) integer operations and O(m^2) auxiliary space.
+    """
+    return _solve_subset_dp(*_preferences_from_counts(counts))
 
 
 def _solve_subset_dp(
@@ -153,16 +194,35 @@ def exact_kemeny_stability_subset_dp(
     normalized, candidate_count, preference_counts = (
         _normalize_and_count_preferences(ballots)
     )
+    return _solve_stability_subset_dp(
+        len(normalized), candidate_count, preference_counts
+    )
+
+
+def exact_kemeny_stability_subset_dp_counts(
+    counts: Mapping[Ranking, int],
+) -> SubsetDPStabilityCertificate:
+    """Certify a histogram as in exact_kemeny_subset_dp_counts.
+
+    A cover step adds or removes one ballot, even if its count is large.
+    The certificate is identical to that for the expanded profile.
+    """
+    return _solve_stability_subset_dp(*_preferences_from_counts(counts))
+
+
+def _solve_stability_subset_dp(
+    ballot_count: int, candidate_count: int, preference_counts: list[list[int]]
+) -> SubsetDPStabilityCertificate:
     if candidate_count < 2:
         raise ValueError("a stability certificate needs at least two candidates")
-    solution = _solve_subset_dp(len(normalized), candidate_count, preference_counts)
+    solution = _solve_subset_dp(ballot_count, candidate_count, preference_counts)
     optimum = solution.selected_ranking
     optimum_positions = {
         candidate: position for position, candidate in enumerate(optimum)
     }
     diameter = candidate_count * (candidate_count - 1) // 2
     state_count = 1 << candidate_count
-    infinity = candidate_count * candidate_count * len(normalized) + 1
+    infinity = candidate_count * candidate_count * ballot_count + 1
 
     transition_cost = [
         [0 for _ in range(candidate_count)] for _ in range(state_count)
