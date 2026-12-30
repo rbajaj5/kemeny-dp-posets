@@ -1,5 +1,13 @@
 # Changelog
 
+## Unreleased
+
+- Added a scalar comparison motivated by IUT III and two primitive sums
+  that reproduce the five-ballot example with identical prime labels.
+- Derived the signed height for cyclic profiles and a prime-power-sensitive
+  reformulation of abc. The uniform estimate remains open. Added exact
+  examples, a verifier and regression tests.
+
 ## 0.18.0 - 2026-12-30
 
 - Proved exactly two changes of order for the fair-start first-loss
