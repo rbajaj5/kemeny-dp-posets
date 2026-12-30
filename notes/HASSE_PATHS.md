@@ -171,6 +171,11 @@ as the sole winner under the two stated strategies. With Kjos-Hanssen's
 rule, the early loss can occur on two consecutive Max turns. With
 Bajaj's rule the first switch is certain.
 
+The [first-passage asymptotics](FIRST_PASSAGE.md) compare the rate
+at which the probability of ever losing tends to one. At radius two
+with a fair start, Bajaj has the higher cumulative loss probability
+on turns 14 through 319. Kjos-Hanssen pulls ahead on turn 320.
+
 ```python
 from fractions import Fraction
 from kemeny_dp import SwitchingTurns, kjos_hanssen_switch

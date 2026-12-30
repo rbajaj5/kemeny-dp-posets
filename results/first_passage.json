@@ -1,0 +1,403 @@
+{
+  "radius": 2,
+  "scale": 10000000000000000000000,
+  "arithmetic": "Integer DP with discarded mass bounds and outward decimal rounding",
+  "exact_prefix_checks_per_radius": 120,
+  "constant": "limit of sqrt(pi * turns / 2) times probability of no loss",
+  "assignment": "max or min starts, random means an equal initial draw",
+  "constant_intervals": {
+    "bajaj": {
+      "max": [
+        "1.528227721",
+        "1.528229368"
+      ],
+      "min": [
+        "2.296933492",
+        "2.296935967"
+      ],
+      "random": [
+        "1.912580607",
+        "1.912582668"
+      ]
+    },
+    "kjos_hanssen": {
+      "max": [
+        "1.000000000",
+        "1.000000000"
+      ],
+      "min": [
+        "2.796060145",
+        "2.796072194"
+      ],
+      "random": [
+        "1.898030072",
+        "1.898036097"
+      ]
+    }
+  },
+  "fair_higher_ever_probability_from_turn": {
+    "2": "kjos_hanssen",
+    "14": "bajaj",
+    "320": "kjos_hanssen"
+  },
+  "checked_through": 8192,
+  "fair_rows": [
+    {
+      "turns": 2,
+      "bajaj": {
+        "ever": [
+          "0.000000000000",
+          "0.000000000000"
+        ],
+        "scaled_survival_estimate": 1.772453851
+      },
+      "kjos_hanssen": {
+        "ever": [
+          "0.125000000000",
+          "0.125000000000"
+        ],
+        "scaled_survival_estimate": 1.55089712
+      }
+    },
+    {
+      "turns": 4,
+      "bajaj": {
+        "ever": [
+          "0.166666666666",
+          "0.166666666667"
+        ],
+        "scaled_survival_estimate": 2.088856896
+      },
+      "kjos_hanssen": {
+        "ever": [
+          "0.242187500000",
+          "0.242187500001"
+        ],
+        "scaled_survival_estimate": 1.899554239
+      }
+    },
+    {
+      "turns": 12,
+      "bajaj": {
+        "ever": [
+          "0.510060895412",
+          "0.510060895413"
+        ],
+        "scaled_survival_estimate": 2.127123304
+      },
+      "kjos_hanssen": {
+        "ever": [
+          "0.512883178475",
+          "0.512883178476"
+        ],
+        "scaled_survival_estimate": 2.114870059
+      }
+    },
+    {
+      "turns": 14,
+      "bajaj": {
+        "ever": [
+          "0.549158324555",
+          "0.549158324556"
+        ],
+        "scaled_survival_estimate": 2.114209458
+      },
+      "kjos_hanssen": {
+        "ever": [
+          "0.549072000126",
+          "0.549072000127"
+        ],
+        "scaled_survival_estimate": 2.114614274
+      }
+    },
+    {
+      "turns": 20,
+      "bajaj": {
+        "ever": [
+          "0.628498731743",
+          "0.628498731744"
+        ],
+        "scaled_survival_estimate": 2.082261345
+      },
+      "kjos_hanssen": {
+        "ever": [
+          "0.625229554862",
+          "0.625229554863"
+        ],
+        "scaled_survival_estimate": 2.100585053
+      }
+    },
+    {
+      "turns": 100,
+      "bajaj": {
+        "ever": [
+          "0.842586470212",
+          "0.842586470213"
+        ],
+        "scaled_survival_estimate": 1.972886023
+      },
+      "kjos_hanssen": {
+        "ever": [
+          "0.841444842497",
+          "0.841444842498"
+        ],
+        "scaled_survival_estimate": 1.987194204
+      }
+    },
+    {
+      "turns": 318,
+      "bajaj": {
+        "ever": [
+          "0.913292830385",
+          "0.913292830386"
+        ],
+        "scaled_survival_estimate": 1.937887263
+      },
+      "kjos_hanssen": {
+        "ever": [
+          "0.913290945853",
+          "0.913290945854"
+        ],
+        "scaled_survival_estimate": 1.937929382
+      }
+    },
+    {
+      "turns": 320,
+      "bajaj": {
+        "ever": [
+          "0.913569708908",
+          "0.913569708909"
+        ],
+        "scaled_survival_estimate": 1.93776409
+      },
+      "kjos_hanssen": {
+        "ever": [
+          "0.913570519317",
+          "0.913570519318"
+        ],
+        "scaled_survival_estimate": 1.93774592
+      }
+    },
+    {
+      "turns": 1000,
+      "bajaj": {
+        "ever": [
+          "0.951487429341",
+          "0.951487429342"
+        ],
+        "scaled_survival_estimate": 1.922711956
+      },
+      "kjos_hanssen": {
+        "ever": [
+          "0.951690195364",
+          "0.951690195365"
+        ],
+        "scaled_survival_estimate": 1.914675675
+      }
+    },
+    {
+      "turns": 4096,
+      "bajaj": {
+        "ever": [
+          "0.976117092515",
+          "0.976117092516"
+        ],
+        "scaled_survival_estimate": 1.915698278
+      },
+      "kjos_hanssen": {
+        "ever": [
+          "0.976271179368",
+          "0.976271179369"
+        ],
+        "scaled_survival_estimate": 1.903338647
+      }
+    },
+    {
+      "turns": 4097,
+      "bajaj": {
+        "ever": [
+          "0.976117092515",
+          "0.976117092516"
+        ],
+        "scaled_survival_estimate": 1.915932113
+      },
+      "kjos_hanssen": {
+        "ever": [
+          "0.976271179368",
+          "0.976271179369"
+        ],
+        "scaled_survival_estimate": 1.903570974
+      }
+    },
+    {
+      "turns": 8192,
+      "bajaj": {
+        "ever": [
+          "0.983124559280",
+          "0.983124559281"
+        ],
+        "scaled_survival_estimate": 1.914300153
+      },
+      "kjos_hanssen": {
+        "ever": [
+          "0.983241819266",
+          "0.983241819267"
+        ],
+        "scaled_survival_estimate": 1.900998526
+      }
+    }
+  ],
+  "small_radius_cutoff": 512,
+  "fair_constant_intervals_by_radius": {
+    "1": {
+      "bajaj": [
+        "0.617916776",
+        "0.617959717"
+      ],
+      "kjos_hanssen": [
+        "0.840190389",
+        "0.840423490"
+      ]
+    },
+    "2": {
+      "bajaj": [
+        "1.912493801",
+        "1.912626462"
+      ],
+      "kjos_hanssen": [
+        "1.897776983",
+        "1.898164702"
+      ]
+    },
+    "3": {
+      "bajaj": [
+        "2.947008555",
+        "2.947212855"
+      ],
+      "kjos_hanssen": [
+        "2.928751624",
+        "2.929287150"
+      ]
+    },
+    "4": {
+      "bajaj": [
+        "3.964269306",
+        "3.964543235"
+      ],
+      "kjos_hanssen": [
+        "3.947343436",
+        "3.948021760"
+      ]
+    },
+    "5": {
+      "bajaj": [
+        "4.974201392",
+        "4.974544433"
+      ],
+      "kjos_hanssen": [
+        "4.959421995",
+        "4.960241843"
+      ]
+    },
+    "6": {
+      "bajaj": [
+        "5.980453001",
+        "5.980863556"
+      ],
+      "kjos_hanssen": [
+        "5.967725687",
+        "5.968683331"
+      ]
+    },
+    "7": {
+      "bajaj": [
+        "6.984642019",
+        "6.985119936"
+      ],
+      "kjos_hanssen": [
+        "6.973676264",
+        "6.974771568"
+      ]
+    },
+    "8": {
+      "bajaj": [
+        "7.987581847",
+        "7.988125200"
+      ],
+      "kjos_hanssen": [
+        "7.978077748",
+        "7.979306586"
+      ]
+    },
+    "9": {
+      "bajaj": [
+        "8.989719897",
+        "8.990328622"
+      ],
+      "kjos_hanssen": [
+        "8.981415861",
+        "8.982778440"
+      ]
+    },
+    "10": {
+      "bajaj": [
+        "9.991319513",
+        "9.991991279"
+      ],
+      "kjos_hanssen": [
+        "9.983999423",
+        "9.985490919"
+      ]
+    },
+    "11": {
+      "bajaj": [
+        "10.992544165",
+        "10.993278936"
+      ],
+      "kjos_hanssen": [
+        "10.986032906",
+        "10.987653651"
+      ]
+    },
+    "12": {
+      "bajaj": [
+        "11.993499759",
+        "11.994294824"
+      ],
+      "kjos_hanssen": [
+        "11.987656216",
+        "11.989400671"
+      ]
+    },
+    "13": {
+      "bajaj": [
+        "12.994257402",
+        "12.995112735"
+      ],
+      "kjos_hanssen": [
+        "12.988967758",
+        "12.990836298"
+      ]
+    },
+    "14": {
+      "bajaj": [
+        "13.994866260",
+        "13.995778818"
+      ],
+      "kjos_hanssen": [
+        "13.990038364",
+        "13.992024813"
+      ]
+    },
+    "15": {
+      "bajaj": [
+        "14.995361237",
+        "14.996330997"
+      ],
+      "kjos_hanssen": [
+        "14.990920080",
+        "14.993024825"
+      ]
+    }
+  }
+}

@@ -268,7 +268,8 @@ is smaller for Bajaj's rule.
 that the incumbent is tied or displaced at the end tends to **one half**
 under Kjos-Hanssen's rule, for either assignment. This is a terminal
 event. The [first-loss distribution](HASSE_PATHS.md#the-first-loss-and-the-final-result)
-counts temporary losses as well.
+counts temporary losses as well. Its cumulative probability
+[converges to one](FIRST_PASSAGE.md) under either switching rule.
 
 Let `G_k` count zeros between the k-th and (k+1)-st ones. During that
 gap the count stays at k. With fresh independent draws, successive gaps

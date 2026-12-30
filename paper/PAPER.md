@@ -589,6 +589,18 @@ probability is exactly one half. Otherwise both shortfalls have leading
 term $`b_h/\sqrt{2\pi h}`$. The coefficient of the relative correction
 $`(\log h)/h`$ is one for Bajaj's rule and two for Kjos-Hanssen's.
 
+### First loss of the unique lead
+
+Stop as soon as the original optimum ties or loses. The height argument
+above shows that optimal play hits this boundary when the excess number
+of Max moves first reaches $`R`$. For a fair initial assignment and fixed
+positive radius, the probability of surviving through turn $`h`$ is
+$`A\sqrt{2/(\pi h)}+o(h^{-1/2})`$. The coefficient is smaller under
+Bajaj's rule at radius one and under Kjos-Hanssen's at every larger
+radius. The [proof and finite certificate](../notes/FIRST_PASSAGE.md)
+use a comparison with a simple walk, stopped martingales, integer
+intervals for radii 2 through 15 and analytic bounds from 16 onward.
+
 ## 8. Computation and the three-voter barrier
 
 The repository implements exact Kemeny enumeration for small candidate sets,

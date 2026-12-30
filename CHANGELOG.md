@@ -1,5 +1,13 @@
 # Changelog
 
+## 0.14.0 - 2026-12-30
+
+- Compared the first-loss probabilities under Bajaj and Kjos-Hanssen
+  switching for every fixed positive radius and each starting convention.
+- Certified the finite cases by integer bounds, including both changes
+  of ordering through 8,192 turns in the radius-two example. Added exact
+  tests of both martingales and the finite certificate.
+
 ## 0.13.0 - 2026-12-30
 
 - Added signed heights for a fixed ranking, shortest loss paths, exact

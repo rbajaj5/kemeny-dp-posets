@@ -77,8 +77,16 @@ chance of a loss at any point through turn four is 31/128. ABC regains
 its sole lead by the end with probability 1/36 overall. See the
 [first-loss calculation](notes/HASSE_PATHS.md#the-first-loss-and-the-final-result).
 
-**How fast do the probabilities approach one half?** With a fair opening
-draw and radius two, the shortfall for either rule is asymptotic to
+**How fast does the chance of ever losing approach one?** With a fair
+opening draw, the chance of getting through all $`h`$ turns without a
+loss decays like $`1/\sqrt h`$ under either rule. At radius two the
+leading multiplier is about 1.52602 for Bajaj and 1.51441 for Kjos-Hanssen.
+The [first-passage proof](notes/FIRST_PASSAGE.md) shows why the eventual
+ordering reverses at radius one and how the starting player matters.
+
+**How fast does the chance of losing at the end approach one half?**
+With a fair opening draw and radius two, the shortfall for either rule
+is asymptotic to
 $`1/\sqrt{2\pi h}`$ on even turns and twice that on odd turns. The
 [convergence proof](notes/CONVERGENCE_RATES.md) compares the next terms
 and explains why the order can reverse in short games.
@@ -159,6 +167,7 @@ python -m unittest discover -s tests -v
 python scripts/run_hasse_paths.py
 python scripts/run_ballot_games.py
 python scripts/run_convergence.py
+python scripts/run_first_passage.py
 python scripts/run_experiments.py
 python scripts/run_subset_dp_certificates.py
 ```

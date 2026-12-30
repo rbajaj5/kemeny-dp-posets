@@ -325,4 +325,5 @@ ordering is visible at 4,096 turns.
 
 The estimates concern the terminal loss of uniqueness with unrestricted
 ballot choices. They do not describe the first time a tie occurs or the
-expected optimal score.
+expected optimal score. For the probability of ever losing the lead,
+see the [first-passage comparison](FIRST_PASSAGE.md).
