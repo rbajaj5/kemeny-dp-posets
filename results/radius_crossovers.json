@@ -359,5 +359,201 @@
     "survival_upper": "188747395790313983/8000000000000000000",
     "gap_lower": "915576409254381367216062340247929204389/409616000000000000000000000000000000000000",
     "error_upper": "572633397521005208796751/418155125000000000000000000"
+  },
+  {
+    "radius": 21,
+    "last_crossover": 84693,
+    "all_crossovers": [
+      35,
+      84693
+    ],
+    "ties_on_hit_parity_from_radius": [],
+    "eventually_higher": "kjos_hanssen",
+    "cutoff": 1042030,
+    "scale": 4000000000000000000,
+    "exact_fallbacks": 0,
+    "constant_cutoff": 28224,
+    "peak_upper": "2437284759621/125000000000000000",
+    "survival_upper": "46416181757032431/2000000000000000000",
+    "gap_lower": "37029481111703043477439523517486043797/18064000000000000000000000000000000000000",
+    "error_upper": "34131798411345128798004033/27145663022500000000000000000"
+  },
+  {
+    "radius": 22,
+    "last_crossover": 98180,
+    "all_crossovers": [
+      36,
+      98180
+    ],
+    "ties_on_hit_parity_from_radius": [],
+    "eventually_higher": "kjos_hanssen",
+    "cutoff": 1180940,
+    "scale": 4000000000000000000,
+    "exact_fallbacks": 0,
+    "constant_cutoff": 30976,
+    "peak_upper": "144196393985941/8000000000000000000",
+    "survival_upper": "182711270149274553/8000000000000000000",
+    "gap_lower": "1869560662771434012283907919675180605601/991264000000000000000000000000000000000000",
+    "error_upper": "165445801430903726323195601/139461928360000000000000000000"
+  },
+  {
+    "radius": 23,
+    "last_crossover": 113119,
+    "all_crossovers": [
+      37,
+      113119
+    ],
+    "ties_on_hit_parity_from_radius": [],
+    "eventually_higher": "kjos_hanssen",
+    "cutoff": 1331710,
+    "scale": 4000000000000000000,
+    "precision_retry_through": 113117,
+    "retry_scale": 400000000000000000000000000,
+    "exact_fallbacks": 0,
+    "constant_cutoff": 33856,
+    "peak_upper": "133686737833701/8000000000000000000",
+    "survival_upper": "179880914868012061/8000000000000000000",
+    "gap_lower": "235713359086005554744735744606249411133/135428000000000000000000000000000000000000",
+    "error_upper": "4772039504305614585460919/4352028280000000000000000000"
+  },
+  {
+    "radius": 24,
+    "last_crossover": 129596,
+    "all_crossovers": [
+      40,
+      129596
+    ],
+    "ties_on_hit_parity_from_radius": [],
+    "eventually_higher": "kjos_hanssen",
+    "cutoff": 1494820,
+    "scale": 4000000000000000000,
+    "precision_retry_through": 129594,
+    "retry_scale": 400000000000000000000000000,
+    "exact_fallbacks": 0,
+    "constant_cutoff": 36864,
+    "peak_upper": "62140290870607/4000000000000000000",
+    "survival_upper": "177167351754703773/8000000000000000000",
+    "gap_lower": "9500815135275020129356484878355598757/5898400000000000000000000000000000000000",
+    "error_upper": "11357247833877138021879829/11172434162000000000000000000"
+  },
+  {
+    "radius": 25,
+    "last_crossover": 147695,
+    "all_crossovers": [
+      41,
+      147695
+    ],
+    "ties_on_hit_parity_from_radius": [],
+    "eventually_higher": "kjos_hanssen",
+    "cutoff": 1670750,
+    "scale": 4000000000000000000,
+    "precision_retry_through": 147695,
+    "retry_scale": 400000000000000000000000000,
+    "exact_fallbacks": 0,
+    "constant_cutoff": 40000,
+    "peak_upper": "115829465907419/8000000000000000000",
+    "survival_upper": "174564297125950783/8000000000000000000",
+    "gap_lower": "956570745645555009314014189762489722201/640016000000000000000000000000000000000000",
+    "error_upper": "42203930306131382192107927/44662489000000000000000000000"
+  },
+  {
+    "radius": 26,
+    "last_crossover": 167508,
+    "all_crossovers": [
+      42,
+      167508
+    ],
+    "ties_on_hit_parity_from_radius": [],
+    "eventually_higher": "kjos_hanssen",
+    "cutoff": 1859980,
+    "scale": 4000000000000000000,
+    "precision_retry_through": 167508,
+    "retry_scale": 400000000000000000000000000,
+    "exact_fallbacks": 0,
+    "constant_cutoff": 43264,
+    "peak_upper": "54104785919983/4000000000000000000",
+    "survival_upper": "172065631584876169/8000000000000000000",
+    "gap_lower": "384964868355528609882759149035793705131/276896000000000000000000000000000000000000",
+    "error_upper": "609353267808909887805349769/691905120080000000000000000000"
+  },
+  {
+    "radius": 27,
+    "last_crossover": 189119,
+    "all_crossovers": [
+      43,
+      189119
+    ],
+    "ties_on_hit_parity_from_radius": [],
+    "eventually_higher": "kjos_hanssen",
+    "cutoff": 2062990,
+    "scale": 4000000000000000000,
+    "precision_retry_through": 189121,
+    "retry_scale": 400000000000000000000000000,
+    "exact_fallbacks": 0,
+    "constant_cutoff": 46656,
+    "peak_upper": "50657882153929/4000000000000000000",
+    "survival_upper": "169665482020840319/8000000000000000000",
+    "gap_lower": "1935367047340032276932474393225987029279/1493024000000000000000000000000000000000000",
+    "error_upper": "700326352373987751380811401/851185548020000000000000000000"
+  },
+  {
+    "radius": 28,
+    "last_crossover": 212618,
+    "all_crossovers": [
+      44,
+      212618
+    ],
+    "ties_on_hit_parity_from_radius": [],
+    "eventually_higher": "kjos_hanssen",
+    "cutoff": 2280260,
+    "scale": 4000000000000000000,
+    "precision_retry_through": 212624,
+    "retry_scale": 400000000000000000000000000,
+    "exact_fallbacks": 0,
+    "constant_cutoff": 50176,
+    "peak_upper": "47529595520477/4000000000000000000",
+    "survival_upper": "167358266580136961/8000000000000000000",
+    "gap_lower": "972451952585574885402695066559176369351/802832000000000000000000000000000000000000",
+    "error_upper": "409972425943571247156820829/519958566760000000000000000000"
+  },
+  {
+    "radius": 29,
+    "last_crossover": 238097,
+    "all_crossovers": [
+      45,
+      238097
+    ],
+    "ties_on_hit_parity_from_radius": [],
+    "eventually_higher": "kjos_hanssen",
+    "cutoff": 2512270,
+    "scale": 4000000000000000000,
+    "precision_retry_through": 238105,
+    "retry_scale": 400000000000000000000000000,
+    "exact_fallbacks": 0,
+    "constant_cutoff": 53824,
+    "peak_upper": "89364090437437/8000000000000000000",
+    "survival_upper": "82569357740042691/4000000000000000000",
+    "gap_lower": "78142011775615179288605478493363188117/68896000000000000000000000000000000000000",
+    "error_upper": "1867716335649724705620631433/2524600221160000000000000000000"
+  },
+  {
+    "radius": 30,
+    "last_crossover": 265644,
+    "all_crossovers": [
+      48,
+      265644
+    ],
+    "ties_on_hit_parity_from_radius": [],
+    "eventually_higher": "kjos_hanssen",
+    "cutoff": 2759500,
+    "scale": 4000000000000000000,
+    "precision_retry_through": 265658,
+    "retry_scale": 400000000000000000000000000,
+    "exact_fallbacks": 0,
+    "constant_cutoff": 57600,
+    "peak_upper": "16833076569901/1600000000000000000",
+    "survival_upper": "163001876211501771/8000000000000000000",
+    "gap_lower": "1961406604819657414275968350509537029073/1843232000000000000000000000000000000000000",
+    "error_upper": "13558423829037103149473/19493991040000000000000000"
   }
 ]

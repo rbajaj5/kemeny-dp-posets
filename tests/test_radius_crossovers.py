@@ -49,6 +49,15 @@ class RadiusCrossoverTests(unittest.TestCase):
         self.assertEqual(unresolved, 0)
         self.assertEqual(rc.close_prefix(2, signs), ([14, 320], []))
 
+    def test_first_change_in_each_certificate_with_exact_fractions(self):
+        for row in self.rows[1:]:
+            r, turn = row["radius"], row["all_crossovers"][0]
+            with self.subTest(radius=r):
+                values = list(rc.exact_differences(r, turn))
+                self.assertTrue(all(d > 0 for _, d in values[:-1]))
+                self.assertEqual(values[-1][0], turn)
+                self.assertLess(values[-1][1], 0)
+
     def test_ties_and_first_turn_in_the_tail(self):
         self.assertEqual(rc.reversals(3, [0, 1, 0, 1, 0, -1]), ([13], [3, 7, 11]))
         # For odd R the tail sign starts on N+1, even when N-1 was a tie.
@@ -58,10 +67,11 @@ class RadiusCrossoverTests(unittest.TestCase):
             rc.close_prefix(2, [1, -1])
 
     def test_certified_values_and_tail_margins(self):
-        self.assertEqual([row["radius"] for row in self.rows], list(range(1, 21)))
+        self.assertEqual([row["radius"] for row in self.rows], list(range(1, 31)))
         self.assertEqual([row["last_crossover"] for row in self.rows], [
             None, 320, 493, 858, 1419, 2216, 3303, 4730, 6559, 8852, 11671,
             15086, 19165, 23982, 29607, 36118, 43591, 52104, 61737, 72574,
+            84693, 98180, 113119, 129596, 147695, 167508, 189119, 212618, 238097, 265644,
         ])
         for row in self.rows:
             r, n = row["radius"], row["cutoff"]

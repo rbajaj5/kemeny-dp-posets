@@ -73,10 +73,22 @@ are zero before turn $`R`$.
 | 18 | 30 | 52,104 |
 | 19 | 33 | 61,737 |
 | 20 | 34 | 72,574 |
+| 21 | 35 | 84,693 |
+| 22 | 36 | 98,180 |
+| 23 | 37 | 113,119 |
+| 24 | 40 | 129,596 |
+| 25 | 41 | 147,695 |
+| 26 | 42 | 167,508 |
+| 27 | 43 | 189,119 |
+| 28 | 44 | 212,618 |
+| 29 | 45 | 238,097 |
+| 30 | 48 | 265,644 |
 
 These [certificates](../results/radius_crossovers.json) prove exactly
-two changes for each radius from 2 through 20. The general algorithm
-makes no assumption about the number of changes.
+two changes for each radius from 2 through 30. The [large-radius
+proof](TWO_CROSSOVERS.md) also gives exactly two reversals beyond
+an unspecified threshold. The algorithm makes no assumption about
+the number of changes.
 
 ## Reproduce a value
 
@@ -86,7 +98,7 @@ With NumPy and Numba installed, the optional `--fast` implementation
 reproduces the full table much faster.
 
 ```bash
-python scripts/radius_crossovers.py 1 --through 20 --fast --output results/radius_crossovers.json
+python scripts/radius_crossovers.py 1 --through 30 --fast --output results/radius_crossovers.json
 ```
 
 For programmatic use from the repository with the package installed,

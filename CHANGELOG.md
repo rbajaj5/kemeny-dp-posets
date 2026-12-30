@@ -1,5 +1,13 @@
 # Changelog
 
+## 0.17.0 - 2026-12-30
+
+- Proved that the fair-start first-loss probabilities cross exactly
+  twice for all sufficiently large radii. Derived the asymptotic
+  location of the first change and proved uniqueness of the late one.
+- Extended the exact certificates through radius 30. The threshold
+  in the large-radius proof remains unspecified.
+
 ## 0.16.0 - 2026-12-30
 
 - Proved that the fair-start first-loss probabilities change order at

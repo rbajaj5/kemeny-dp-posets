@@ -99,6 +99,13 @@ are [at least two reversals](notes/CROSSOVER_EXISTENCE.md). The
 radius 20. As $`R`$ grows, the [last crossover](notes/CROSSOVER_ASYMPTOTICS.md)
 is asymptotic to $`3R^3\log R`$.
 
+**Are there always exactly two reversals?** We can [prove this for
+all sufficiently large radii](notes/TWO_CROSSOVERS.md) and certify
+it separately for radii 2 through 30. The first change occurs at
+$`R+(2+o(1))R\log\log R/\log R`$. The proof gives no numerical
+threshold where the large-radius theorem takes over, so a finite
+range of possible exceptions remains unchecked.
+
 **How fast does the chance of losing at the end approach one half?**
 With a fair opening draw and radius two, the shortfall for either rule
 is asymptotic to
