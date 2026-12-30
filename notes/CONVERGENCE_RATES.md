@@ -40,7 +40,7 @@ We derive the rates here. The two posts supply the switching rules.
 $`h`$. The fair assignment makes its law symmetric. With $`P(h)=\Pr(S_h\ge R)`$,
 
 ```math
-\frac12-P(h)=\frac12\Pr(-R<S_h<R).
+\frac12-P(h)=\frac12\Pr(|S_h|\le R-1).
 ```
 
 Let $`m=R-1`$ when $`h`$ and $`R`$ have the same parity, and $`m=R`$
@@ -146,7 +146,7 @@ Adding $`\gamma`$ gives $`c_B=-E_1(1)`$ by the
 
 The mark count $`M`$ bounds $`J`$. Independence gives
 $`\mathbb{E}M^2=O(\log^2 h)`$ and
-$`\mathbb{E}2^M=\prod_{i<h}(1+1/i)=h`$.
+$`\mathbb{E}2^M=\prod_{i=1}^{h-1}(1+1/i)=h`$.
 Hence $`\Pr(J>h/4)\le h\,2^{-h/4}`$. Off this negligible event, expand
 $`N^{-1/2}=h^{-1/2}(1+J/h+O(J^2/h^2))`$. Taking expectations contributes
 $`(\log h+c_B)/h`$ inside the bracket. Half the sum over the central sites
@@ -158,7 +158,7 @@ gives the claimed formula since their mean square is $`(m^2-1)/3`$.
 [waiting-time calculation](ADVERSARIAL_BALLOTS.md#long-games), the number
 of zeros $`G_j`$ after the j-th one and before the next one has mean one
 and variance at most two. These gaps are independent. The arrival time
-$`T_n=n+\sum_{j<n}G_j`$ has mean $`2n-1`$ and variance at most $`2n`$.
+$`T_n=n+\sum_{j=1}^{n-1}G_j`$ has mean $`2n-1`$ and variance at most $`2n`$.
 Chebyshev's inequality on the subsequence $`n=b^2`$ gives summable
 probabilities of any fixed relative deviation. Monotonicity fills the
 intervals between squares, so $`T_n/n\to2`$ almost surely. Inverting
