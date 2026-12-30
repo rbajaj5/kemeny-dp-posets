@@ -259,16 +259,17 @@ under Kjos-Hanssen's rule, for either assignment. This is a terminal
 event. The probability of ever losing the lead is a different question.
 
 Let `G_k` count zeros between the k-th and (k+1)-st ones. During that
-gap the count stays at k. With independent fresh draws, successive gaps
-are independent because each starts from the known state of a new one.
-Writing `r_k = 1 - p_k`, their exact laws and moments are
+gap the count stays at k. With fresh independent draws, successive gaps
+are independent because each starts at a new one with a known count.
+Write `p = (k + 2) / (2k + 2)` for the chance of switching and `r = 1 − p`
+for the chance of repeating.
 
-```math
-\Pr(G_k=0)=r_k,\quad
-\Pr(G_k=j)=p_k^2 r_k^{j-1}\quad(j\ge1),\quad
-\mathbb E G_k=1,\quad
-\operatorname{Var}(G_k)=\frac{2k}{k+2}.
-```
+| Quantity for gap number k | Exact value |
+|---|---:|
+| Probability of no intervening zeros | r |
+| Probability of exactly j zeros, for j ≥ 1 | p² r<sup>j−1</sup> |
+| Mean number of zeros | 1 |
+| Variance of the number of zeros | 2k / (k + 2) |
 
 Indeed, conditional on moving to zero, the number of zeros has a
 geometric distribution with success probability `p_k` on the positive

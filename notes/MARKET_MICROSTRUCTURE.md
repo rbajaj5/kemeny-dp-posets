@@ -39,7 +39,7 @@ strict prices in the order of the first ranking, strict timestamps in the
 order of the second, and strict sizes in the order of the third. The induced
 price, time, and size priority lists are exactly the three input rankings.
 An exact composite priority solver would therefore solve every three-voter
-Kemeny instance. Peters proves that problem NP-hard. \(\square\)
+Kemeny instance. Peters proves that problem NP-hard. □
 
 This is a statement about a hypothetical symmetric Kemeny composite. Actual
 exchanges commonly impose lexicographic price-time rules, so the proposition

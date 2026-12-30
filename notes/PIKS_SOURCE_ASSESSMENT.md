@@ -15,29 +15,29 @@ game oracles.
 
 PIKS minimizes a regularized empirical objective with two data sources:
 
-\[
+```math
 \frac1n\sum_i(u(x_i)-y_i)^2+
 \frac1m\sum_j(Du(z_j)-w_j)^2+
-\lambda\lVert u\rVert_H^2,
-\]
+\lambda\| u\|_H^2,
+```
 
-where \(H\) is an RKHS and \(D\) is a linear operator. The paper gives a
+where $`H`$ is an RKHS and $`D`$ is a linear operator. The paper gives a
 closed-form operator expression for the unique regularized minimizer.
 
 Its universal-consistency theorem is conditional on five groups of
 hypotheses, including:
 
-1. bounded point-evaluation functionals for \(D\) on the RKHS;
-2. compatible bounded embeddings into the two sampled \(L^2\) spaces;
+1. bounded point-evaluation functionals for $`D`$ on the RKHS;
+2. compatible bounded embeddings into the two sampled $`L^2`$ spaces;
 3. density of the RKHS in the target function space, which is stronger than
-   ordinary \(L^2\) universality in the Sobolev setting;
+   ordinary $`L^2`$ universality in the Sobolev setting;
 4. bounded target values and noise; and
 5. bounded ordinary and operator features.
 
 Both sample sizes tend to infinity and the regularization sequence must obey
-\(\lambda\to0\) and
-\(\log N/(\lambda^3N)\to0\), where \(N=\min(n,m)\). The conclusion is
-simultaneous \(L^2\) convergence of function values and operator values,
+$`\lambda\to0`$ and
+$`\log N/(\lambda^3N)\to0`$, where $`N=\min(n,m)`$. The conclusion is
+simultaneous $`L^2`$ convergence of function values and operator values,
 including in a misspecified setting. Finite-sample rates require a further
 operator source condition. Stronger Sobolev convergence for PDEs additionally
 uses PDE-specific stability or elliptic regularity.

@@ -29,13 +29,13 @@ Connect Four, or the paper's numerical results.
 
 The repository adds a small exact Chomp engine. A state is a nonincreasing
 tuple of positive row lengths. The upper-left poisoned square is excluded
-from safe moves, so `(1,)` is terminal and losing. For every state \(s\),
+from safe moves, so `(1,)` is terminal and losing. For every state $`s`$,
 
-\[
-g(s)=\operatorname{mex}\{g(s'):s'\text{ is a safe successor of }s\}.
-\]
+```math
+g(s)=\mathrm{mex}\{g(s'):s'\text{ is a safe successor of }s\}.
+```
 
-A winning state has \(g(s)\ne0\), and its oracle-optimal moves are precisely
+A winning state has $`g(s)\ne0`$, and its oracle-optimal moves are precisely
 the successors with Grundy number zero. Losing states have no labeled
 oracle-best move. This follows standard Sprague-Grundy theory and is not a
 new theorem.
@@ -49,7 +49,7 @@ ineligible, not vacuously perfect.
 
 The finite audit includes:
 
-- all 923 nonempty partition states inside a \(6\times6\) box;
+- all 923 nonempty partition states inside a $`6\times6`$ box;
 - all 875 winning, oracle-labeled states among them; and
 - deterministic self-play from each of the 25 full rectangular boards with
   2 through 6 rows and columns.
@@ -62,8 +62,8 @@ The lexicographic oracle policy:
 
 A deliberately simple largest-bite negative control:
 
-- matches on only 10 of 875 labeled states, exactly \(2/175\);
-- has pooled full-trace match rate \(1/2\);
+- matches on only 10 of 875 labeled states, exactly $`2/175`$;
+- has pooled full-trace match rate $`1/2`$;
 - fails at ply zero and has no perfect trace on all 25 starts; and
 - realizes the oracle-predicted starting winner on none of those starts.
 

@@ -20,35 +20,35 @@ Neither game is a Kemeny, differential-privacy, or market theorem.
 ## Grounded Button Game
 
 Appendix A.1 of the source defines a Button Game. Alice observes a hidden bit
-\(b\in\{0,1\}\), chooses one of \(N\) buttons \(a\in\{0,\ldots,N-1\}\), and
+$`b\in\{0,1\}`$, chooses one of $`N`$ buttons $`a\in\{0,\ldots,N-1\}`$, and
 lights bulb
 
-\[
+```math
 \ell=2a+b.
-\]
+```
 
-Bob can recover the hidden bit from \(\ell\bmod 2\), independently of Alice's
+Bob can recover the hidden bit from $`\ell\bmod 2`$, independently of Alice's
 button convention.
 
 **Proposition 1 (coverage artifact).** Suppose a brittle receiver learned the
-parity rule only for a single training button \(j\), and makes a fixed guess on
+parity rule only for a single training button $`j`$, and makes a fixed guess on
 every unseen button. Under a uniform hidden bit, its accuracy against a sender
-using button \(i\) is
+using button $`i`$ is
 
-\[
+```math
 \Pr(\widehat b=b)=
 \begin{cases}
 1,&i=j,\\
 \frac12,&i\ne j.
 \end{cases}
-\]
+```
 
 If state augmentation covers every button, the same receiver family attains
 accuracy one against every sender button.
 
-**Proof.** On the covered button, bulb parity equals \(b\). On an uncovered
+**Proof.** On the covered button, bulb parity equals $`b`$. On an uncovered
 button, the receiver's fixed guess agrees with a uniform bit with probability
-one half. Covering all buttons removes the second case. \(\square\)
+one half. Covering all buttons removes the second case. □
 
 The `N=10` audit checks all 20 grounded bulb states and all 100 sender/training
 button pairs. The exact self-play/cross-play matrix has ones on the diagonal
@@ -57,11 +57,11 @@ and one halves off the diagonal. Full state coverage makes every entry one.
 ## An ungrounded protocol counterexample
 
 Coverage is not sufficient when observations have no partner-independent
-semantics. Let a sender encode \(b\) using either convention
+semantics. Let a sender encode $`b`$ using either convention
 
-\[
+```math
 e_0=(0,1),\qquad e_1=(1,0).
-\]
+```
 
 Both conventions use both messages, so each has complete message coverage.
 
@@ -79,7 +79,7 @@ flips both hidden bits. Across the identity and flipped encoders, each message
 is associated once with bit zero and once with bit one. A fixed guess for that
 message is therefore right in exactly one of those two cases. Finally, one
 observed pair `(message, revealed bit)` distinguishes identity from flip.
-\(\square\)
+□
 
 The audit exhausts both encoders, all four deterministic decoders, and both
 possible labeled feedback cases for each encoder.
