@@ -1,5 +1,13 @@
 # Changelog
 
+## 0.16.0 - 2026-12-30
+
+- Proved that the fair-start first-loss probabilities change order at
+  least twice at every radius of two or more. Radius one has no reversal.
+- Added a terminating verifier for the last change at any positive
+  integer radius, certified the values through 20 and proved the
+  large-radius growth law including its constant term.
+
 ## 0.15.0 - 2026-12-30
 
 - Proved that turn 320 is the final change of order for the radius-two

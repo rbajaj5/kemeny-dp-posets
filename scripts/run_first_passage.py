@@ -22,16 +22,21 @@ HORIZONS = (2, 4, 12, 14, 20, 100, 318, 320, 1000, 4096, 4097, 8192)
 
 
 def first_hits(kh: bool, sign: int, radius: int, limit: int):
-    """Lower bounds in SCALE units. Index zero is unused. The last list
-    tracks total discarded mass, bounding the error of any event so far.
-    """
+    """Lower hit masses and cumulative discarded masses, in SCALE units."""
+    hits, discarded, _ = hit_rows(kh, sign, radius, limit, SCALE)
+    return hits, discarded
+
+
+def hit_rows(kh: bool, sign: int, radius: int, limit: int, scale: int):
+    """Also retain the largest live state mass after limit // 2 turns."""
     hits = [0] * (limit + 1)
     discarded = [0] * (limit + 1)
     if sign == radius:  # Max starts at radius one.
-        hits[1] = SCALE
-        return hits, discarded
+        hits[1] = scale
+        return hits, discarded, 0
     zero, one = [0] * (limit + 1), [0] * (limit + 1)
-    one[1] = SCALE
+    one[1] = scale
+    peak = scale if limit // 2 == 1 else 0
     lo = hi = 1
     for t in range(2, limit + 1):
         lost = 0
@@ -50,16 +55,21 @@ def first_hits(kh: bool, sign: int, radius: int, limit: int):
             k = (t + sign * radius) // 2
             boundary = one if sign == 1 else zero
             hits[t], boundary[k] = boundary[k], 0
+        if t == limit // 2:
+            peak = max(max(zero), max(one))
         while lo < hi and not (zero[lo] or one[lo]):
             lo += 1
         while hi > lo and not (zero[hi] or one[hi]):
             hi -= 1
-    assert sum(zero) + sum(one) + sum(hits) + discarded[-1] == SCALE
-    return hits, discarded
+    assert sum(zero) + sum(one) + sum(hits) + discarded[-1] == scale
+    return hits, discarded, peak
 
 
-def constant_bounds(kh: bool, sign: int, radius: int, hits, discarded):
+def constant_bounds(
+    kh: bool, sign: int, radius: int, hits, discarded, *, scale: int | None = None
+):
     """Outward bounds for lim sqrt(pi*n/2) P(no loss through n)."""
+    scale = SCALE if scale is None else scale
     limit = len(hits) - 1
     if sign == radius:
         return Fraction(0), Fraction(0)
@@ -69,28 +79,28 @@ def constant_bounds(kh: bool, sign: int, radius: int, hits, discarded):
     if kh:
         for t in range(radius, limit + 1):
             d = t - radius + 4
-            lower += hits[t] * (4 * SCALE // d)
-            upper += hits[t] * ((4 * SCALE + d - 1) // d)
+            lower += hits[t] * (4 * scale // d)
+            upper += hits[t] * ((4 * scale + d - 1) // d)
         base_lo = base_hi = Fraction(radius + 1)
         tail = Fraction(4, limit + 1 - radius + 4)
     else:
         # a_i = (1 - a_{i+1})/i, starting with 0 <= a_{limit+1} <= 1/(limit+1).
-        lo, hi = 0, (SCALE + limit) // (limit + 1)
+        lo, hi = 0, (scale + limit) // (limit + 1)
         for i in range(limit, 0, -1):
-            lo, hi = (SCALE - hi) // i, (SCALE - lo + i - 1) // i
+            lo, hi = (scale - hi) // i, (scale - lo + i - 1) // i
             lower += hits[i] * lo
             upper += hits[i] * hi
         base_lo, base_hi = sorted(
-            radius - sign * (1 - Fraction(a, SCALE)) for a in (lo, hi)
+            radius - sign * (1 - Fraction(a, scale)) for a in (lo, hi)
         )
         tail = Fraction(1, limit + 1)
-    missing = Fraction(discarded[-1], SCALE)
-    alive = 1 - missing - Fraction(sum(hits), SCALE)
+    missing = Fraction(discarded[-1], scale)
+    alive = 1 - missing - Fraction(sum(hits), scale)
     # Each missing path contributes at most one. Known survivors can
     # contribute at most the first possible weight after the cutoff.
     return (
-        base_lo - Fraction(upper, SCALE**2) - missing - alive * tail,
-        base_hi - Fraction(lower, SCALE**2),
+        base_lo - Fraction(upper, scale**2) - missing - alive * tail,
+        base_hi - Fraction(lower, scale**2),
     )
 
 

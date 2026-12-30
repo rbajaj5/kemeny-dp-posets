@@ -1,0 +1,363 @@
+[
+  {
+    "radius": 1,
+    "last_crossover": null,
+    "all_crossovers": [],
+    "ties_on_hit_parity_from_radius": [
+      1
+    ],
+    "eventually_higher": "bajaj",
+    "cutoff": 8192,
+    "scale": 4000000000000000000,
+    "exact_fallbacks": 1,
+    "constant_cutoff": 8192,
+    "peak_upper": "586341587769761/8000000000000000000",
+    "survival_upper": "84044547899920947/8000000000000000000",
+    "gap_lower": "2916422167173019034533571369672965911727/13113600000000000000000000000000000000000",
+    "error_upper": "529439448374972468017/32768000000000000000000"
+  },
+  {
+    "radius": 2,
+    "last_crossover": 320,
+    "all_crossovers": [
+      14,
+      320
+    ],
+    "ties_on_hit_parity_from_radius": [],
+    "eventually_higher": "kjos_hanssen",
+    "cutoff": 17740,
+    "scale": 4000000000000000000,
+    "exact_fallbacks": 0,
+    "constant_cutoff": 8192,
+    "peak_upper": "51933530760521/500000000000000000",
+    "survival_upper": "129733559397491053/8000000000000000000",
+    "gap_lower": "1271073852651298039369525948926800973331/87392000000000000000000000000000000000000",
+    "error_upper": "656612815602095313806639/62941520000000000000000000"
+  },
+  {
+    "radius": 3,
+    "last_crossover": 493,
+    "all_crossovers": [
+      13,
+      493
+    ],
+    "ties_on_hit_parity_from_radius": [],
+    "eventually_higher": "kjos_hanssen",
+    "cutoff": 22510,
+    "scale": 4000000000000000000,
+    "exact_fallbacks": 0,
+    "constant_cutoff": 8192,
+    "peak_upper": "1009937716029527/8000000000000000000",
+    "survival_upper": "177428826339120077/8000000000000000000",
+    "gap_lower": "787952746419961030444434214939136337013/43696000000000000000000000000000000000000",
+    "error_upper": "1064160147532496954365693/101340020000000000000000000"
+  },
+  {
+    "radius": 4,
+    "last_crossover": 858,
+    "all_crossovers": [
+      14,
+      858
+    ],
+    "ties_on_hit_parity_from_radius": [],
+    "eventually_higher": "kjos_hanssen",
+    "cutoff": 30020,
+    "scale": 4000000000000000000,
+    "exact_fallbacks": 0,
+    "constant_cutoff": 8192,
+    "peak_upper": "40801211438259/320000000000000000",
+    "survival_upper": "12914488077597117/500000000000000000",
+    "gap_lower": "2182727356315114793183478664079402885189/131088000000000000000000000000000000000000",
+    "error_upper": "1726110449791525317512887/180240080000000000000000000"
+  },
+  {
+    "radius": 5,
+    "last_crossover": 1419,
+    "all_crossovers": [
+      15,
+      1419
+    ],
+    "ties_on_hit_parity_from_radius": [],
+    "eventually_higher": "kjos_hanssen",
+    "cutoff": 40750,
+    "scale": 4000000000000000000,
+    "exact_fallbacks": 0,
+    "constant_cutoff": 8192,
+    "peak_upper": "117950893637483/1000000000000000000",
+    "survival_upper": "111249455189443049/4000000000000000000",
+    "gap_lower": "1263203120416143553306319418413830222757/87392000000000000000000000000000000000000",
+    "error_upper": "56655805443603071693931/6642250000000000000000000"
+  },
+  {
+    "radius": 6,
+    "last_crossover": 2216,
+    "all_crossovers": [
+      16,
+      2216
+    ],
+    "ties_on_hit_parity_from_radius": [],
+    "eventually_higher": "kjos_hanssen",
+    "cutoff": 55180,
+    "scale": 4000000000000000000,
+    "exact_fallbacks": 0,
+    "constant_cutoff": 8192,
+    "peak_upper": "419078957147027/4000000000000000000",
+    "survival_upper": "45971704196191469/1600000000000000000",
+    "gap_lower": "647727104413108564348765886491607467679/52435200000000000000000000000000000000000",
+    "error_upper": "882779436480771798191809/121793296000000000000000000"
+  },
+  {
+    "radius": 7,
+    "last_crossover": 3303,
+    "all_crossovers": [
+      17,
+      3303
+    ],
+    "ties_on_hit_parity_from_radius": [],
+    "eventually_higher": "kjos_hanssen",
+    "cutoff": 73790,
+    "scale": 4000000000000000000,
+    "exact_fallbacks": 0,
+    "constant_cutoff": 8192,
+    "peak_upper": "732216910634911/8000000000000000000",
+    "survival_upper": "232128000846348113/8000000000000000000",
+    "gap_lower": "552783816510255864276362555183608139471/52435200000000000000000000000000000000000",
+    "error_upper": "1370091605057732022533229/217798564000000000000000000"
+  },
+  {
+    "radius": 8,
+    "last_crossover": 4730,
+    "all_crossovers": [
+      18,
+      4730
+    ],
+    "ties_on_hit_parity_from_radius": [],
+    "eventually_higher": "kjos_hanssen",
+    "cutoff": 97060,
+    "scale": 4000000000000000000,
+    "exact_fallbacks": 0,
+    "constant_cutoff": 8192,
+    "peak_upper": "39795109446153/500000000000000000",
+    "survival_upper": "28930989377278461/1000000000000000000",
+    "gap_lower": "2367905686506331132495306016501073381317/262176000000000000000000000000000000000000",
+    "error_upper": "1256617377642799999554243/235516090000000000000000000"
+  },
+  {
+    "radius": 9,
+    "last_crossover": 6559,
+    "all_crossovers": [
+      19,
+      6559
+    ],
+    "ties_on_hit_parity_from_radius": [],
+    "eventually_higher": "kjos_hanssen",
+    "cutoff": 125470,
+    "scale": 4000000000000000000,
+    "exact_fallbacks": 0,
+    "constant_cutoff": 8192,
+    "peak_upper": "110883137251183/1600000000000000000",
+    "survival_upper": "22909624778285601/800000000000000000",
+    "gap_lower": "127534099152974816974587235645041247669/16386000000000000000000000000000000000000",
+    "error_upper": "5737007805601834769496349/1259417672000000000000000000"
+  },
+  {
+    "radius": 10,
+    "last_crossover": 8852,
+    "all_crossovers": [
+      20,
+      8852
+    ],
+    "ties_on_hit_parity_from_radius": [],
+    "eventually_higher": "kjos_hanssen",
+    "cutoff": 159500,
+    "scale": 4000000000000000000,
+    "exact_fallbacks": 0,
+    "constant_cutoff": 8192,
+    "peak_upper": "12119058148137/200000000000000000",
+    "survival_upper": "225825612877223281/8000000000000000000",
+    "gap_lower": "294986570523679423905798592944210049137/43696000000000000000000000000000000000000",
+    "error_upper": "163672809310818622978327/40704400000000000000000000"
+  },
+  {
+    "radius": 11,
+    "last_crossover": 11671,
+    "all_crossovers": [
+      21,
+      11671
+    ],
+    "ties_on_hit_parity_from_radius": [],
+    "eventually_higher": "kjos_hanssen",
+    "cutoff": 199630,
+    "scale": 4000000000000000000,
+    "exact_fallbacks": 0,
+    "constant_cutoff": 8192,
+    "peak_upper": "213076401888881/4000000000000000000",
+    "survival_upper": "222079532501789909/8000000000000000000",
+    "gap_lower": "772640558084409262519846369119343632449/131088000000000000000000000000000000000000",
+    "error_upper": "27805781928855907935825437/7970427380000000000000000000"
+  },
+  {
+    "radius": 12,
+    "last_crossover": 15086,
+    "all_crossovers": [
+      22,
+      15086
+    ],
+    "ties_on_hit_parity_from_radius": [],
+    "eventually_higher": "kjos_hanssen",
+    "cutoff": 246340,
+    "scale": 4000000000000000000,
+    "exact_fallbacks": 0,
+    "constant_cutoff": 9216,
+    "peak_upper": "75363235680117/1600000000000000000",
+    "survival_upper": "54530150118147923/2000000000000000000",
+    "gap_lower": "764137112777679847718176517485288220569/147472000000000000000000000000000000000000",
+    "error_upper": "37025599339901745639629253/12136679120000000000000000000"
+  },
+  {
+    "radius": 13,
+    "last_crossover": 19165,
+    "all_crossovers": [
+      25,
+      19165
+    ],
+    "ties_on_hit_parity_from_radius": [],
+    "eventually_higher": "kjos_hanssen",
+    "cutoff": 300110,
+    "scale": 4000000000000000000,
+    "exact_fallbacks": 0,
+    "constant_cutoff": 10816,
+    "peak_upper": "81817571343/1953125000000000",
+    "survival_upper": "214104690303208913/8000000000000000000",
+    "gap_lower": "793370041242732606036068961081804325971/173072000000000000000000000000000000000000",
+    "error_upper": "19852954670822412051039753/7205280968000000000000000000"
+  },
+  {
+    "radius": 14,
+    "last_crossover": 23982,
+    "all_crossovers": [
+      26,
+      23982
+    ],
+    "ties_on_hit_parity_from_radius": [],
+    "eventually_higher": "kjos_hanssen",
+    "cutoff": 361420,
+    "scale": 4000000000000000000,
+    "exact_fallbacks": 0,
+    "constant_cutoff": 12544,
+    "peak_upper": "149856919263087/4000000000000000000",
+    "survival_upper": "210123945487294641/8000000000000000000",
+    "gap_lower": "163730836643021583555498945015278973649/40144000000000000000000000000000000000000",
+    "error_upper": "63856364347649875891507031/26124883280000000000000000000"
+  },
+  {
+    "radius": 15,
+    "last_crossover": 29607,
+    "all_crossovers": [
+      27,
+      29607
+    ],
+    "ties_on_hit_parity_from_radius": [],
+    "eventually_higher": "kjos_hanssen",
+    "cutoff": 430750,
+    "scale": 4000000000000000000,
+    "exact_fallbacks": 0,
+    "constant_cutoff": 14400,
+    "peak_upper": "269458785478283/8000000000000000000",
+    "survival_upper": "206231957516531677/8000000000000000000",
+    "gap_lower": "1681211947178730793660404719408590210817/460832000000000000000000000000000000000000",
+    "error_upper": "3238847643486124060310177/1484364500000000000000000000"
+  },
+  {
+    "radius": 16,
+    "last_crossover": 36118,
+    "all_crossovers": [
+      28,
+      36118
+    ],
+    "ties_on_hit_parity_from_radius": [],
+    "eventually_higher": "kjos_hanssen",
+    "cutoff": 508580,
+    "scale": 4000000000000000000,
+    "exact_fallbacks": 0,
+    "constant_cutoff": 16384,
+    "peak_upper": "121727178253931/4000000000000000000",
+    "survival_upper": "202458734904753059/8000000000000000000",
+    "gap_lower": "171947628853428751020114910132010049669/52432000000000000000000000000000000000000",
+    "error_upper": "101343931167199505752294989/51730723280000000000000000000"
+  },
+  {
+    "radius": 17,
+    "last_crossover": 43591,
+    "all_crossovers": [
+      29,
+      43591
+    ],
+    "ties_on_hit_parity_from_radius": [],
+    "eventually_higher": "kjos_hanssen",
+    "cutoff": 595390,
+    "scale": 4000000000000000000,
+    "exact_fallbacks": 0,
+    "constant_cutoff": 18496,
+    "peak_upper": "44193535301767/1600000000000000000",
+    "survival_upper": "99409873082936917/4000000000000000000",
+    "gap_lower": "350590249786232086044091488027485275249/118380800000000000000000000000000000000000",
+    "error_upper": "256906481695649486118945467/141795700840000000000000000000"
+  },
+  {
+    "radius": 18,
+    "last_crossover": 52104,
+    "all_crossovers": [
+      30,
+      52104
+    ],
+    "ties_on_hit_parity_from_radius": [],
+    "eventually_higher": "kjos_hanssen",
+    "cutoff": 691660,
+    "scale": 4000000000000000000,
+    "exact_fallbacks": 0,
+    "constant_cutoff": 20736,
+    "peak_upper": "201410092419757/8000000000000000000",
+    "survival_upper": "97660733533626029/4000000000000000000",
+    "gap_lower": "891172633852200590943720365604539907667/331792000000000000000000000000000000000000",
+    "error_upper": "157229399290334808105754033/95678711120000000000000000000"
+  },
+  {
+    "radius": 19,
+    "last_crossover": 61737,
+    "all_crossovers": [
+      33,
+      61737
+    ],
+    "ties_on_hit_parity_from_radius": [],
+    "eventually_higher": "kjos_hanssen",
+    "cutoff": 797870,
+    "scale": 4000000000000000000,
+    "precision_retry_through": 61737,
+    "retry_scale": 400000000000000000000000000,
+    "exact_fallbacks": 0,
+    "constant_cutoff": 23104,
+    "peak_upper": "184306478172627/8000000000000000000",
+    "survival_upper": "191964830361315157/8000000000000000000",
+    "gap_lower": "36164954912277285193437373778390964611/14787200000000000000000000000000000000000",
+    "error_upper": "16574577572334700659050477/11071244120000000000000000000"
+  },
+  {
+    "radius": 20,
+    "last_crossover": 72574,
+    "all_crossovers": [
+      34,
+      72574
+    ],
+    "ties_on_hit_parity_from_radius": [],
+    "eventually_higher": "kjos_hanssen",
+    "cutoff": 914500,
+    "scale": 4000000000000000000,
+    "exact_fallbacks": 0,
+    "constant_cutoff": 25600,
+    "peak_upper": "169270150531361/8000000000000000000",
+    "survival_upper": "188747395790313983/8000000000000000000",
+    "gap_lower": "915576409254381367216062340247929204389/409616000000000000000000000000000000000000",
+    "error_upper": "572633397521005208796751/418155125000000000000000000"
+  }
+]

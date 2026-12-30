@@ -269,5 +269,5 @@ This proves a strictly positive difference for all even $`n\ge N`$.
 The odd turns inherit the preceding even value. Together with the
 finite certificate this proves that **320 is the last crossover**.
 The statement concerns the fair-start probability of ever losing at
-radius two. It does not settle the same question for other radii,
-other assignments or the terminal payoff.
+radius two. The [general proof](RADIUS_CROSSOVERS.md) extends the
+calculation to any positive integer radius with the same fair start.

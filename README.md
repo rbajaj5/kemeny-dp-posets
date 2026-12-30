@@ -91,6 +91,14 @@ and under Kjos-Hanssen on every turn from 320 onward. The
 [proof](notes/LAST_CROSSOVER.md) combines a finite calculation with a
 bound that holds for every later turn.
 
+**How does the last crossover depend on the radius?** With the same
+fair start, radius one has none. At every radius $`R\ge2`$ there
+are [at least two reversals](notes/CROSSOVER_EXISTENCE.md). The
+[exact calculation](notes/RADIUS_CROSSOVERS.md) gives last turns
+493, 858 and 1,419 at radii three, four and five, and 72,574 at
+radius 20. As $`R`$ grows, the [last crossover](notes/CROSSOVER_ASYMPTOTICS.md)
+is asymptotic to $`3R^3\log R`$.
+
 **How fast does the chance of losing at the end approach one half?**
 With a fair opening draw and radius two, the shortfall for either rule
 is asymptotic to
@@ -176,6 +184,8 @@ python scripts/run_ballot_games.py
 python scripts/run_convergence.py
 python scripts/run_first_passage.py
 python scripts/prove_last_crossover.py
+python scripts/radius_crossovers.py 3
+python scripts/crossover_witnesses.py
 python scripts/run_experiments.py
 python scripts/run_subset_dp_certificates.py
 ```

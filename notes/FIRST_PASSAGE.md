@@ -96,7 +96,8 @@ tends to zero.
 The ordering changes exactly twice, at 14 and 320. The
 [last-crossover proof](LAST_CROSSOVER.md) checks the signs through
 32,768 by integer intervals and controls all later turns by a uniform
-bound on the error in the comparison.
+bound on the error in the comparison. For other radii see the
+[general verifier and table](RADIUS_CROSSOVERS.md).
 
 ## Proof of the survival asymptotic
 

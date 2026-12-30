@@ -609,6 +609,21 @@ compares the stopped processes to a simple symmetric walk. A uniform
 bound proves the sign for all horizons from 32,768 onward, and integer
 intervals certify the finite prefix.
 
+More generally, radius one has no change of order. At each integer
+radius $`R\ge2`$, the [weighted comparison and finite checks](../notes/CROSSOVER_EXISTENCE.md)
+prove that Bajaj leads at some intermediate turn between two strict
+Kjos-Hanssen leads. A [terminating algorithm](../notes/RADIUS_CROSSOVERS.md)
+gives the last reversal $`C(R)`$ and certifies exactly two reversals
+for each radius from 2 through 20. A [uniform expansion](../notes/CROSSOVER_ASYMPTOTICS.md)
+gives, with natural logarithms,
+
+```math
+C(R)=R^3(3\log R+\log\log R+\kappa+o(1)),\qquad
+\kappa=\log 3+2\gamma-2\log 2-3+E_1(1).
+```
+
+Here $`\gamma`$ is Euler's constant and $`E_1(1)=\int_1^\infty e^{-x}\,dx/x`$.
+
 ## 8. Computation and the three-voter barrier
 
 The repository implements exact Kemeny enumeration for small candidate sets,
