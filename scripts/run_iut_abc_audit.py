@@ -27,7 +27,7 @@ ABC, BCA, CAB = (0, 1, 2), (1, 2, 0), (2, 0, 1)
 
 def rank(scores: tuple[int, int, int]) -> Ranking:
     """A strict descending order. Refuse to break ties implicitly."""
-    if len(set(scores)) != 3:
+    if len(scores) != 3 or len(set(scores)) != 3:
         raise ValueError("the three scores must be distinct")
     return tuple(sorted(range(3), key=scores.__getitem__, reverse=True))
 
@@ -35,13 +35,14 @@ def rank(scores: tuple[int, int, int]) -> Ranking:
 def certificate(ballots: list[Ranking]) -> dict:
     profile = SPACE.profile_from_ballots(ballots)
     cert = exact_kemeny_stability_subset_dp(ballots)
+    optima = GAME.optima(profile)
     return {
         "ballots": [SPACE.ranking_label(v) for v in ballots],
         "costs": dict(zip(map(SPACE.ranking_label, SPACE.rankings), GAME.scores(profile))),
-        "optima": [SPACE.ranking_label(v) for v in GAME.optima(profile)],
+        "optima": [SPACE.ranking_label(v) for v in optima],
         "cost": cert.solution.optimum_cost,
         "radius": cert.uniqueness_radius,
-        "witness": SPACE.ranking_label(cert.destabilizing_ranking),
+        "witness": SPACE.ranking_label(cert.destabilizing_ranking) if len(optima) == 1 else None,
     }
 
 
@@ -59,7 +60,7 @@ def scalar_case(d: int) -> dict:
 
 def factors(n: int) -> dict[int, int]:
     """Trial division for the small positive integers in the audit."""
-    if n < 1:
+    if type(n) is not int or n < 1:
         raise ValueError("expected a positive integer")
     result = {}
     p = 2
@@ -74,6 +75,8 @@ def factors(n: int) -> dict[int, int]:
 
 
 def validate_sum(a: int, b: int, c: int) -> None:
+    if any(type(n) is not int for n in (a, b, c)):
+        raise ValueError("expected integer summands and sum")
     if min(a, b) <= 0 or a + b != c or gcd(a, b) != 1:
         raise ValueError("expected a primitive positive sum")
 
@@ -111,9 +114,13 @@ def arithmetic_case(a: int, b: int, c: int) -> dict:
     scores = prime_scores(a, b, c)
     votes = [rank(s) for s in scores.values()]
     radical = prod(scores)
-    graph = ANALYZER.shortest_loss_paths(
-        SPACE.profile_from_ballots(votes), additions_only=True
-    )
+    cert = certificate(votes)
+    # A first loss of uniqueness requires an initially unique optimum.
+    graph = None
+    if len(cert["optima"]) == 1:
+        graph = ANALYZER.shortest_loss_paths(
+            SPACE.profile_from_ballots(votes), additions_only=True
+        )
     return {
         "triple": [a, b, c],
         "primes": [
@@ -122,8 +129,9 @@ def arithmetic_case(a: int, b: int, c: int) -> dict:
         ],
         "radical": radical, "c_pow_5": c**5, "radical_pow_6": radical**6,
         "unit_constant_holds": c**5 <= radical**6,
-        "certificate": certificate(votes),
-        "addition_paths": graph.path_count, "endpoints": len(graph.endpoints),
+        "certificate": cert,
+        "addition_paths": graph.path_count if graph is not None else None,
+        "endpoints": len(graph.endpoints) if graph is not None else None,
         "sizes": [size_case(a, b, c, k) for k in (1, 4, 16)],
     }
 
