@@ -39,8 +39,10 @@ finds 84 such cases among 3,002 three-candidate profiles through eight ballots.
 **Where else do these five ballots occur?** Ranking three ratios at each
 prime gives exactly this profile for both `230 + 13 = 243` and
 `58,880 + 169 = 59,049`. The [IUT and abc audit](notes/IUT_ABC.md)
-shows what the orders discard, then uses prime powers to reformulate
-the open abc bound in terms of the signed height of CAB.
+shows what the orders discard and proves a prime-power-sensitive
+equivalence using the signed height of CAB. An [external arithmetic
+theorem](https://math.mit.edu/~drew/abc/) gives an explicit bound at
+every precision.
 
 ## Which paths break the lead?
 
@@ -201,6 +203,7 @@ python scripts/radius_crossovers.py 3
 python scripts/crossover_witnesses.py
 python scripts/run_experiments.py
 python scripts/run_iut_abc_audit.py --check
+python -I -S scripts/independent_iut_abc.py
 python scripts/run_subset_dp_certificates.py
 ```
 

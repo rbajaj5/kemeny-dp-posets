@@ -4,9 +4,13 @@
 
 - Added a scalar comparison motivated by IUT III and two primitive sums
   that reproduce the five-ballot example with identical prime labels.
-- Derived the signed height for cyclic profiles and a prime-power-sensitive
-  reformulation of abc. The uniform estimate remains open. Added exact
-  examples, a verifier and regression tests.
+- Extended the scalar obstruction to full orders and the signed height
+  formula to arbitrary three-candidate profiles. Proved the power-lift
+  reduction, the necessity of the correction and sharp rounding limits.
+- Corrected the status of the uniform estimate. Derived a bound and a
+  finite cutoff for optimal constants from the external Lean abc result.
+- Added an independent verifier and fixed the first-loss calculation for
+  initially tied prime ballots. The committed examples are unchanged.
 
 ## 0.18.0 - 2026-12-30
 
