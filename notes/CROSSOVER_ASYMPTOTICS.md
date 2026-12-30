@@ -32,8 +32,8 @@ These are the constants in the [terminal-loss calculation](CONVERGENCE_RATES.md)
 although the event here is first passage. The implicit equation estimates
 the location of the crossover. Use the [finite verifier](../scripts/radius_crossovers.py)
 for its exact turn. This proof does not require a conjecture about the
-number of earlier changes of order. The [separate uniqueness proof](TWO_CROSSOVERS.md)
-shows that for sufficiently large radii there is just one earlier change.
+number of earlier changes of order. The [separate count](EFFECTIVE_CROSSOVERS.md)
+shows that there is just one earlier change for each $`R\ge2`$.
 
 ## 1. Size of the limiting difference
 

@@ -15,9 +15,10 @@ change of strict sign from $`R^2/\log R`$ onward. More precisely,
 - $`F(n)-F(n-2)>0`$ for $`R^3\log R\le n\le 5R^3\log R`$.
 - $`F(n)>0`$ for $`n\ge 5R^3\log R`$.
 
-This allows an equality at the transition. The result does not give
-a numerical threshold for “sufficiently large”. All logarithms are
-natural. The key estimate concerns the probability of a **first hit
+This allows an equality at the transition. A [weighted comparison](EFFECTIVE_LATE.md)
+gives explicit cutoffs for uniqueness and is used in the [proof for all
+radii](EFFECTIVE_CROSSOVERS.md). All logarithms here are natural.
+The key estimate concerns the probability of a **first hit
 at a specified turn**, which controls the discrete increment of $`F`$.
 
 ## Signs outside the transition interval

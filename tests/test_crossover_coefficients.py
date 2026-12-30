@@ -1,8 +1,8 @@
-"""Check the terminal coefficients in CROSSOVER_EARLY and TWO_CROSSOVERS."""
+"""Check the terminal and conditional suffix coefficients in the crossover proofs."""
 
+import unittest
 from fractions import Fraction as F
 from math import comb
-import unittest
 
 from kemeny_dp import SwitchingTurns, kjos_hanssen_switch
 
@@ -66,6 +66,43 @@ def gap_coefficients(a, b, outer):
 
 
 class CrossoverCoefficientTests(unittest.TestCase):
+    def test_conditional_displacement_sign(self):
+        # Check both conditional suffix formulas in EFFECTIVE_DIFFUSIVE
+        # by propagating the bit and number of new ones independently.
+        for k in (1, 5, 100):
+            for bit in (0, 1):
+                states = {(0, bit): F(1)}
+                for t in range(1, 17):
+                    updated = {}
+                    for (ones, last), mass in states.items():
+                        p = F(k + ones + 2, 2 * (k + ones + 1))
+                        for b in (0, 1):
+                            key = (ones + b, b)
+                            updated[key] = updated.get(key, 0) + mass * (p if last != b else 1-p)
+                    states = updated
+                    if t % 2:
+                        continue
+                    h = t // 2
+                    actual = sum(mass * ((ones > h) - (ones < h))
+                                 for (ones, _), mass in states.items())
+                    # 2 B^(h+1) (E_(k+h) prod q_j - 1) / (1-z)
+                    base = [F(2)] * (h + 1)
+                    for _ in range(h + 1):
+                        base = multiply(base, (1,), (2, -1))
+                    series = base
+                    for j in range(k, k + h + 1):
+                        num = (2, -4, 2) if j < k + h else (0, 1, -2, 1)
+                        delta = multiply(series, num, (2*j + 2, -j))
+                        series = [x-y for x, y in zip(series, delta)]
+                    predicted = series[h] - base[h]
+                    if bit == 0:
+                        extra = multiply([F(2)] + [F(0)] * h, (1,), (2*k + 2, -k))
+                        for j in range(k + 1, k + h):
+                            extra = multiply(extra, (j, 2), (2*j + 2, -j))
+                        j = k + h
+                        predicted += extra[h] + multiply(extra, (j, 2), (2*j + 2, -j))[h-1]
+                    self.assertEqual(actual, predicted, (k, bit, h))
+
     def test_bajaj_binomial_coefficient(self):
         rule = SwitchingTurns(lambda t, k: F(t + 1, 2 * t))
         for n in range(4, 14):

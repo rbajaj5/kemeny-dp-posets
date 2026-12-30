@@ -1,5 +1,13 @@
 # Changelog
 
+## 0.18.0 - 2026-12-30
+
+- Proved exactly two changes of order for the fair-start first-loss
+  probabilities at every integer radius of at least two. The uniform
+  argument applies from radius 821.
+- Added reproducible interval checks and finite comparisons for radii
+  31 through 820, completing the earlier certificates through 30.
+
 ## 0.17.0 - 2026-12-30
 
 - Proved that the fair-start first-loss probabilities cross exactly

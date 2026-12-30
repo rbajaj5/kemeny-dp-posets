@@ -6,8 +6,8 @@ probability on turn $`R`$, Bajaj gives the higher probability on some
 later turn, and Kjos-Hanssen gives the higher probability on all
 sufficiently late turns. For $`R\ge5`$ the intermediate turn can be
 taken at or before $`3R`$. This proves that the last crossover exists.
-There are [exactly two for all sufficiently large radii](TWO_CROSSOVERS.md).
-The exact count for every radius remains open here.
+The [separate count](EFFECTIVE_CROSSOVERS.md) proves that there are
+exactly two reversals at every integer radius $`R\ge2`$.
 
 Write $`T`$ for first loss and $`L(h)=\Pr(T\le h)`$. At $`h=R`$
 only a run of attacks can hit. Bajaj forces a flip after the first

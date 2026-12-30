@@ -624,21 +624,25 @@ C(R)=R^3(3\log R+\log\log R+\kappa+o(1)),\qquad
 
 Here $`\gamma`$ is Euler's constant and $`E_1(1)=\int_1^\infty e^{-x}\,dx/x`$.
 
-**Number of reversals.** For all sufficiently large $`R`$ there are
-[exactly two](../notes/TWO_CROSSOVERS.md). The first occurs at
+**Number of reversals.** At every integer $`R\ge2`$ there are
+[exactly two](../notes/EFFECTIVE_CROSSOVERS.md), ignoring equalities.
+The [asymptotic analysis](../notes/TWO_CROSSOVERS.md) places the first at
 
 ```math
 C_1(R)=R+\frac{2R}{\log R}\left(W\!\left(\frac{\log R}{8}\right)+o(1)\right),
 \qquad W(x)e^{W(x)}=x,\quad W(x)>0\quad(x>0).
 ```
 
-Near this switch the ratio of cumulative loss probabilities decreases
-on successive possible hit turns. The intermediate comparison favors
-Bajaj. Near the last switch the mass of a first hit on a given turn is
-higher for Kjos-Hanssen, so the cumulative difference increases.
-The proof supplies no explicit cutoff for the large-radius result.
-The conjecture of exactly two reversals for **every** $`R\ge2`$
-therefore remains open here.
+For $`R\ge821`$ an [interval argument](../notes/EFFECTIVE_EARLY.md)
+proves one reversal by $`3R/2`$. Bajaj then gives the higher probability
+through $`2R^2`$. For the difference $`F=L_K-L_B`$, the
+[weighted inequality](../notes/EFFECTIVE_LATE.md)
+$`nF(n)>(n-1)F(n-2)`$ holds from $`2R^2`$ on turns of hit parity.
+Once $`F`$ becomes nonnegative, it stays strictly positive at subsequent
+hit turns. Eventual positivity therefore forces exactly one more change.
+For radii 31 through 820, [finite prefix checks](../results/first_crossovers.csv)
+reach the applicable uniform estimates. The individual certificates
+above cover the remaining radii.
 
 ## 8. Computation and the three-voter barrier
 

@@ -13,18 +13,11 @@ counting reversals. Only turns $`n\equiv R\pmod 2`$ can change the
 comparison. We restrict to this parity throughout. All logarithms
 are natural.
 
-This result leaves a finite range of possible exceptions. The proof
-does not give a numerical value for $`R_0`$.
-The [existence proof](CROSSOVER_EXISTENCE.md) gives at least two
-reversals for every $`R\ge2`$. The [finite certificates](../results/radius_crossovers.json)
-settle the exact count for the individual radii listed there.
-
-**What a counterexample would require.** Every radius $`R\ge2`$
-starts and ends with $`F>0`$, and has $`F < 0`$ at some intermediate
-turn. Thus a counterexample must have at least four strict changes.
-Equivalently, there would be three turns $`i < j < k`$ with
-$`F(i) < 0`$, $`F(j)>0`$ and $`F(k) < 0`$. A tie between strict
-signs of the same kind cannot create a counterexample.
+The [effective proof](EFFECTIVE_CROSSOVERS.md) gives $`R_0=821`$
+for the count and settles every radius from 2 to 820 by combining
+finite calculations with tail estimates. The argument below gives
+the asymptotic locations of the two changes. Its auxiliary estimates
+can have different thresholds.
 
 ## Proof outline
 

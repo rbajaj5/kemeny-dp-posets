@@ -93,18 +93,18 @@ bound that holds for every later turn.
 
 **How does the last crossover depend on the radius?** With the same
 fair start, radius one has none. At every radius $`R\ge2`$ there
-are [at least two reversals](notes/CROSSOVER_EXISTENCE.md). The
+are [exactly two reversals](notes/EFFECTIVE_CROSSOVERS.md). The
 [exact calculation](notes/RADIUS_CROSSOVERS.md) gives last turns
 493, 858 and 1,419 at radii three, four and five, and 72,574 at
 radius 20. As $`R`$ grows, the [last crossover](notes/CROSSOVER_ASYMPTOTICS.md)
 is asymptotic to $`3R^3\log R`$.
 
-**Are there always exactly two reversals?** We can [prove this for
-all sufficiently large radii](notes/TWO_CROSSOVERS.md) and certify
-it separately for radii 2 through 30. The first change occurs at
-$`R+(2+o(1))R\log\log R/\log R`$. The proof gives no numerical
-threshold where the large-radius theorem takes over, so a finite
-range of possible exceptions remains unchecked.
+**Which rule gives the higher chance of ever losing the lead?**
+Kjos-Hanssen first, then Bajaj, then Kjos-Hanssen again. Equalities
+are skipped. The [computer-assisted proof](notes/EFFECTIVE_CROSSOVERS.md)
+covers every integer $`R\ge2`$ with a uniform bound from 821 and
+finite checks below it. The [first change](notes/CROSSOVER_EARLY.md)
+occurs at $`R+(2+o(1))R\log\log R/\log R`$ as $`R`$ grows.
 
 **How fast does the chance of losing at the end approach one half?**
 With a fair opening draw and radius two, the shortfall for either rule

@@ -7,7 +7,7 @@ the incumbent later recovers. The [terminal payoff](CONVERGENCE_RATES.md)
 asks a different question.
 
 **Result.** Radius one has no crossover. At every integer radius
-$`R\ge2`$ there are [at least two reversals](CROSSOVER_EXISTENCE.md).
+$`R\ge2`$ there are [exactly two reversals](EFFECTIVE_CROSSOVERS.md).
 The last one is always a switch to a higher loss probability under
 Kjos-Hanssen. The [algorithm](../scripts/radius_crossovers.py) below
 terminates for every input radius and returns the exact answer.
@@ -85,10 +85,10 @@ are zero before turn $`R`$.
 | 30 | 48 | 265,644 |
 
 These [certificates](../results/radius_crossovers.json) prove exactly
-two changes for each radius from 2 through 30. The [large-radius
-proof](TWO_CROSSOVERS.md) also gives exactly two reversals beyond
-an unspecified threshold. The algorithm makes no assumption about
-the number of changes.
+two changes for each radius from 2 through 30. The [proof for all
+radii](EFFECTIVE_CROSSOVERS.md) uses these certificates, shorter
+calculations through radius 820 and uniform inequalities thereafter.
+The algorithm here makes no assumption about the number of changes.
 
 ## Reproduce a value
 
