@@ -182,6 +182,31 @@ laws, the [breakdown comparison](notes/BREAKDOWN_COMPARISON.md) relates the
 integer radius to the zero-plus contamination threshold under half-L1
 total variation and explains when the bound is strict.
 
+## When does a ranking need a majority?
+
+CAB, ABC and BAC are the only allowed ballots in this example. Both
+alternatives to CAB put A before C. Since C and A are adjacent in CAB,
+the number of CAB votes determines both its win and its stability.
+
+```python
+from kemeny_dp import majority_certificate, exact_kemeny_stability_subset_dp_counts
+
+cab, abc, bac = (2, 0, 1), (0, 1, 2), (1, 0, 2)
+counts = {cab: 6, abc: 2, bac: 1}
+assert majority_certificate(cab, counts).reversed_pair == (2, 0)
+assert exact_kemeny_stability_subset_dp_counts(counts).uniqueness_radius == 3
+```
+
+The [adjacent-pair criterion](notes/PANEL_DEPENDENCE.md) characterizes
+when this works. If the test fails, it constructs a profile where the
+target wins without a majority, with a sharp worst-case size bound.
+
+In the [nine-ballot calculation](results/panel_dependence.json), sampling
+individual ballots independently gives CAB an 85.52% chance of winning.
+Sampling whole rows gives 100%. Giving two identical columns one combined
+vote and sampling individual ballots gives 50%. The [simulation](results/panel_simulation.json)
+uses count histograms to represent ten trillion panels.
+
 ## Reproduce the checks
 
 ```bash
@@ -195,6 +220,7 @@ python scripts/radius_crossovers.py 3
 python scripts/crossover_witnesses.py
 python scripts/run_experiments.py
 python scripts/run_subset_dp_certificates.py
+python scripts/run_panel_dependence.py
 ```
 
 The [provenance ledger](PROVENANCE.md) separates proofs, finite computations

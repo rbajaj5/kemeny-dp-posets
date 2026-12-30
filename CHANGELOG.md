@@ -1,5 +1,13 @@
 # Changelog
 
+## Unreleased
+
+- Characterized when a ranking needs a strict majority to win and proved
+  a sharp size bound for counterexamples at a prescribed deficit and radius.
+- Added subset DP and stability certificates for integer ballot counts.
+- Added exact bounds for panels with limited independence and a reproducible
+  simulation using multinomial counts.
+
 ## 0.18.0 - 2026-12-30
 
 - Proved exactly two changes of order for the fair-start first-loss
