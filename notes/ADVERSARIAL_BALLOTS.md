@@ -116,6 +116,11 @@ For strict alternation starting with Max this reduces to odd `h` and
 `R(P) = 1`. Move order matters for the score example above, whereas the
 terminal uniqueness payoff depends only on the balance.
 
+An alternative attack is to add the reverse of the original winner.
+This reduces every normalized gap by one. The
+[Hasse path argument](HASSE_PATHS.md) tracks that winner after a loss
+and handles both terminal outcomes and the first time the lead is lost.
+
 ## Random turns and a switching rule
 
 Ravi Andrew Bajaj's [2015 post on potential theory](https://rabajaj.wordpress.com/2015/05/05/discrete-stochastic-processes-2-potential-theory/)
@@ -262,7 +267,8 @@ is smaller for Bajaj's rule.
 **Proved.** For any fixed positive uniqueness radius, the probability
 that the incumbent is tied or displaced at the end tends to **one half**
 under Kjos-Hanssen's rule, for either assignment. This is a terminal
-event. The probability of ever losing the lead is a different question.
+event. The [first-loss distribution](HASSE_PATHS.md#the-first-loss-and-the-final-result)
+counts temporary losses as well.
 
 Let `G_k` count zeros between the k-th and (k+1)-st ones. During that
 gap the count stays at k. With fresh independent draws, successive gaps

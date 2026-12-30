@@ -1,5 +1,6 @@
 import unittest
 from fractions import Fraction
+from unittest.mock import patch
 
 from kemeny_dp.core import RankingSpace
 from kemeny_dp.law_hierarchy import (
@@ -51,6 +52,44 @@ class LawHierarchyTests(unittest.TestCase):
             self.states, hierarchy
         )
         self.assertEqual(recovered, mass)
+
+    def assert_matches_direct_sums(self, states):
+        def direct(values):
+            return {
+                x: sum(
+                    values[y] for y in states if all(a <= b for a, b in zip(x, y))
+                )
+                for x in states
+            }
+
+        total = sum(range(1, len(states) + 1))
+        mass = {x: Fraction(i + 1, total) for i, x in enumerate(states)}
+        signed = {x: Fraction((-1)**i * (i + 1), 7) for i, x in enumerate(states)}
+        hierarchy = upper_set_probabilities(states, mass)
+        recovered = invert_upper_set_probabilities(states, signed)
+        self.assertEqual(hierarchy, direct(mass))
+        self.assertEqual(direct(recovered), signed)
+        self.assertEqual(list(hierarchy), states)
+        self.assertEqual(list(recovered), states)
+
+    def test_unsorted_nonrectangular_ideal_uses_covers(self):
+        # Includes a diamond with two saturated paths and chains of length 3.
+        states = [(2, 1), (0, 1), (1, 0), (0, 2), (2, 0), (0, 0), (1, 1)]
+        with patch(
+            "kemeny_dp.law_hierarchy.coordinatewise_leq",
+            side_effect=AssertionError("unexpected pairwise scan"),
+        ):
+            self.assert_matches_direct_sums(states)
+
+    def test_induced_subposets_preserve_comparisons_across_gaps(self):
+        for states in (
+            [(0,), (10**9,), (1,)],
+            [(1, 1), (0, 0), (1, 0)],  # All ranks present, missing (0, 1).
+            [(1, 0), (0, 1), (1, 2), (2, 1)],
+            [(0, 2), (1, 1), (2, 0)],  # Antichain.
+        ):
+            with self.subTest(states=states):
+                self.assert_matches_direct_sums(states)
 
     def test_first_moments_do_not_characterize_three_voter_law(self):
         middle = (1, 1, 1, 0, 0, 0)

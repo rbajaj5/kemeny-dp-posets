@@ -13,6 +13,7 @@ check.
 
 from __future__ import annotations
 
+from collections import defaultdict
 from collections.abc import Mapping, Sequence
 from fractions import Fraction
 
@@ -74,23 +75,66 @@ def validate_probability_mass(
     return completed
 
 
+def _cover_transform(
+    values: dict[Profile, Fraction], *, inverse: bool
+) -> dict[Profile, Fraction] | None:
+    """Sweep a lower ideal, returning None for a general induced subposet.
+
+    Each axis is a collection of chains. Descending additions form suffix
+    sums on a chain. Ascending subtractions undo them before the next axis.
+    Every comparable pair contributes once via the prescribed axis order.
+    For N profiles of dimension d and E covers, this uses E exact arithmetic
+    operations, O(d*N + d*E) expected tuple work and O(N + d) extra space.
+    """
+    layers: dict[int, list[Profile]] = defaultdict(list)
+    for state in values:
+        layers[sum(state)].append(state)
+    if max(layers) + 1 != len(layers):
+        return None
+
+    ranks = range(len(layers))
+    if not inverse:
+        ranks = ranks[::-1]
+    ordered = [state for rank in ranks for state in layers[rank]]
+    axes = range(len(ordered[0]))
+    if inverse:
+        axes = axes[::-1]
+    result = values.copy()
+    for i in axes:
+        for upper in ordered:
+            if upper[i] == 0:
+                continue
+            lower = upper[:i] + (upper[i] - 1,) + upper[i + 1:]
+            if lower not in result:
+                # Missing parents invalidate the chain factorization. The
+                # caller still has the original values for the direct method.
+                return None
+            if inverse:
+                result[lower] -= result[upper]
+            else:
+                result[lower] += result[upper]
+    return result
+
+
 def upper_set_probabilities(
     states: Sequence[Profile],
     mass: Mapping[Profile, Probability],
 ) -> dict[Profile, Fraction]:
     """Compute ``Pr[X >= x]`` at every state using exact arithmetic."""
-    state_tuple = _validated_states(states)
-    completed = validate_probability_mass(state_tuple, mass)
+    completed = validate_probability_mass(states, mass)
+    hierarchy = _cover_transform(completed, inverse=False)
+    if hierarchy is not None:
+        return hierarchy
     return {
         lower: sum(
             (
-                completed[upper]
-                for upper in state_tuple
+                value
+                for upper, value in completed.items()
                 if coordinatewise_leq(lower, upper)
             ),
             Fraction(),
         )
-        for lower in state_tuple
+        for lower in completed
     }
 
 
@@ -112,6 +156,9 @@ def invert_upper_set_probabilities(
         state: _as_fraction(upper_probabilities[state])
         for state in state_tuple
     }
+    recovered = _cover_transform(upper, inverse=True)
+    if recovered is not None:
+        return recovered
 
     descending = sorted(
         state_tuple,

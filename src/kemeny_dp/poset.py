@@ -3,6 +3,7 @@
 from __future__ import annotations
 
 from collections.abc import Iterator
+from math import comb
 
 from .core import Profile, RankingSpace
 
@@ -38,6 +39,30 @@ def hasse_distance(left: Profile, right: Profile) -> int:
     if len(left) != len(right):
         raise ValueError("profiles must use the same ranking space")
     return sum(abs(a - b) for a, b in zip(left, right))
+
+
+def edit_counts(start: Profile, end: Profile) -> Profile:
+    """Coordinates of a shortest edit multiset, additions then removals.
+
+    Separate copies of the axes make both kinds of edit upward moves in
+    the edit order. Any submultiset is a legal prefix from start.
+    """
+    if len(start) != len(end):
+        raise ValueError("profiles must use the same ranking space")
+    if any(type(x) is not int or x < 0 for p in (start, end) for x in p):
+        raise ValueError("profile counts must be nonnegative integers")
+    delta = tuple(b - a for a, b in zip(start, end))
+    return tuple(max(d, 0) for d in delta) + tuple(max(-d, 0) for d in delta)
+
+
+def shortest_path_count(start: Profile, end: Profile) -> int:
+    """Number of shortest undirected Hasse paths, including the empty path."""
+    length, count = 0, 1
+    for n in edit_counts(start, end):
+        # Interleave n identical moves with the earlier coordinates.
+        length += n
+        count *= comb(length, n)
+    return count
 
 
 def weak_compositions(total: int, parts: int) -> Iterator[Profile]:

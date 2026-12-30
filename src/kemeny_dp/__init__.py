@@ -80,6 +80,7 @@ from .sample_aggregate import (
     unrestricted_attention_certificate,
 )
 from .sensitivity import (
+    LossPaths,
     ScoreSensitivity,
     SensitivityAnalyzer,
     SmoothSensitivityResult,
@@ -103,6 +104,7 @@ __all__ = [
     "AggregateOracleMetrics",
     "AttentionCertificate",
     "KemenyAnalyzer",
+    "LossPaths",
     "BernoulliSummary",
     "RankingSpace",
     "ScoreSensitivity",

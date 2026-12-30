@@ -15,6 +15,7 @@ from .subset_dp import SubsetDPResult, exact_kemeny_subset_dp
 Turn = tuple[Literal["max", "min", "coin"], Sequence[Ranking]]
 Objective = Literal["score", "break_uniqueness"]
 Menu = Sequence[Ranking]
+_BitMass = dict[tuple[int, int], Fraction]  # (number of ones, current bit)
 
 
 def _prepare_game(
@@ -91,28 +92,64 @@ class SwitchingTurns:
             return (1, -1)
         return (1,) if self.one_player == "max" else (-1,)
 
+    def _advance(self, turn: int, states: _BitMass) -> _BitMass:
+        """Propagate the supplied mass by one step without renormalizing."""
+        updated: _BitMass = defaultdict(Fraction)
+        for (ones, bit), mass in states.items():
+            p = self._probability(turn, ones)
+            if p < 1:
+                updated[ones + bit, bit] += mass * (1 - p)
+            if p > 0:
+                updated[ones + 1 - bit, 1 - bit] += mass * p
+        return updated
+
     def balance_distribution(self, turns: int) -> dict[int, Fraction]:
         """Forward probabilities for Max moves minus Min moves."""
         if type(turns) is not int or turns < 0:
             raise ValueError("turns must be a nonnegative integer")
         if turns == 0:
             return {0: Fraction(1)}
-        states = {(1, 1): Fraction(1)}  # (number of ones, current bit)
+        states = {(1, 1): Fraction(1)}
         for i in range(1, turns):
-            updated: dict[tuple[int, int], Fraction] = defaultdict(Fraction)
-            for (ones, bit), mass in states.items():
-                p = self._probability(i, ones)
-                if p < 1:
-                    updated[ones + bit, bit] += mass * (1 - p)
-                if p > 0:
-                    updated[ones + 1 - bit, 1 - bit] += mass * p
-            states = updated
+            states = self._advance(i, states)
         law: dict[int, Fraction] = defaultdict(Fraction)
         signs = self._orientations()
         for (ones, _), mass in states.items():
             for sign in signs:
                 law[sign * (2 * ones - turns)] += mass / len(signs)
         return dict(sorted(law.items()))
+
+    def first_loss_distribution(self, turns: int, radius: int) -> dict[int, Fraction]:
+        """Exact first loss of uniqueness under unrestricted optimal play.
+
+        Start with a unique winner at the given positive Hasse radius.
+        Max adds its reverse and Min adds the winner, so the first loss
+        occurs when the excess of Max turns first reaches the radius.
+        Keys are turns with positive first-hit mass. The missing mass is
+        the probability of retaining the unique lead through all turns.
+        """
+        if type(turns) is not int or turns < 0:
+            raise ValueError("turns must be a nonnegative integer")
+        if type(radius) is not int or radius < 1:
+            raise ValueError("radius must be a positive integer")
+        if turns < radius:
+            return {}
+        hits: dict[int, Fraction] = defaultdict(Fraction)
+        signs = self._orientations()
+        for sign in signs:
+            states = {(1, 1): Fraction(1, len(signs))}
+            for i in range(1, turns + 1):
+                # A first hit must be a Max step landing exactly at the
+                # boundary sign * (2 * ones - i) = radius.
+                if i >= radius and (i - radius) % 2 == 0:
+                    ones = (i + sign * radius) // 2
+                    mass = states.pop((ones, int(sign == 1)), None)
+                    if mass is not None:
+                        hits[i] += mass
+                if not states or i == turns:
+                    break
+                states = self._advance(i, states)
+        return dict(sorted(hits.items()))
 
     def game_value(
         self,

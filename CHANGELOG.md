@@ -1,5 +1,16 @@
 # Changelog
 
+## 0.13.0 - 2026-12-30
+
+- Added signed heights for a fixed ranking, shortest loss paths, exact
+  path counts and a Hasse diagram of the five-ballot example.
+- Added first-loss distributions under switching turns and checked the
+  stopping game against backward induction.
+- Compute upper-set probabilities and Möbius inversion on lower ideals
+  by sweeping Hasse covers. Arbitrary state sets retain direct comparison.
+- A one-candidate election has no possible loss. Both radius methods
+  now raise `ValueError` there. The ranking sensitivity bound stays zero.
+
 ## 0.12.0 - 2026-12-30
 
 - Derived parity-dependent convergence rates for Bajaj and Kjos-Hanssen

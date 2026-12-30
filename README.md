@@ -36,6 +36,20 @@ catch ABC. BCA costs 8, yet each new BCA ballot closes the gap by two.
 **Two BCA ballots force a tie.** The [subset DP audit](results/subset_dp_certificates.json)
 finds 84 such cases among 3,002 three-candidate profiles through eight ballots.
 
+## Which paths break the lead?
+
+Read the Hasse diagram upward from the five ballots. Each line adds one
+ballot and lowers ABC's remaining distance to loss by one. The seven
+shortest sequences reach five tied profiles. Adding BCA then CBA, for
+example, reaches the same profile as adding CBA then BCA.
+
+![Seven shortest sequences of additions lead to five ties](artifacts/hasse_loss_paths.svg)
+
+Allowing removals gives **14 shortest paths to nine profiles**. The
+[path solver and proof](notes/HASSE_PATHS.md) show how to count the
+orders of edits, recover the endpoint distribution by Möbius inversion
+and compute the distance back to a unique lead.
+
 ## Who gets to move?
 
 Max adds ballots to disrupt the result. Min adds ballots to defend it.
@@ -57,6 +71,11 @@ one player by a single fair draw. Fixing it to Max gives 55/144 and fixing
 it to Min gives 3/64. The [switching analysis](notes/ADVERSARIAL_BALLOTS.md#counting-ones)
 explains why the difference fades and how to compute the score when
 future moves are unknown.
+
+**Can ABC lose the lead and recover?** Under Kjos-Hanssen's rule, the
+chance of a loss at any point through turn four is 31/128. ABC regains
+its sole lead by the end with probability 1/36 overall. See the
+[first-loss calculation](notes/HASSE_PATHS.md#the-first-loss-and-the-final-result).
 
 **How fast do the probabilities approach one half?** With a fair opening
 draw and radius two, the shortfall for either rule is asymptotic to
@@ -137,6 +156,7 @@ total variation and explains when the bound is strict.
 
 ```bash
 python -m unittest discover -s tests -v
+python scripts/run_hasse_paths.py
 python scripts/run_ballot_games.py
 python scripts/run_convergence.py
 python scripts/run_experiments.py

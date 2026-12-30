@@ -42,6 +42,41 @@ class SwitchingTurnsTests(unittest.TestCase):
                         direct[sign * (2 * sum(path) - turns)] += mass
                 self.assertEqual(rule.balance_distribution(turns), direct)
 
+    def test_first_loss_by_enumerating_binary_paths(self):
+        def bajaj(i, ones):
+            return Fraction(i + 1, 2 * i)
+
+        turns = 7
+        for switch in (bajaj, kjos_hanssen_switch):
+            for player, signs in (("max", (1,)), ("min", (-1,)), ("random", (-1, 1))):
+                rule = SwitchingTurns(switch, one_player=player)
+                expected = [defaultdict(Fraction) for _ in range(turns + 2)]
+                for tail in product((0, 1), repeat=turns - 1):
+                    path = (1,) + tail
+                    mass = Fraction(1, len(signs))
+                    for i in range(1, turns):
+                        p = switch(i, sum(path[:i]))
+                        mass *= p if path[i] != path[i - 1] else 1 - p
+                    if not mass:
+                        continue
+                    for sign in signs:
+                        balance = peak = 0
+                        for i, bit in enumerate(path, 1):
+                            balance += sign if bit else -sign
+                            if balance > peak:
+                                peak = balance
+                                expected[peak][i] += mass
+                self.assertEqual(rule.first_loss_distribution(0, 1), {})
+                for radius in range(1, turns + 2):
+                    hits = rule.first_loss_distribution(turns, radius)
+                    self.assertEqual(hits, expected[radius])
+
+    def test_first_loss_can_precede_recovery(self):
+        rule = SwitchingTurns(lambda i, k: 1, one_player="max")
+        self.assertEqual(rule.first_loss_distribution(4, 1), {1: Fraction(1)})
+        self.assertEqual(rule.balance_distribution(4), {0: Fraction(1)})
+        self.assertEqual(rule.first_loss_distribution(4, 2), {})
+
     def test_three_turn_score_with_unrevealed_future_movers(self):
         menus = [RANKINGS] * 3
         for player, expected in (
@@ -109,10 +144,17 @@ class SwitchingTurnsTests(unittest.TestCase):
         for turns in (-1, True, 2.0):
             with self.assertRaises(ValueError):
                 rule.balance_distribution(turns)
+            with self.assertRaises(ValueError):
+                rule.first_loss_distribution(turns, 1)
+        for radius in (-1, 0, True, 2.0):
+            with self.assertRaises(ValueError):
+                rule.first_loss_distribution(0, radius)
         for p in (Fraction(-1, 2), Fraction(3, 2)):
             with self.assertRaises(ValueError):
                 invalid = SwitchingTurns(lambda i, n: p, one_player="min")
                 invalid.balance_distribution(2)
+            with self.assertRaises(ValueError):
+                invalid.first_loss_distribution(2, 2)
         for menus in ([[]], [[(0, 1)]], [[(0, 0, 2)]]):
             with self.assertRaises(ValueError):
                 rule.game_value([ABC], menus)

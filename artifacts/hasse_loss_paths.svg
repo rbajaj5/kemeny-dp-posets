@@ -1,0 +1,66 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="451" viewBox="0 0 1200 451" role="img" aria-labelledby="title desc">
+<title id="title">Seven shortest paths to five tied profiles</title>
+<desc id="desc">Read upward from ABC three times, BCA and CAB. Each edge adds a ballot. BCA and CBA commute, as do CAB and CBA.</desc>
+<rect width="1200" height="451" rx="16" fill="#f6f8fc"/>
+<g font-family="Segoe UI, Arial, sans-serif" fill="#172c4a">
+<text x="40" y="45" font-size="27" font-weight="bold">Seven shortest paths to five ties</text>
+<text x="40" y="76" font-size="18" fill="#40526c">Read upward. Each edge adds one ballot. Each box lists all additions since the start.</text>
+<text x="22" y="383" font-size="17" fill="#40526c">H = 2</text>
+<text x="22" y="264" font-size="17" fill="#40526c">H = 1</text>
+<text x="22" y="145" font-size="17" fill="#40526c">H = 0</text>
+<line x1="600" y1="348" x2="392" y2="287" stroke="#53708e" stroke-width="3"/>
+<line x1="600" y1="348" x2="808" y2="287" stroke="#53708e" stroke-width="3"/>
+<line x1="600" y1="348" x2="600" y2="287" stroke="#53708e" stroke-width="3"/>
+<line x1="392" y1="229" x2="184" y2="168" stroke="#53708e" stroke-width="3"/>
+<line x1="392" y1="229" x2="392" y2="168" stroke="#53708e" stroke-width="3"/>
+<line x1="808" y1="229" x2="1016" y2="168" stroke="#53708e" stroke-width="3"/>
+<line x1="808" y1="229" x2="808" y2="168" stroke="#53708e" stroke-width="3"/>
+<line x1="600" y1="229" x2="392" y2="168" stroke="#53708e" stroke-width="3"/>
+<line x1="600" y1="229" x2="808" y2="168" stroke="#53708e" stroke-width="3"/>
+<line x1="600" y1="229" x2="600" y2="168" stroke="#53708e" stroke-width="3"/>
+<g transform="translate(600 377)" text-anchor="middle" fill="#ffffff">
+<rect x="-144" y="-33" width="288" height="66" rx="10" fill="#172c4a" stroke="#ffffff" stroke-width="1.5"/>
+<text y="-4" font-size="20" font-weight="bold">3 ABC + BCA + CAB</text>
+<text y="20" font-size="16">ABC wins</text>
+</g>
+<g transform="translate(392 258)" text-anchor="middle" fill="#085e57">
+<rect x="-92" y="-33" width="184" height="66" rx="10" fill="#e1f3ee" stroke="#085e57" stroke-width="1.5"/>
+<text y="-4" font-size="20" font-weight="bold">BCA</text>
+<text y="20" font-size="16">ABC wins</text>
+</g>
+<g transform="translate(600 258)" text-anchor="middle" fill="#085e57">
+<rect x="-92" y="-33" width="184" height="66" rx="10" fill="#e1f3ee" stroke="#085e57" stroke-width="1.5"/>
+<text y="-4" font-size="20" font-weight="bold">CBA</text>
+<text y="20" font-size="16">ABC wins</text>
+</g>
+<g transform="translate(808 258)" text-anchor="middle" fill="#085e57">
+<rect x="-92" y="-33" width="184" height="66" rx="10" fill="#e1f3ee" stroke="#085e57" stroke-width="1.5"/>
+<text y="-4" font-size="20" font-weight="bold">CAB</text>
+<text y="20" font-size="16">ABC wins</text>
+</g>
+<g transform="translate(184 139)" text-anchor="middle" fill="#8b3906">
+<rect x="-92" y="-33" width="184" height="66" rx="10" fill="#fff1dd" stroke="#8b3906" stroke-width="1.5"/>
+<text y="-4" font-size="20" font-weight="bold">BCA + BCA</text>
+<text y="20" font-size="16">2-way tie · 1 path</text>
+</g>
+<g transform="translate(392 139)" text-anchor="middle" fill="#8b3906">
+<rect x="-92" y="-33" width="184" height="66" rx="10" fill="#fff1dd" stroke="#8b3906" stroke-width="1.5"/>
+<text y="-4" font-size="20" font-weight="bold">BCA + CBA</text>
+<text y="20" font-size="16">2-way tie · 2 paths</text>
+</g>
+<g transform="translate(600 139)" text-anchor="middle" fill="#8b3906">
+<rect x="-92" y="-33" width="184" height="66" rx="10" fill="#fff1dd" stroke="#8b3906" stroke-width="1.5"/>
+<text y="-4" font-size="20" font-weight="bold">CBA + CBA</text>
+<text y="20" font-size="16">3-way tie · 1 path</text>
+</g>
+<g transform="translate(808 139)" text-anchor="middle" fill="#8b3906">
+<rect x="-92" y="-33" width="184" height="66" rx="10" fill="#fff1dd" stroke="#8b3906" stroke-width="1.5"/>
+<text y="-4" font-size="20" font-weight="bold">CBA + CAB</text>
+<text y="20" font-size="16">2-way tie · 2 paths</text>
+</g>
+<g transform="translate(1016 139)" text-anchor="middle" fill="#8b3906">
+<rect x="-92" y="-33" width="184" height="66" rx="10" fill="#fff1dd" stroke="#8b3906" stroke-width="1.5"/>
+<text y="-4" font-size="20" font-weight="bold">CAB + CAB</text>
+<text y="20" font-size="16">2-way tie · 1 path</text>
+</g>
+</g></svg>

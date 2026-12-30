@@ -8,7 +8,7 @@ from itertools import permutations
 from math import comb, exp, isfinite
 
 from .core import KemenyAnalyzer, Profile, Ranking, _normalize_and_count_preferences
-from .poset import neighbors
+from .poset import children, neighbors
 
 
 def _discounted_diameter(diameter: int, beta: float) -> float:
@@ -119,6 +119,33 @@ class SmoothSensitivityResult:
     unseen_tail_bound: float
 
 
+@dataclass(frozen=True)
+class LossPaths:
+    """All shortest paths to losing a unique incumbent, grouped by edit count.
+
+    Edges point away from the initial profile. In the undirected model
+    they may add or remove a ballot. Counts distinguish orders of edits,
+    never identities of voters casting the same ballot.
+    """
+
+    layers: tuple[tuple[Profile, ...], ...]
+    edges: tuple[tuple[Profile, Profile], ...]
+    endpoint_counts: tuple[int, ...]
+
+    @property
+    def radius(self) -> int:
+        return len(self.layers) - 1
+
+    @property
+    def endpoints(self) -> tuple[Profile, ...]:
+        """Boundary profiles, in the same order as endpoint_counts."""
+        return self.layers[-1]
+
+    @property
+    def path_count(self) -> int:
+        return sum(self.endpoint_counts)
+
+
 class SensitivityAnalyzer:
     """Sensitivity calculations sharing a memoized Kemeny analyzer."""
 
@@ -197,23 +224,73 @@ class SensitivityAnalyzer:
     def uniqueness_radius(self, profile: Profile) -> int:
         """Exact cover distance until a unique optimum can lose uniqueness.
 
-        Returns zero when the current profile does not have a unique optimum.
+        Requires at least two candidates. Returns zero on a tie.
         """
         _, optima = self.kemeny.optimum(profile)
         if len(optima) != 1:
             return 0
-        optimum = optima[0]
-        optimum_index = self.space.rankings.index(optimum)
+        return self.incumbent_height(profile, optima[0])
+
+    def incumbent_height(self, profile: Profile, incumbent: Ranking) -> int:
+        """Signed margin in cover steps for one fixed ranking.
+
+        Positive values are the distance to loss. At nonpositive values,
+        1 - height is the distance to restoring sole optimality. An upward
+        cover adding the incumbent raises height by one, and adding its
+        reverse lowers height by one, even after a change of winner.
+        """
+        if self.space.candidate_count < 2:
+            raise ValueError("a finite loss distance needs at least two candidates")
+        try:
+            index = self.space.rankings.index(tuple(incumbent))
+        except ValueError as error:
+            raise ValueError("incumbent is not in this ranking space") from error
         scores = self.kemeny.scores(profile)
-        optimum_score = scores[optimum_index]
-        radius = self.space.diameter + sum(profile) * self.space.diameter + 1
-        for competitor_index, competitor in enumerate(self.space.rankings):
-            if competitor == optimum:
-                continue
-            gap = scores[competitor_index] - optimum_score
-            distance = self.space.distances[optimum_index][competitor_index]
-            radius = min(radius, (gap + distance - 1) // distance)
-        return radius
+        # ceil(gap/d) = -floor(-gap/d), including negative gaps.
+        return min(
+            -((scores[index] - score) // distance)
+            for score, distance in zip(scores, self.space.distances[index])
+            if distance
+        )
+
+    def shortest_loss_paths(
+        self, profile: Profile, *, additions_only: bool = False
+    ) -> LossPaths:
+        """Trace all shortest paths that tie or displace the unique optimum.
+
+        Keep exactly the covers that lower the original incumbent's height
+        by one. A reverse ballot always extends such a prefix to the boundary.
+        Each profile appears once even when many paths lead to it. The graph
+        itself can still be large. Use uniqueness_radius for distance alone.
+        """
+        if type(additions_only) is not bool:
+            raise ValueError("additions_only must be a boolean")
+        optima = self.kemeny.optima(profile)
+        if len(optima) != 1:
+            raise ValueError("shortest loss paths require a unique initial optimum")
+        incumbent = optima[0]
+        radius = self.incumbent_height(profile, incumbent)
+        adjacent = children if additions_only else neighbors
+        layers = [(profile,)]
+        edges = []
+        paths = {profile: 1}
+        for target in range(radius - 1, -1, -1):
+            following: dict[Profile, int] = {}
+            rejected: set[Profile] = set()
+            for source, count in paths.items():
+                for dest in adjacent(source):
+                    if dest in rejected:
+                        continue
+                    if dest not in following:
+                        if self.incumbent_height(dest, incumbent) != target:
+                            rejected.add(dest)
+                            continue
+                        following[dest] = 0
+                    edges.append((source, dest))
+                    following[dest] += count
+            layers.append(tuple(following))
+            paths = following
+        return LossPaths(tuple(layers), tuple(edges), tuple(paths.values()))
 
     def smooth_upper_bound_selected_ranking(
         self, profile: Profile, beta: float
@@ -221,6 +298,9 @@ class SensitivityAnalyzer:
         """A beta-smooth upper bound derived from the uniqueness radius."""
         if not isfinite(beta) or beta <= 0:
             raise ValueError("beta must be finite and positive")
+        if self.space.diameter == 0:
+            self.space.validate_profile(profile)
+            return 0.0
         radius = self.uniqueness_radius(profile)
         exponent = max(radius - 1, 0)
         return self.space.diameter * exp(-beta * exponent)
@@ -253,6 +333,8 @@ class SensitivityAnalyzer:
         self, profile: Profile, *, max_radius: int = 16
     ) -> int:
         """BFS oracle used to check the closed-form radius on small inputs."""
+        if self.space.candidate_count < 2:
+            raise ValueError("a finite loss distance needs at least two candidates")
         _, optima = self.kemeny.optimum(profile)
         if len(optima) != 1:
             return 0
