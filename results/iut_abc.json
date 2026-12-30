@@ -1,0 +1,341 @@
+{
+  "synthetic_scalar_model": [
+    {
+      "D": 21,
+      "Q": 12,
+      "ell": 7,
+      "terms": [
+        9,
+        -6,
+        -45
+      ],
+      "mean": "-14",
+      "mean_at_least_minus_Q": false,
+      "certificate": {
+        "ballots": [
+          "BAC",
+          "ABC",
+          "ACB"
+        ],
+        "costs": {
+          "ABC": 2,
+          "ACB": 3,
+          "BAC": 3,
+          "BCA": 6,
+          "CAB": 6,
+          "CBA": 7
+        },
+        "optima": [
+          "ABC"
+        ],
+        "cost": 2,
+        "radius": 1,
+        "witness": "ACB"
+      }
+    },
+    {
+      "D": 22,
+      "Q": 12,
+      "ell": 7,
+      "terms": [
+        10,
+        -4,
+        -42
+      ],
+      "mean": "-12",
+      "mean_at_least_minus_Q": true,
+      "certificate": {
+        "ballots": [
+          "BAC",
+          "ABC",
+          "ACB"
+        ],
+        "costs": {
+          "ABC": 2,
+          "ACB": 3,
+          "BAC": 3,
+          "BCA": 6,
+          "CAB": 6,
+          "CBA": 7
+        },
+        "optima": [
+          "ABC"
+        ],
+        "cost": 2,
+        "radius": 1,
+        "witness": "ACB"
+      }
+    },
+    {
+      "D": 23,
+      "Q": 12,
+      "ell": 7,
+      "terms": [
+        11,
+        -2,
+        -39
+      ],
+      "mean": "-10",
+      "mean_at_least_minus_Q": true,
+      "certificate": {
+        "ballots": [
+          "BAC",
+          "ABC",
+          "ACB"
+        ],
+        "costs": {
+          "ABC": 2,
+          "ACB": 3,
+          "BAC": 3,
+          "BCA": 6,
+          "CAB": 6,
+          "CBA": 7
+        },
+        "optima": [
+          "ABC"
+        ],
+        "cost": 2,
+        "radius": 1,
+        "witness": "ACB"
+      }
+    }
+  ],
+  "primitive_sums": [
+    {
+      "triple": [
+        230,
+        13,
+        243
+      ],
+      "primes": [
+        {
+          "p": 2,
+          "scores": [
+            1,
+            0,
+            -1
+          ],
+          "ballot": "ABC"
+        },
+        {
+          "p": 3,
+          "scores": [
+            0,
+            -5,
+            5
+          ],
+          "ballot": "CAB"
+        },
+        {
+          "p": 5,
+          "scores": [
+            1,
+            0,
+            -1
+          ],
+          "ballot": "ABC"
+        },
+        {
+          "p": 13,
+          "scores": [
+            -1,
+            1,
+            0
+          ],
+          "ballot": "BCA"
+        },
+        {
+          "p": 23,
+          "scores": [
+            1,
+            0,
+            -1
+          ],
+          "ballot": "ABC"
+        }
+      ],
+      "radical": 8970,
+      "c_pow_5": 847288609443,
+      "radical_pow_6": 520900360822838529000000,
+      "unit_constant_holds": true,
+      "certificate": {
+        "ballots": [
+          "ABC",
+          "CAB",
+          "ABC",
+          "BCA",
+          "ABC"
+        ],
+        "costs": {
+          "ABC": 4,
+          "ACB": 7,
+          "BAC": 7,
+          "BCA": 8,
+          "CAB": 8,
+          "CBA": 11
+        },
+        "optima": [
+          "ABC"
+        ],
+        "cost": 4,
+        "radius": 2,
+        "witness": "BCA"
+      },
+      "addition_paths": 7,
+      "endpoints": 5,
+      "sizes": [
+        {
+          "k": 1,
+          "counts_ABC_BCA_CAB": [
+            7,
+            3,
+            6
+          ],
+          "height_CAB": -1,
+          "radius_CAB": 0,
+          "corrected_radius_over_k": "0"
+        },
+        {
+          "k": 4,
+          "counts_ABC_BCA_CAB": [
+            31,
+            14,
+            25
+          ],
+          "height_CAB": -6,
+          "radius_CAB": 0,
+          "corrected_radius_over_k": "0"
+        },
+        {
+          "k": 16,
+          "counts_ABC_BCA_CAB": [
+            125,
+            59,
+            101
+          ],
+          "height_CAB": -24,
+          "radius_CAB": 0,
+          "corrected_radius_over_k": "0"
+        }
+      ]
+    },
+    {
+      "triple": [
+        58880,
+        169,
+        59049
+      ],
+      "primes": [
+        {
+          "p": 2,
+          "scores": [
+            9,
+            0,
+            -9
+          ],
+          "ballot": "ABC"
+        },
+        {
+          "p": 3,
+          "scores": [
+            0,
+            -10,
+            10
+          ],
+          "ballot": "CAB"
+        },
+        {
+          "p": 5,
+          "scores": [
+            1,
+            0,
+            -1
+          ],
+          "ballot": "ABC"
+        },
+        {
+          "p": 13,
+          "scores": [
+            -2,
+            2,
+            0
+          ],
+          "ballot": "BCA"
+        },
+        {
+          "p": 23,
+          "scores": [
+            1,
+            0,
+            -1
+          ],
+          "ballot": "ABC"
+        }
+      ],
+      "radical": 8970,
+      "c_pow_5": 717897987691852588770249,
+      "radical_pow_6": 520900360822838529000000,
+      "unit_constant_holds": false,
+      "certificate": {
+        "ballots": [
+          "ABC",
+          "CAB",
+          "ABC",
+          "BCA",
+          "ABC"
+        ],
+        "costs": {
+          "ABC": 4,
+          "ACB": 7,
+          "BAC": 7,
+          "BCA": 8,
+          "CAB": 8,
+          "CBA": 11
+        },
+        "optima": [
+          "ABC"
+        ],
+        "cost": 4,
+        "radius": 2,
+        "witness": "BCA"
+      },
+      "addition_paths": 7,
+      "endpoints": 5,
+      "sizes": [
+        {
+          "k": 1,
+          "counts_ABC_BCA_CAB": [
+            7,
+            3,
+            14
+          ],
+          "height_CAB": 7,
+          "radius_CAB": 7,
+          "corrected_radius_over_k": "4"
+        },
+        {
+          "k": 4,
+          "counts_ABC_BCA_CAB": [
+            31,
+            14,
+            57
+          ],
+          "height_CAB": 26,
+          "radius_CAB": 26,
+          "corrected_radius_over_k": "3"
+        },
+        {
+          "k": 16,
+          "counts_ABC_BCA_CAB": [
+            125,
+            59,
+            228
+          ],
+          "height_CAB": 103,
+          "radius_CAB": 103,
+          "corrected_radius_over_k": "11/4"
+        }
+      ]
+    }
+  ]
+}
