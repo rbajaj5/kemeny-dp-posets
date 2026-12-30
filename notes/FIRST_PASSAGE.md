@@ -93,9 +93,10 @@ tends to zero.
 | 1,000 | 0.95148743 | 0.95169020 | Kjos-Hanssen |
 | 8,192 | 0.98312456 | 0.98324182 | Kjos-Hanssen |
 
-Checking every turn from 2 through 8,192 gives exactly two changes of
-order, at 14 and 320. The eventual ordering is proved. Whether there
-are any further crossings after 8,192 is open here.
+The ordering changes exactly twice, at 14 and 320. The
+[last-crossover proof](LAST_CROSSOVER.md) checks the signs through
+32,768 by integer intervals and controls all later turns by a uniform
+bound on the error in the comparison.
 
 ## Proof of the survival asymptotic
 

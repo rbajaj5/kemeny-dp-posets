@@ -84,6 +84,13 @@ leading multiplier is about 1.52602 for Bajaj and 1.51441 for Kjos-Hanssen.
 The [first-passage proof](notes/FIRST_PASSAGE.md) shows why the eventual
 ordering reverses at radius one and how the starting player matters.
 
+**Turn 320 is the last crossover** for the five-ballot example with
+a fair start. The probability of losing the lead at least once is
+higher under Kjos-Hanssen on turns 2–13, under Bajaj on turns 14–319
+and under Kjos-Hanssen on every turn from 320 onward. The
+[proof](notes/LAST_CROSSOVER.md) combines a finite calculation with a
+bound that holds for every later turn.
+
 **How fast does the chance of losing at the end approach one half?**
 With a fair opening draw and radius two, the shortfall for either rule
 is asymptotic to
@@ -168,6 +175,7 @@ python scripts/run_hasse_paths.py
 python scripts/run_ballot_games.py
 python scripts/run_convergence.py
 python scripts/run_first_passage.py
+python scripts/prove_last_crossover.py
 python scripts/run_experiments.py
 python scripts/run_subset_dp_certificates.py
 ```

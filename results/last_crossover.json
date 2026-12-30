@@ -1,0 +1,66 @@
+{
+  "radius": 2,
+  "start": "fair",
+  "integer_scale": 10000000000000000000000,
+  "checked_every_turn_through": 32768,
+  "selected_finite_checks": {
+    "12": {
+      "higher_ever_probability": "kjos_hanssen",
+      "absolute_difference": [
+        "0.002822283063424",
+        "0.002822283063425"
+      ]
+    },
+    "14": {
+      "higher_ever_probability": "bajaj",
+      "absolute_difference": [
+        "0.000086324428942",
+        "0.000086324428943"
+      ]
+    },
+    "318": {
+      "higher_ever_probability": "bajaj",
+      "absolute_difference": [
+        "0.000001884532022",
+        "0.000001884532023"
+      ]
+    },
+    "320": {
+      "higher_ever_probability": "kjos_hanssen",
+      "absolute_difference": [
+        "0.000000810408631",
+        "0.000000810408632"
+      ]
+    },
+    "32768": {
+      "higher_ever_probability": "kjos_hanssen",
+      "absolute_difference": [
+        "0.000062408070899",
+        "0.000062408070904"
+      ]
+    }
+  },
+  "survival_at_anchor": {
+    "turns": 8192,
+    "bajaj": [
+      "0.016875440719",
+      "0.016875440720"
+    ],
+    "kjos_hanssen": [
+      "0.016758180733",
+      "0.016758180734"
+    ]
+  },
+  "tail": {
+    "even_turns_from": 32768,
+    "normalization": "divide probability difference by P(simple walk at 0)",
+    "D_K_minus_D_B": [
+      "0.014547471026",
+      "0.014548480832"
+    ],
+    "uniform_error_upper_bound": "12771/1024000",
+    "normalized_gap_lower_bound": "9873/5120000",
+    "odd_turns": "same cumulative loss as the preceding even turn"
+  },
+  "last_crossover": 320
+}

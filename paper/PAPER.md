@@ -601,6 +601,14 @@ radius. The [proof and finite certificate](../notes/FIRST_PASSAGE.md)
 use a comparison with a simple walk, stopped martingales, integer
 intervals for radii 2 through 15 and analytic bounds from 16 onward.
 
+At radius two and with the same fair start, the cumulative loss
+probability is strictly higher under Bajaj on turns 14 through 319.
+Kjos-Hanssen gives the higher probability on turns 2 through 13
+and on all turns from 320 onward. The [last-crossover proof](../notes/LAST_CROSSOVER.md)
+compares the stopped processes to a simple symmetric walk. A uniform
+bound proves the sign for all horizons from 32,768 onward, and integer
+intervals certify the finite prefix.
+
 ## 8. Computation and the three-voter barrier
 
 The repository implements exact Kemeny enumeration for small candidate sets,

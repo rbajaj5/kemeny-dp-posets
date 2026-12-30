@@ -174,7 +174,8 @@ Bajaj's rule the first switch is certain.
 The [first-passage asymptotics](FIRST_PASSAGE.md) compare the rate
 at which the probability of ever losing tends to one. At radius two
 with a fair start, Bajaj has the higher cumulative loss probability
-on turns 14 through 319. Kjos-Hanssen pulls ahead on turn 320.
+on turns 14 through 319. Kjos-Hanssen pulls ahead on
+[turn 320 and stays ahead](LAST_CROSSOVER.md).
 
 ```python
 from fractions import Fraction

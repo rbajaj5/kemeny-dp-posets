@@ -1,5 +1,11 @@
 # Changelog
 
+## 0.15.0 - 2026-12-30
+
+- Proved that turn 320 is the final change of order for the radius-two
+  first-loss game with a fair start. Added a reproducible finite
+  certificate, a uniform tail estimate and exact tests of the comparison.
+
 ## 0.14.0 - 2026-12-30
 
 - Compared the first-loss probabilities under Bajaj and Kjos-Hanssen
