@@ -1,0 +1,89 @@
+{
+  "CAB_standardized_error": 1.893734088635987,
+  "batch_size": 100000000,
+  "batches_per_generator": 25000,
+  "counts_by_winner_and_radius": {
+    "ABC": {
+      "1": 1059148568324,
+      "3": 328593032133,
+      "5": 44364825730,
+      "7": 1843577997,
+      "9": 13216961
+    },
+    "BAC": {
+      "1": 13321233237,
+      "3": 1110148538,
+      "5": 59465285,
+      "7": 1858408,
+      "9": 26013
+    },
+    "CAB": {
+      "1": 2048468983723,
+      "3": 2731293280113,
+      "5": 2341105897990,
+      "7": 1170553188104,
+      "9": 260122697444
+    }
+  },
+  "kemeny_of_panel_winners": {
+    "cost": 2911404636733,
+    "optimum_count": 1,
+    "order": "CAB",
+    "radius": 7103088094748
+  },
+  "method": "multinomial histograms of iid nine-ballot panels",
+  "numpy": "2.3.5",
+  "panels": 10000000000000,
+  "seed": 20261230,
+  "streams": [
+    {
+      "generator": "PCG64DXSM",
+      "spawn_key": [
+        0
+      ],
+      "winners": {
+        "ABC": 358490149110,
+        "BAC": 3623177676,
+        "CAB": 2137886673214
+      }
+    },
+    {
+      "generator": "Philox",
+      "spawn_key": [
+        1
+      ],
+      "winners": {
+        "ABC": 358491270162,
+        "BAC": 3623242321,
+        "CAB": 2137885487517
+      }
+    },
+    {
+      "generator": "SFC64",
+      "spawn_key": [
+        2
+      ],
+      "winners": {
+        "ABC": 358490523121,
+        "BAC": 3623113344,
+        "CAB": 2137886363535
+      }
+    },
+    {
+      "generator": "MT19937",
+      "spawn_key": [
+        3
+      ],
+      "winners": {
+        "ABC": 358491278752,
+        "BAC": 3623198140,
+        "CAB": 2137885523108
+      }
+    }
+  ],
+  "winners": {
+    "ABC": 1433963221145,
+    "BAC": 14492731481,
+    "CAB": 8551544047374
+  }
+}
