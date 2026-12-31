@@ -1,0 +1,389 @@
+{
+  "sources": {
+    "txj": [
+      "Houston Hobby School · Jan 20–31, 2026 · pp. 1 and 9",
+      "https://www.uh.edu/hobby/primary2026/senate.pdf#page=10"
+    ],
+    "txm": [
+      "Houston Hobby School · Apr 28–May 1, 2026 · published May 5",
+      "https://www.uh.edu/news-events/stories/2026/may/05042026-texas-republican-runoff-hobby-survey.php"
+    ],
+    "gap1": [
+      "Emerson College Polling · Feb 28–Mar 2, 2026",
+      "https://emersoncollegepolling.com/georgia-2026-poll-senator-ossoff-starts-re-election-near-50-and-outpaces-gop-field/"
+    ],
+    "gap2": [
+      "InsiderAdvantage · May 16–17, 2026 · via James Magazine",
+      "https://jamesmagazinega.com/2026/05/17/insideradvantage-gop-primary-survey-jackson-and-jones-likely-headed-to-runoff-dooley-moves-into-second-place/"
+    ],
+    "scp": [
+      "Trafalgar · Jun 5–7, 2026 · first five via RealClearPolling",
+      "https://www.realclearpolling.com/polls/governor/republican-primary/2026/south-carolina"
+    ],
+    "scn": [
+      "Trafalgar · sample size and five shares via 270toWin",
+      "https://www.270towin.com/2026-governor-polls/south-carolina"
+    ],
+    "sc": [
+      "SC governor · certified tables via Ballotpedia",
+      "https://ballotpedia.org/South_Carolina_gubernatorial_and_lieutenant_gubernatorial_election,_2026"
+    ],
+    "tx": [
+      "TX Senate · certified tables via Ballotpedia",
+      "https://ballotpedia.org/U.S._Senate,_Texas_election,_2026"
+    ],
+    "ga": [
+      "Georgia · official primary",
+      "https://app.enhancedvoting.com/results/public/georgia/GeneralPrimary51926"
+    ],
+    "gar": [
+      "Georgia · official runoff",
+      "https://app.enhancedvoting.com/results/public/georgia/06162026GeneralPrimaryRunoff"
+    ],
+    "nc": [
+      "North Carolina · official primary",
+      "https://er.ncsbe.gov/?election_dt=03%2F03%2F2026"
+    ],
+    "ky": [
+      "Kentucky · certified returns, p. 5",
+      "https://elect.ky.gov/Documents/2026%20Primary%20Certification%20of%20Vote%20Totals%20Final.pdf#page=5"
+    ],
+    "solver": [
+      "Bajaj & Burns · exact subset solver, pinned",
+      "https://github.com/rbajaj5/kemeny-dp-posets/blob/28a1b9866726456a3c55ad949a449e3a0d841278/src/kemeny_dp/subset_dp.py"
+    ],
+    "irv": [
+      "Ravi Charan · ranked-choice voting notebook",
+      "https://github.com/rcharan/ranked-choice-voting/blob/79afd1471b0e103e749464aed659fb0b538dee38/ranked-choice-voting.ipynb"
+    ],
+    "smooth": [
+      "Wang et al. · DP-LSSGD, mathematical inspiration",
+      "https://proceedings.mlr.press/v107/wang20a.html"
+    ]
+  },
+  "races": [
+    {
+      "id": "TX",
+      "name": "Texas · U.S. Senate",
+      "date": "2026-03-03",
+      "names": [
+        "John Cornyn",
+        "Ken Paxton",
+        "Wesley Hunt",
+        "Sara Canady",
+        "Anna Bender",
+        "Gulrez Khan",
+        "John Adefope",
+        "Virgil Bierschwale"
+      ],
+      "first": [
+        910382,
+        878564,
+        293250,
+        26355,
+        24167,
+        15873,
+        9284,
+        9035
+      ],
+      "total": 2166910,
+      "runoff": [
+        503438,
+        888196
+      ],
+      "second_date": "2026-05-26",
+      "src": [
+        "tx"
+      ]
+    },
+    {
+      "id": "SC",
+      "name": "South Carolina · Governor",
+      "date": "2026-06-09",
+      "names": [
+        "Pamela Evette",
+        "Alan Wilson",
+        "Ralph Norman",
+        "Rom Reddy",
+        "Nancy Mace",
+        "Josh Kimbrell",
+        "Jacqueline Hicks DuBose"
+      ],
+      "first": [
+        136480,
+        123643,
+        80790,
+        66992,
+        57380,
+        3957,
+        3714
+      ],
+      "total": 472956,
+      "runoff": [
+        100227,
+        218569
+      ],
+      "second_date": "2026-06-23",
+      "src": [
+        "sc"
+      ]
+    },
+    {
+      "id": "GAG",
+      "name": "Georgia · Governor",
+      "date": "2026-05-19",
+      "names": [
+        "Burt Jones",
+        "Rick Jackson",
+        "Brad Raffensperger",
+        "Chris Carr",
+        "Clark Dean",
+        "Gregg Kirkpatrick",
+        "Ken Yasger",
+        "Tom Williams"
+      ],
+      "first": [
+        358184,
+        303621,
+        140085,
+        110720,
+        7051,
+        5537,
+        4770,
+        3849
+      ],
+      "total": 933817,
+      "runoff": [
+        336011,
+        373543
+      ],
+      "second_date": "2026-06-16",
+      "src": [
+        "ga",
+        "gar"
+      ]
+    },
+    {
+      "id": "GAS",
+      "name": "Georgia · U.S. Senate",
+      "date": "2026-05-19",
+      "names": [
+        "Mike Collins",
+        "Derek Dooley",
+        "Buddy Carter",
+        "Jon McColumn",
+        "John F. Coyne III"
+      ],
+      "first": [
+        369642,
+        275534,
+        229223,
+        28447,
+        9850
+      ],
+      "total": 912696,
+      "runoff": [
+        390174,
+        312339
+      ],
+      "second_date": "2026-06-16",
+      "src": [
+        "ga",
+        "gar"
+      ]
+    },
+    {
+      "id": "NCH",
+      "name": "North Carolina · U.S. House 1",
+      "date": "2026-03-03",
+      "names": [
+        "Laurie Buckhout",
+        "Asa Buck",
+        "Bobby Hanig",
+        "Eric Rouse",
+        "Ashley-Nicole Russell"
+      ],
+      "first": [
+        26624,
+        23227,
+        10924,
+        3626,
+        2975
+      ],
+      "total": 67376,
+      "src": [
+        "nc"
+      ]
+    },
+    {
+      "id": "NC",
+      "name": "North Carolina · U.S. Senate",
+      "date": "2026-03-03",
+      "names": [
+        "Michael Whatley",
+        "Don Brown",
+        "Thomas Johnson",
+        "Michele Morrow",
+        "Elizabeth A. Temple",
+        "Richard Dansie",
+        "Margot Dupre"
+      ],
+      "first": [
+        405140,
+        97891,
+        35534,
+        35065,
+        23892,
+        14996,
+        14886
+      ],
+      "total": 627404,
+      "src": [
+        "nc"
+      ]
+    },
+    {
+      "id": "KY",
+      "name": "Kentucky · U.S. Senate",
+      "date": "2026-05-19",
+      "names": [
+        "Andy Barr",
+        "Daniel Cameron",
+        "Michael James Faris",
+        "George Washington",
+        "Valerie Fredrick",
+        "Anissa Catlett",
+        "James D. Duncan",
+        "Jonathan M. Holliday",
+        "A. Nick Shelley",
+        "Other Donald Wenzel",
+        "Jimmy I. Leon"
+      ],
+      "first": [
+        283833,
+        144592,
+        11219,
+        7190,
+        5267,
+        4892,
+        3773,
+        3757,
+        2771,
+        1014,
+        864
+      ],
+      "total": 469172,
+      "src": [
+        "ky"
+      ]
+    }
+  ],
+  "waves": [
+    {
+      "key": "jan",
+      "race": "TX",
+      "label": "January survey",
+      "source": "txj",
+      "n": 550,
+      "pct": [
+        31,
+        38,
+        17
+      ]
+    },
+    {
+      "key": "mar",
+      "race": "TX",
+      "label": "March returns as a mock poll",
+      "source": "tx",
+      "n": 550,
+      "pct": null
+    },
+    {
+      "key": "sc",
+      "race": "SC",
+      "label": "June survey",
+      "source": "scp",
+      "n": 1200,
+      "pct": [
+        22,
+        21,
+        16,
+        18,
+        14
+      ]
+    },
+    {
+      "key": "gag1",
+      "race": "GAG",
+      "label": "Feb–Mar survey",
+      "source": "gap1",
+      "n": 453,
+      "pct": [
+        21,
+        20,
+        11,
+        6
+      ]
+    },
+    {
+      "key": "gag2",
+      "race": "GAG",
+      "label": "May survey",
+      "source": "gap2",
+      "n": 800,
+      "pct": [
+        27,
+        31,
+        16,
+        10
+      ]
+    },
+    {
+      "key": "gas1",
+      "race": "GAS",
+      "label": "Feb–Mar survey",
+      "source": "gap1",
+      "n": 453,
+      "pct": [
+        30,
+        10,
+        16
+      ]
+    },
+    {
+      "key": "gas2",
+      "race": "GAS",
+      "label": "May survey",
+      "source": "gap2",
+      "n": 800,
+      "pct": [
+        32,
+        26,
+        21
+      ]
+    }
+  ],
+  "tx_conditionals": {
+    "C_first_P_over_H": [
+      44,
+      43,
+      13
+    ],
+    "P_first_C_over_H": [
+      39,
+      46,
+      15
+    ],
+    "H_first_P_over_C": [
+      48,
+      35,
+      17
+    ],
+    "H_first_P_over_C_later": [
+      53,
+      34,
+      13
+    ]
+  }
+}

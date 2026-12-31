@@ -1,0 +1,36 @@
+race,first,target,max_full_order_radius,minimum_cost
+TX,John Cornyn,John Cornyn > Ken Paxton > Wesley Hunt > Sara Canady > Anna Bender > Gulrez Khan > John Adefope > Virgil Bierschwale,409782,1839111
+TX,Ken Paxton,Ken Paxton > John Cornyn > Wesley Hunt > Sara Canady > Anna Bender > Gulrez Khan > John Adefope > Virgil Bierschwale,346146,1870929
+TX,Wesley Hunt,Wesley Hunt > John Cornyn > Ken Paxton > Sara Canady > Anna Bender > Gulrez Khan > John Adefope > Virgil Bierschwale,346146,3041557
+TX,Sara Canady,Sara Canady > John Cornyn > Ken Paxton > Wesley Hunt > Anna Bender > Gulrez Khan > John Adefope > Virgil Bierschwale,346146,3842242
+TX,Anna Bender,Anna Bender > John Cornyn > Ken Paxton > Wesley Hunt > Sara Canady > Gulrez Khan > John Adefope > Virgil Bierschwale,346146,3850994
+TX,Gulrez Khan,Gulrez Khan > John Cornyn > Ken Paxton > Wesley Hunt > Sara Canady > Anna Bender > John Adefope > Virgil Bierschwale,346146,3892464
+TX,John Adefope,John Adefope > John Cornyn > Ken Paxton > Wesley Hunt > Sara Canady > Anna Bender > Gulrez Khan > Virgil Bierschwale,346146,3931998
+TX,Virgil Bierschwale,Virgil Bierschwale > John Cornyn > Ken Paxton > Wesley Hunt > Sara Canady > Anna Bender > Gulrez Khan > John Adefope,346146,3933741
+SC,Pamela Evette,Pamela Evette > Alan Wilson > Ralph Norman > Rom Reddy > Nancy Mace > Josh Kimbrell > Jacqueline Hicks DuBose,225670,757788
+SC,Alan Wilson,Alan Wilson > Pamela Evette > Ralph Norman > Rom Reddy > Nancy Mace > Josh Kimbrell > Jacqueline Hicks DuBose,199996,770625
+SC,Ralph Norman,Ralph Norman > Pamela Evette > Alan Wilson > Rom Reddy > Nancy Mace > Josh Kimbrell > Jacqueline Hicks DuBose,199996,856331
+SC,Rom Reddy,Rom Reddy > Pamela Evette > Alan Wilson > Ralph Norman > Nancy Mace > Josh Kimbrell > Jacqueline Hicks DuBose,199996,897725
+SC,Nancy Mace,Nancy Mace > Pamela Evette > Alan Wilson > Ralph Norman > Rom Reddy > Josh Kimbrell > Jacqueline Hicks DuBose,199996,936173
+SC,Josh Kimbrell,Josh Kimbrell > Pamela Evette > Alan Wilson > Ralph Norman > Rom Reddy > Nancy Mace > Jacqueline Hicks DuBose,199996,1203288
+SC,Jacqueline Hicks DuBose,Jacqueline Hicks DuBose > Pamela Evette > Alan Wilson > Ralph Norman > Rom Reddy > Nancy Mace > Josh Kimbrell,199996,1204746
+GAG,Burt Jones,Burt Jones > Rick Jackson > Brad Raffensperger > Chris Carr > Clark Dean > Gregg Kirkpatrick > Ken Yasger > Tom Williams,326575,1027403
+GAG,Rick Jackson,Rick Jackson > Burt Jones > Brad Raffensperger > Chris Carr > Clark Dean > Gregg Kirkpatrick > Ken Yasger > Tom Williams,217449,1081966
+GAG,Brad Raffensperger,Brad Raffensperger > Burt Jones > Rick Jackson > Chris Carr > Clark Dean > Gregg Kirkpatrick > Ken Yasger > Tom Williams,217449,1409038
+GAG,Chris Carr,Chris Carr > Burt Jones > Rick Jackson > Brad Raffensperger > Clark Dean > Gregg Kirkpatrick > Ken Yasger > Tom Williams,217449,1497133
+GAG,Clark Dean,Clark Dean > Burt Jones > Rick Jackson > Brad Raffensperger > Chris Carr > Gregg Kirkpatrick > Ken Yasger > Tom Williams,217449,1911809
+GAG,Gregg Kirkpatrick,Gregg Kirkpatrick > Burt Jones > Rick Jackson > Brad Raffensperger > Chris Carr > Clark Dean > Ken Yasger > Tom Williams,217449,1919379
+GAG,Ken Yasger,Ken Yasger > Burt Jones > Rick Jackson > Brad Raffensperger > Chris Carr > Clark Dean > Gregg Kirkpatrick > Tom Williams,217449,1923981
+GAG,Tom Williams,Tom Williams > Burt Jones > Rick Jackson > Brad Raffensperger > Chris Carr > Clark Dean > Gregg Kirkpatrick > Ken Yasger,217449,1930428
+GAS,Mike Collins,Mike Collins > Derek Dooley > Buddy Carter > Jon McColumn > John F. Coyne III,361628,858721
+GAS,Derek Dooley,Derek Dooley > Mike Collins > Buddy Carter > Jon McColumn > John F. Coyne III,173412,952829
+GAS,Buddy Carter,Buddy Carter > Mike Collins > Derek Dooley > Jon McColumn > John F. Coyne III,173412,1045451
+GAS,Jon McColumn,Jon McColumn > Mike Collins > Derek Dooley > Buddy Carter > John F. Coyne III,173412,1647779
+GAS,John F. Coyne III,John F. Coyne III > Mike Collins > Derek Dooley > Buddy Carter > Jon McColumn,173412,1722167
+NCH,Laurie Buckhout,Laurie Buckhout > Asa Buck > Bobby Hanig > Eric Rouse > Ashley-Nicole Russell,20922,67853
+NCH,Asa Buck,Asa Buck > Laurie Buckhout > Bobby Hanig > Eric Rouse > Ashley-Nicole Russell,14128,71250
+NCH,Bobby Hanig,Bobby Hanig > Laurie Buckhout > Asa Buck > Eric Rouse > Ashley-Nicole Russell,14128,95856
+NCH,Eric Rouse,Eric Rouse > Laurie Buckhout > Asa Buck > Bobby Hanig > Ashley-Nicole Russell,14128,117750
+NCH,Ashley-Nicole Russell,Ashley-Nicole Russell > Laurie Buckhout > Asa Buck > Bobby Hanig > Eric Rouse,14128,120354
+NC,Michael Whatley,Michael Whatley > Don Brown > Thomas Johnson > Michele Morrow > Elizabeth A. Temple > Richard Dansie > Margot Dupre,431622,534018
+KY,Andy Barr,Andy Barr > Daniel Cameron > Michael James Faris > George Washington > Valerie Fredrick > Anissa Catlett > James D. Duncan > Jonathan M. Holliday > A. Nick Shelley > Other Donald Wenzel > Jimmy I. Leon,179988,322999
