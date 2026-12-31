@@ -1,0 +1,2 @@
+instance,epsilon,cut_lo,cut_hi,cut_mc,seed,trials,cluster_hits,cut_hits,joint_hits,joint_mc,ci95_lo,ci95_hi,pair_seed,pair_hits,pair_mc,pair_lo,pair_hi
+S6_proj,10,0.579168864244,0.579168864244,0.579106,618365,500000,500000,289553,289553,0.579106,0.57773609632,0.580474986967,618366,289406,0.578812,0.577441967699,0.580181118995
