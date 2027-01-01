@@ -1,12 +1,40 @@
-# Echo, ErnosPlain and the Lean SAT certificates
+# Inside Echo’s research agent
 
-**1 January 2027** · [Reproduce the checks](REPRODUCE.md) · [Recorded output](review-output.txt) · [Zero-axiom Lean audit][audit] · [Download the checks](Echo-Review-Checks.zip?raw=true)
+[Echo][echo] is a research agent built by Maria Smith and Ernos Labs, written primarily in [ErnosPlain][ernos]. How does it pick up a research task after changing its own code?
+
+**[Read the 12-page system review](Echo-System-Review.pdf)** · **[Download the interactive source atlas](https://github.com/rbajaj5/kemeny-dp-posets/raw/refs/heads/main/echo-review/Echo-Source-Atlas.html)**
+
+Open the downloaded HTML file in a browser. Choose **Autonomy** to find the code that starts the next turn, or **Resumption** to see how work restarts. Search and filtering work offline across 2,536 files and 5,747 Ernos definitions. Source links open the reviewed revisions on GitHub.
+
+## How Echo keeps a task going
+
+An answer can end a turn while the research task stays active. Echo saves the answer and checks whether the run still has permission to continue. If it does and all tool results are accounted for, the runtime can put the same task back in the queue without another human message.
+
+| Inside the agent | What the code does | Report |
+|---|---|---|
+| [Model and tools][runner] | Builds the next request from the session history. The model chooses an action and the runtime checks permissions before dispatch. | p. 3 |
+| [Autonomy][auto] and [delegation][children] | Continues a task, accepts steering and gives a subtask its own session. A child can delegate in turn. | p. 4 |
+| [Memory][memory] and [handoff][handoff] | Saves notes by audience and carries recent tool results and delegation updates into a shorter context. | p. 5 |
+| [Code changes][changes] and [restart][resume] | Proposes an edit against a specific source version. A separate controller can qualify and activate the build. The agent can then resume the same task. | p. 8 |
+| [Training][weights] and [evaluation][evaluation] | Calls a host program for model updates. A separate lab trains and evaluates a student model. | pp. 9–10 |
+
+**What would show that Echo improved?** The public code shows how Echo can change itself. To measure the effect, compare the old and new versions on the same unseen tasks with equal time and token budgets. Pages 11–12 cover the tests we ran and a proposed comparison.
+
+**Review scope** · 1 January 2027 · [Echo 8b5513d][echo] · [Ernos 610bc18][ernos]. We indexed every tracked file, traced selected workflows and ran focused Linux tests. We did not run the deployed Mac system or its private model services.
+
+---
+
+## Case study · How Echo used Lean
+
+Lean is one of Echo’s research tools. Pages 6–7 follow a proof request from the agent to an external verifier. The checks below concern the v0.2.0 and v0.3.0 research artifacts.
+
+[Reproduce the checks](REPRODUCE.md) · [Recorded output](review-output.txt) · [Zero-axiom Lean audit][audit] · [Download proof and language checks](Echo-Review-Checks.zip?raw=true)
 
 **What did Echo verify?** The archived log records 124 verification requests for `ResidualClauseMerging`. The verifier accepted 18 requests across 13 distinct versions of the Lean source. Three accepted requests report the same SHA-256 digest as the published v0.2.0 source.
 
 **What can the certificate tell us?** In the released constructor, `x ∧ y` and `x ∧ ¬x` produce the same rules, tasks, execution result, certificate table and fuel count of 9. The first formula is satisfiable and the second is inconsistent. The [Lean proof][proof] shows that the five outputs coincide exactly when the summary counts agree. The checker gets more information from the clauses and a supplied assignment. A new design that reads the registry or changes the trace could distinguish the two inputs.
 
-**Question for the next version.** Which value first distinguishes these two formulas, and where does the decision procedure charge for computing it?
+**Question for a different decision procedure.** Which value first distinguishes these two formulas, and where does the procedure charge for computing it?
 
 | Evidence | What to check |
 |---|---|
@@ -25,7 +53,7 @@ This command compares the archive with saved results. [Rebuilding the Lean proof
 
 ## Scope
 
-This review covers the complete file inventories for [Echo at 8b5513d][echo] and [Ernos at 610bc18][ernos], with selected source paths, tests, release files and archived tool events examined in detail. The Echo snapshot postdates the December trace. The production agent, models and host verifier were outside the test environment. The log records successive submissions. It cannot establish who originated each idea.
+The Echo snapshot postdates the December trace. The production host verifier was outside the test environment. The log records successive submissions. It cannot establish who originated each idea.
 
 ## 1. Follow a proof request
 
@@ -102,3 +130,11 @@ All nine localized shop examples encountered [parser errors](localized-examples.
 [probe]: https://github.com/MettaMazza/Ernos-Programming-Language/blob/610bc182102888925c2810973fb6fa860e450475/runtime/ep_runtime.c#L3165-L3187
 [proof]: https://github.com/rbajaj5/kemeny-dp-posets/blob/d3b855bd93565980a41b47103bf233eff68fb985/lean/polysat/CertificateGap.lean#L49-L153
 [transcript]: https://github.com/rbajaj5/kemeny-dp-posets/blob/d3b855bd93565980a41b47103bf233eff68fb985/results/certificate_gap_lean.txt
+[auto]: https://github.com/MettaMazza/Echo/blob/8b5513da7c4e82c3a5d965b3eaa808cbfec6f6a4/app/interaction/autonomy.ep#L108-L135
+[children]: https://github.com/MettaMazza/Echo/blob/8b5513da7c4e82c3a5d965b3eaa808cbfec6f6a4/app/jobs/delegation_run.ep#L4-L54
+[memory]: https://github.com/MettaMazza/Echo/blob/8b5513da7c4e82c3a5d965b3eaa808cbfec6f6a4/app/memory/scratchpad_scope.ep#L4-L15
+[handoff]: https://github.com/MettaMazza/Echo/blob/8b5513da7c4e82c3a5d965b3eaa808cbfec6f6a4/app/context/compact.ep#L569-L653
+[changes]: https://github.com/MettaMazza/Echo/blob/8b5513da7c4e82c3a5d965b3eaa808cbfec6f6a4/app/tools/rsi_request.ep#L219-L289
+[resume]: https://github.com/MettaMazza/Echo/blob/8b5513da7c4e82c3a5d965b3eaa808cbfec6f6a4/app/discord/rsi_followup.ep#L581-L626
+[weights]: https://github.com/MettaMazza/Echo/blob/8b5513da7c4e82c3a5d965b3eaa808cbfec6f6a4/app/tools/weight_rsi_tools.ep#L6-L104
+[evaluation]: https://github.com/MettaMazza/Echo/blob/8b5513da7c4e82c3a5d965b3eaa808cbfec6f6a4/app/unison_lab/eval.ep#L437-L458
