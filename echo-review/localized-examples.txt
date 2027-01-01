@@ -1,0 +1,18 @@
+ar_matjar.ep
+Parser Error (line 3): I didn't expect the word 'بنية' here at the top level of the file.
+de_laden.ep
+Parser Error (line 5): I didn't expect the word 'Struktur' here at the top level of the file.
+es_tienda.ep
+Parser Error (line 5): I didn't expect the word 'Estructura' here at the top level of the file.
+fr_boutique.ep
+Parser Error (line 5): I didn't expect the word 'Structure' here at the top level of the file.
+hi_dukan.ep
+Parser Error (line 3): I didn't expect the word 'संरचना' here at the top level of the file.
+ja_mise.ep
+Parser Error (line 3): I didn't expect the word '構造' here at the top level of the file.
+pt_loja.ep
+Parser Error (line 5): I didn't expect the word 'Estrutura' here at the top level of the file.
+ru_magazin.ep
+Parser Error (line 3): I didn't expect the word 'Структура' here at the top level of the file.
+zh_shop.ep
+Parser Error (line 3): I didn't expect the word '结构' here at the top level of the file.

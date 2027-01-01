@@ -1,0 +1,22 @@
+8b5513da7c4e82c3a5d965b3eaa808cbfec6f6a4 2536 tracked files, 2077 Ernos files
+app/ 999 tracked files, 993 Ernos files
+engine/ 30 tracked files, 4 Ernos files
+tests/ 1116 tracked files, 1080 Ernos files
+tools/ 47 tracked files, 0 Ernos files
+docs/ 327 tracked files, 0 Ernos files
+verify_sft_proof.py in Echo: []
+610bc182102888925c2810973fb6fa860e450475 449 tracked files, 282 Ernos files
+languages 10 rules 1426
+theorem names 244 in receipt, 243 in focused build
+Only cplxDeclaredSize omitted
+receipt human_theorem_count 206
+calls 1298 results 1297
+ResidualClauseMerging 10957015 -> 10957018 pre-tool-observer-gate institutional_sft_drift
+ResidualClauseMerging 10987126 -> 10987129 pre-tool-observer-gate institutional_sft_drift
+ResidualClauseMerging 124 {'axiom-violation': 6, 'blocked-sft-caveat-sabotage': 2, 'compile-error': 77, 'invalid-arguments': 3, 'not-found': 1, 'rejected-scientific-integrity': 2, 'rejected-sft-constraints': 9, 'target-ambiguous': 1, 'target-not-found': 3, 'task-complete-return-result': 2, 'verified': 18}
+distinct verified source hashes 13
+matches to published residual source 3
+PolySatElim 31 {'axiom-violation': 1, 'compile-error': 17, 'invalid-arguments': 2, 'missing': 1, 'rejected-kernel-integrity': 2, 'rejected-sft-constraints': 3, 'verified': 5}
+distinct verified source hashes 4
+shell control '' status 0 printed OK True
+shell control ' || exit 1' status 1 printed OK False

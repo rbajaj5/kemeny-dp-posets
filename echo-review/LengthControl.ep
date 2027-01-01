@@ -1,0 +1,12 @@
+Let sample be "你好世界".
+Let copy be substring(sample, 0, 12).
+Print sample.
+Print copy.
+Print utf8_length(sample).
+Print the length of sample.
+Print byte_length(sample).
+Print string_length(sample).
+Print utf8_length(copy).
+Print the length of copy.
+Print byte_length(copy).
+Print string_length(copy).

@@ -1,0 +1,5 @@
+FAIL utf8 vs byte length parity
+FAIL provider_json_tokens on UTF-8 JSON
+FAIL discord_text_chunk UTF-8 lossless round-trip
+FAIL weight_rsi_tool_schemas JSON parse
+V4C84_ERNOS_610BC18_UTF8_TESTS_FAILED
