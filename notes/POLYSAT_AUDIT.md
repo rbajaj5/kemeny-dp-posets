@@ -1,7 +1,7 @@
 # What does a linear number of elimination rounds buy?
 
 **A Kemeny stress test for [PolySatElim v0.3.0](https://zenodo.org/records/25848114)**
-[Python replay](../scripts/run_polysat_audit.py) · [Exact counts](../results/polysat_audit.json) · [Lean replay](../lean/polysat/replay.py) · [Lean output](../results/polysat_lean.txt)
+[Lean theorem](../lean/polysat/Counterexample.lean) · [How to audit](#auditing-the-general-theorem) · [Python replay](../scripts/run_polysat_audit.py) · [Exact counts](../results/polysat_audit.json) · [Lean replay](../lean/polysat/replay.py) · [Lean output](../results/polysat_lean.txt)
 
 The same 54 clauses in two different orders gave the same correct
 answer. In one order the largest list had **54 clauses**. In the other
@@ -61,8 +61,16 @@ The main example below needs neither tautologies nor duplicate clauses.
 
 ## From ballots to a small formula
 
-Start with two identical rankings on $`k+1`$ candidates. Add two arbitrary
-ballots. For the $`i`$th adjacent pair of the original ranking, let
+View one added ballot as one added row in a database. With identical
+rows allowed, a profile records the **multiplicity** of each ranking.
+Increasing one multiplicity by one moves up a single edge in the
+[Hasse diagram](HASSE_PATHS.md). The rank is the total number of ballots.
+This is the add/remove adjacency used in differential privacy. Here we
+use only the adjacency relation and make no privacy claim.
+
+Start at rank two with two identical rankings on $`k+1`$ candidates.
+Move up two edges by adding two arbitrary ballots. For the $`i`$th adjacent
+pair of the original ranking, let
 $`a_i,b_i`$ say whether the first and second added ballots reverse that
 pair. By the [common reversal criterion](UNANIMOUS_PATHS.md) the original
 ranking ties exactly when
@@ -107,7 +115,7 @@ Appending unit clauses for the ballot bits tests a particular pair.
 
 ## Exact growth under the released order
 
-**Proved for the explicit lists.** For every $`k\ge1`$ this input has
+**Proved in Lean for the explicit lists.** For every $`k\ge1`$ this input has
 $`3k`$ clauses, $`7k-2`$ literals, width at most three and at most three
 occurrences per variable. After precisely $`3k-2`$ rounds it contains
 exactly $`2^k`$ distinct clauses of width $`k`$.
@@ -257,10 +265,47 @@ in place of `--download`. The option `--lean` takes an explicit compiler
 path. The online check uses temporary storage and needs access to
 Zenodo and raw.githubusercontent.com.
 
-[Recorded result](../results/polysat_lean.txt) — all 108 names reported
-no axiom dependencies. The [additional examples](../lean/polysat/Examples.lean)
+The [recorded output](../results/polysat_lean.txt) separates the 108
+receipt names, the finite examples and the arbitrary-size proof. All
+108 names reported no axiom dependencies. The [examples](../lean/polysat/Examples.lean)
 check the nonpivot tautology and the two-edge case by kernel reduction,
-then evaluate both orderings for every k from 1 to 10. The general growth
-and counting arguments above are mathematical proofs outside Lean.
-This check does not reproduce the original import graph, compiled module
-hash or external checker suite.
+then evaluate both orderings for $`1\le k\le10`$. This compatibility replay
+does not reproduce the original import graph, compiled module hash or
+external checker suite.
+
+## Auditing the general theorem
+
+Start with [Counterexample.lean](../lean/polysat/Counterexample.lean).
+The only hypothesis of `KemenyAudit.kemeny_counterexample` is $`0<k`$.
+At zero the generator produces an empty list, as `cut_zero` checks.
+The proof uses the same `tieCNF k false` as the finite examples. In Lean
+the first pair has index zero.
+
+| Check | Where to inspect |
+|---|---|
+| Does the induction start from the tested generator? | [Input.lean](../lean/polysat/Input.lean) proves `tie_eq` and the width and occurrence bounds. `pool_eq` splits the actual `varList` at the chain, keeping both copies of every continuation. |
+| Are these the released resolution steps? | [Pivot.lean](../lean/polysat/Pivot.lean) expands the filters and the nested joins in `elimVar`. [Transitions.lean](../lean/polysat/Transitions.lean) proves `run_block` by induction and accounts for the idle repeated turns. |
+| Is the count inflated by redundant entries? | `cut_eq_cube` is a list equality. [Basis.lean](../lean/polysat/Basis.lean) defines the product. [Cube.lean](../lean/polysat/Cube.lean) proves length, width, sorted variables, absence of duplicates and the inclusion antichain property. |
+| What does the output mean? | `cut_semantics` uses the released `satAll` and `Holds`. An assignment satisfies the cut exactly when some pair has both reversal bits true. |
+| Is the large list ever charged? | `fuel_lower_bound` splits `sweepFuel` at the same prefix. The nonempty suffix guarantees a charge of $`(k+1)2^k+1`$ for that list alone. |
+
+[Growth.lean](../lean/polysat/Growth.lean) supplies the arithmetic for
+`no_polynomial_sweep_bound`. For **every** natural coefficient $`C`$,
+degree $`d`$ and cutoff $`N`$, there exists $`k>N`$ with
+
+```math
+C(M_0+S_0+1)^d < \operatorname{sweepFuel}(\operatorname{varList}(cs),cs),
+\qquad cs=\operatorname{tieCNF}(k,\mathrm{false}).
+```
+
+The replay compiles the new modules with warnings treated as errors,
+imports the result afresh and prints the two main theorem statements.
+It checks nine axiom reports against an allowlist. The general theorems
+use Lean's standard `propext`, `Classical.choice` and `Quot.sound`.
+No proof placeholders or additional axioms are required.
+
+**Scope.** The ballot-to-bit argument, the minimum clause count over all
+equivalent projections, the variants with ballot units and the exact fuel
+totals for both orders have written arguments above. The Lean theorem
+covers the chain-first formula with free ballot bits and a lower bound on
+the counter. It gives no machine-time bound or general SAT lower bound.
