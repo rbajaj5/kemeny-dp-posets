@@ -71,8 +71,8 @@ assert (loss.path_count, loss.endpoint_count) == (427_479, 214_099)
 The [Echo architecture review](echo-review/README.md) follows the research
 agent through autonomous turns, delegation, memory and a restart after a
 code change. It includes a [12-page report](echo-review/Echo-System-Review.pdf)
-and an [interactive source atlas](https://github.com/rbajaj5/kemeny-dp-posets/raw/refs/heads/main/echo-review/Echo-Source-Atlas.html).
-Open the downloaded HTML file in a browser to explore the code.
+and an [interactive source atlas (ZIP)](https://github.com/rbajaj5/kemeny-dp-posets/raw/refs/heads/main/echo-review/Echo-Source-Atlas.zip).
+Unzip the atlas and open the HTML file in a browser to explore the code.
 
 The following SAT examples examine research produced with Echo.
 [Replay the archive and language checks](echo-review/REPRODUCE.md).
