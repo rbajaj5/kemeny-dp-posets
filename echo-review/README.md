@@ -2,9 +2,9 @@
 
 [Echo][echo] is a research agent built by Maria Smith and Ernos Labs, written primarily in [ErnosPlain][ernos]. How does it pick up a research task after changing its own code?
 
-**[Read the 12-page system review](Echo-System-Review.pdf)** · **[Download the interactive source atlas](https://github.com/rbajaj5/kemeny-dp-posets/raw/refs/heads/main/echo-review/Echo-Source-Atlas.html)**
+**[Read the 12-page system review](Echo-System-Review.pdf)** · **[Download the interactive source atlas (ZIP)](https://github.com/rbajaj5/kemeny-dp-posets/raw/refs/heads/main/echo-review/Echo-Source-Atlas.zip)**
 
-Open the downloaded HTML file in a browser. Choose **Autonomy** to find the code that starts the next turn, or **Resumption** to see how work restarts. Search and filtering work offline across 2,536 files and 5,747 Ernos definitions. Source links open the reviewed revisions on GitHub.
+Unzip the download and open `Echo-Source-Atlas.html` in a browser. Choose **Autonomy** to find the code that starts the next turn, or **Resumption** to see how work restarts. Search and filtering work offline across 2,536 files and 5,747 Ernos definitions. Source links open the reviewed revisions on GitHub. [View the atlas source](Echo-Source-Atlas.html).
 
 ## How Echo keeps a task going
 
