@@ -96,6 +96,7 @@ from .subset_dp import (
     exact_kemeny_subset_dp,
     exact_kemeny_subset_dp_counts,
 )
+from .unanimous import UnanimousLossCounts, unanimous_loss_counts
 from .zero_mass_scaling import (
     ZeroMassFiniteStage,
     zero_mass_finite_stage,
@@ -121,6 +122,7 @@ __all__ = [
     "TailBound",
     "TriangularYBoard",
     "TraceOracleMetrics",
+    "UnanimousLossCounts",
     "ZeroMassFiniteStage",
     "aggregate_oracle_traces",
     "binary_winner_smooth_sensitivity",
@@ -179,6 +181,7 @@ __all__ = [
     "turn_balance_distribution",
     "upper_set_probabilities",
     "two_ballot_kemeny",
+    "unanimous_loss_counts",
     "unrestricted_attention_certificate",
     "validate_probability_mass",
     "zero_mass_finite_stage",
