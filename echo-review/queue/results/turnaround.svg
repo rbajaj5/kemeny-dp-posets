@@ -1,0 +1,94 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1000" height="538" viewBox="0 0 1000 538" role="img">
+<title>Difference in average turnaround, in seconds, delay-aware minus SJF</title>
+<desc>Resumable jobs favor shortest-job-first across all six settings. Restart jobs favor matching at 50, 85 and 115 percent load and with perfect forecasts. Intervals cross zero for sparse demand and the long audit mix.</desc>
+<rect width="1000" height="538" rx="14" fill="#FAFCFD"/>
+<g font-family="Arial, Helvetica, sans-serif">
+<text x="28" y="40" font-size="27" fill="#152E40" text-anchor="start" font-weight="700">How much time does matching save or cost?</text>
+<text x="28" y="69" font-size="17" fill="#466074" text-anchor="start" font-weight="400">Mean turnaround in seconds      /      Delay-aware matching minus shortest-job-first</text>
+<text x="190" y="110" font-size="16" fill="#466074" text-anchor="start" font-weight="700">Matching faster</text>
+<text x="740" y="110" font-size="16" fill="#466074" text-anchor="end" font-weight="700">SJF faster</text>
+<circle cx="785" cy="104" r="6" fill="#006C60"/>
+<text x="857" y="110" font-size="15" fill="#006C60" text-anchor="end" font-weight="700">Restart</text>
+<rect x="880" y="99" width="10" height="10" fill="#2859B1"/>
+<text x="957" y="110" font-size="15" fill="#2859B1" text-anchor="end" font-weight="700">Resume</text>
+<rect x="14" y="240" width="972" height="56" rx="6" fill="#E6F1F4"/>
+<line x1="210.5" y1="126" x2="210.5" y2="471" stroke="#D3DFE6" stroke-width="1"/>
+<text x="210.5" y="492" font-size="15" fill="#466074" text-anchor="middle" font-weight="400">-200</text>
+<line x1="313.0" y1="126" x2="313.0" y2="471" stroke="#D3DFE6" stroke-width="1"/>
+<text x="313.0" y="492" font-size="15" fill="#466074" text-anchor="middle" font-weight="400">-150</text>
+<line x1="415.5" y1="126" x2="415.5" y2="471" stroke="#D3DFE6" stroke-width="1"/>
+<text x="415.5" y="492" font-size="15" fill="#466074" text-anchor="middle" font-weight="400">-100</text>
+<line x1="518.0" y1="126" x2="518.0" y2="471" stroke="#D3DFE6" stroke-width="1"/>
+<text x="518.0" y="492" font-size="15" fill="#466074" text-anchor="middle" font-weight="400">-50</text>
+<line x1="620.5" y1="126" x2="620.5" y2="471" stroke="#466074" stroke-width="2"/>
+<text x="620.5" y="492" font-size="15" fill="#466074" text-anchor="middle" font-weight="400">0</text>
+<line x1="723.0" y1="126" x2="723.0" y2="471" stroke="#D3DFE6" stroke-width="1"/>
+<text x="723.0" y="492" font-size="15" fill="#466074" text-anchor="middle" font-weight="400">+50</text>
+<text x="28" y="160" font-size="17" fill="#152E40" text-anchor="start" font-weight="400">25% load</text>
+<line x1="588.9" y1="145" x2="625.66" y2="145" stroke="#006C60" stroke-width="2"/>
+<line x1="588.9" y1="140" x2="588.9" y2="150" stroke="#006C60" stroke-width="2"/>
+<line x1="625.66" y1="140" x2="625.66" y2="150" stroke="#006C60" stroke-width="2"/>
+<circle cx="607.28" cy="145" r="6" fill="#006C60"/>
+<text x="857" y="160" font-size="17" fill="#006C60" text-anchor="end" font-weight="700">-6.4</text>
+<line x1="621.96" y1="163" x2="624.14" y2="163" stroke="#2859B1" stroke-width="2"/>
+<line x1="621.96" y1="158" x2="621.96" y2="168" stroke="#2859B1" stroke-width="2"/>
+<line x1="624.14" y1="158" x2="624.14" y2="168" stroke="#2859B1" stroke-width="2"/>
+<rect x="618.05" y="158" width="10" height="10" fill="#2859B1"/>
+<text x="957" y="160" font-size="17" fill="#2859B1" text-anchor="end" font-weight="700">+1.2</text>
+<text x="28" y="217" font-size="17" fill="#152E40" text-anchor="start" font-weight="400">50% load</text>
+<line x1="442.05" y1="202" x2="559.86" y2="202" stroke="#006C60" stroke-width="2"/>
+<line x1="442.05" y1="197" x2="442.05" y2="207" stroke="#006C60" stroke-width="2"/>
+<line x1="559.86" y1="197" x2="559.86" y2="207" stroke="#006C60" stroke-width="2"/>
+<circle cx="500.96" cy="202" r="6" fill="#006C60"/>
+<text x="857" y="217" font-size="17" fill="#006C60" text-anchor="end" font-weight="700">-58.3</text>
+<line x1="627.54" y1="220" x2="631.7" y2="220" stroke="#2859B1" stroke-width="2"/>
+<line x1="627.54" y1="215" x2="627.54" y2="225" stroke="#2859B1" stroke-width="2"/>
+<line x1="631.7" y1="215" x2="631.7" y2="225" stroke="#2859B1" stroke-width="2"/>
+<rect x="624.62" y="215" width="10" height="10" fill="#2859B1"/>
+<text x="957" y="217" font-size="17" fill="#2859B1" text-anchor="end" font-weight="700">+4.4</text>
+<text x="28" y="274" font-size="17" fill="#152E40" text-anchor="start" font-weight="700">85% load</text>
+<line x1="299.83" y1="259" x2="466.15" y2="259" stroke="#006C60" stroke-width="2"/>
+<line x1="299.83" y1="254" x2="299.83" y2="264" stroke="#006C60" stroke-width="2"/>
+<line x1="466.15" y1="254" x2="466.15" y2="264" stroke="#006C60" stroke-width="2"/>
+<circle cx="382.99" cy="259" r="6" fill="#006C60"/>
+<text x="857" y="274" font-size="17" fill="#006C60" text-anchor="end" font-weight="700">-115.9</text>
+<line x1="647.89" y1="277" x2="658.5" y2="277" stroke="#2859B1" stroke-width="2"/>
+<line x1="647.89" y1="272" x2="647.89" y2="282" stroke="#2859B1" stroke-width="2"/>
+<line x1="658.5" y1="272" x2="658.5" y2="282" stroke="#2859B1" stroke-width="2"/>
+<rect x="648.2" y="272" width="10" height="10" fill="#2859B1"/>
+<text x="957" y="274" font-size="17" fill="#2859B1" text-anchor="end" font-weight="700">+15.9</text>
+<text x="28" y="331" font-size="17" fill="#152E40" text-anchor="start" font-weight="400">115% load</text>
+<line x1="220.53" y1="316" x2="395.31" y2="316" stroke="#006C60" stroke-width="2"/>
+<line x1="220.53" y1="311" x2="220.53" y2="321" stroke="#006C60" stroke-width="2"/>
+<line x1="395.31" y1="311" x2="395.31" y2="321" stroke="#006C60" stroke-width="2"/>
+<circle cx="307.92" cy="316" r="6" fill="#006C60"/>
+<text x="857" y="331" font-size="17" fill="#006C60" text-anchor="end" font-weight="700">-152.5</text>
+<line x1="683.73" y1="334" x2="705.76" y2="334" stroke="#2859B1" stroke-width="2"/>
+<line x1="683.73" y1="329" x2="683.73" y2="339" stroke="#2859B1" stroke-width="2"/>
+<line x1="705.76" y1="329" x2="705.76" y2="339" stroke="#2859B1" stroke-width="2"/>
+<rect x="689.75" y="329" width="10" height="10" fill="#2859B1"/>
+<text x="957" y="331" font-size="17" fill="#2859B1" text-anchor="end" font-weight="700">+36.2</text>
+<text x="28" y="388" font-size="17" fill="#152E40" text-anchor="start" font-weight="400">Perfect forecasts</text>
+<line x1="288.41" y1="373" x2="435.91" y2="373" stroke="#006C60" stroke-width="2"/>
+<line x1="288.41" y1="368" x2="288.41" y2="378" stroke="#006C60" stroke-width="2"/>
+<line x1="435.91" y1="368" x2="435.91" y2="378" stroke="#006C60" stroke-width="2"/>
+<circle cx="362.16" cy="373" r="6" fill="#006C60"/>
+<text x="857" y="388" font-size="17" fill="#006C60" text-anchor="end" font-weight="700">-126.0</text>
+<line x1="641.06" y1="391" x2="649.58" y2="391" stroke="#2859B1" stroke-width="2"/>
+<line x1="641.06" y1="386" x2="641.06" y2="396" stroke="#2859B1" stroke-width="2"/>
+<line x1="649.58" y1="386" x2="649.58" y2="396" stroke="#2859B1" stroke-width="2"/>
+<rect x="640.32" y="386" width="10" height="10" fill="#2859B1"/>
+<text x="957" y="388" font-size="17" fill="#2859B1" text-anchor="end" font-weight="700">+12.1</text>
+<text x="28" y="445" font-size="17" fill="#152E40" text-anchor="start" font-weight="400">Long audit mix</text>
+<line x1="511.59" y1="430" x2="741.82" y2="430" stroke="#006C60" stroke-width="2"/>
+<line x1="511.59" y1="425" x2="511.59" y2="435" stroke="#006C60" stroke-width="2"/>
+<line x1="741.82" y1="425" x2="741.82" y2="435" stroke="#006C60" stroke-width="2"/>
+<circle cx="626.71" cy="430" r="6" fill="#006C60"/>
+<text x="857" y="445" font-size="17" fill="#006C60" text-anchor="end" font-weight="700">+3.0</text>
+<line x1="687.1" y1="448" x2="735.5" y2="448" stroke="#2859B1" stroke-width="2"/>
+<line x1="687.1" y1="443" x2="687.1" y2="453" stroke="#2859B1" stroke-width="2"/>
+<line x1="735.5" y1="443" x2="735.5" y2="453" stroke="#2859B1" stroke-width="2"/>
+<rect x="706.3" y="443" width="10" height="10" fill="#2859B1"/>
+<text x="957" y="445" font-size="17" fill="#2859B1" text-anchor="end" font-weight="700">+44.3</text>
+<text x="28" y="523" font-size="15" fill="#466074" text-anchor="start" font-weight="400">Simulated queues     /     128 paired seeds per setting     /     Bars show approximate 95% Monte Carlo intervals</text>
+</g></svg>
