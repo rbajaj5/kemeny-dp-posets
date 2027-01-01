@@ -16,6 +16,10 @@ bound. We prove this below for a family of voting questions. The result
 leaves the release's correctness theorem intact and settles neither
 direction of P versus NP.
 
+**Follow-up.** A [separate zero-axiom audit of ResidualClauseMerging](RESIDUAL_CLAUSE_AUDIT.md)
+examines the trace, certificate checker and quadratic fuel bound. Its
+two-clause example is independent of the exponential family below.
+
 ## What the source actually proves
 
 The [December 31, 2026 deposit](https://doi.org/10.5281/zenodo.25848114)
