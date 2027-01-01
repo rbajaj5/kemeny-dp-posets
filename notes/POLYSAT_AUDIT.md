@@ -276,7 +276,7 @@ external checker suite.
 ## Auditing the general theorem
 
 Start with [Counterexample.lean](../lean/polysat/Counterexample.lean).
-The only hypothesis of `KemenyAudit.kemeny_counterexample` is $`0<k`$.
+The only hypothesis of `KemenyAudit.kemeny_counterexample` is $`0 < k`$.
 At zero the generator produces an empty list, as `cut_zero` checks.
 The proof uses the same `tieCNF k false` as the finite examples. In Lean
 the first pair has index zero.
@@ -294,8 +294,8 @@ the first pair has index zero.
 degree $`d`$ and cutoff $`N`$, there exists $`k>N`$ with
 
 ```math
-C(M_0+S_0+1)^d < \operatorname{sweepFuel}(\operatorname{varList}(cs),cs),
-\qquad cs=\operatorname{tieCNF}(k,\mathrm{false}).
+C(M_0+S_0+1)^d < \mathrm{sweepFuel}(\mathrm{varList}(cs),cs),
+\qquad cs=\mathrm{tieCNF}(k,\mathrm{false}).
 ```
 
 The replay compiles the new modules with warnings treated as errors,
