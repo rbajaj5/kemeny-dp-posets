@@ -70,9 +70,16 @@ assert (loss.path_count, loss.endpoint_count) == (427_479, 214_099)
 same question for 19 candidates and ran the elimination order from
 [PolySatElim v0.3.0](https://zenodo.org/records/25848114). Reordering
 the same 54 input clauses changed the peak from 54 to 262,144 in
-exactly 124 rounds either way. The [audit and proof](notes/POLYSAT_AUDIT.md)
-show exponential growth in the release's own counter and explain
-what the [Lean check](results/polysat_lean.txt) verifies.
+exactly 124 rounds either way.
+
+[Lean proves the general case](lean/polysat/Counterexample.lean). For
+a ranking with $`k\ge1`$ adjacent pairs, the chain-first order reaches
+exactly $`2^k`$ distinct clauses after $`3k-2`$ rounds. The next round charges
+for that entire list. No polynomial in the original clause and literal
+count bounds this procedure's `sweepFuel`.
+[Read the argument](notes/POLYSAT_AUDIT.md) ·
+[Replay the proof](notes/POLYSAT_AUDIT.md#lean-4350) ·
+[Check the axioms](results/polysat_lean.txt)
 
 ## Who gets to move?
 

@@ -4,8 +4,9 @@
 
 - Added exact shortest addition path and endpoint counts for unanimous
   profiles, checked against subset DP through six candidates.
-- Audited PolySatElim v0.3.0 on Kemeny ties, with a proof of exponential
-  list growth for the released order and a Lean compatibility replay.
+- Formalized the Kemeny counterexample for every positive k in Lean
+  4.35.0. The PolySatElim v0.3.0 compatibility replay checks the exact
+  clause list and disproves a polynomial bound on the sweep counter.
 - Characterized when a ranking needs a strict majority to win and proved
   a sharp size bound for counterexamples at a prescribed deficit and radius.
 - Added subset DP and stability certificates for integer ballot counts.
