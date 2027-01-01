@@ -10,6 +10,8 @@ Unzip the download and open `Echo-Source-Atlas.html` in a browser. Choose **Auto
 
 **[Kemeny result for independent review](Kemeny-S7-Task.md)** · A panel of 57 ballots can win, yet 57 is never the smallest winning size under the seven-candidate rules. See [the argument](S7-Proof.md) and [replay all 5,032 cases](Kemeny-S7-Task.md#replay-the-checks).
 
+**[Which research question should Echo run next?](queue/README.md)** · A simulation using six public Echo timings compares FIFO, shortest-job-first, Gale–Shapley and delay-aware matching. The preferred rule changes when interrupted work can resume.
+
 ## How Echo keeps a task going
 
 An answer can end a turn while the research task stays active. Echo saves the answer and checks whether the run still has permission to continue. If it does and all tool results are accounted for, the runtime can put the same task back in the queue without another human message.
