@@ -72,14 +72,15 @@ same question for 19 candidates and ran the elimination order from
 the same 54 input clauses changed the peak from 54 to 262,144 in
 exactly 124 rounds either way.
 
-[Lean proves the general case](lean/polysat/Counterexample.lean). For
+[Lean proves the general case with zero axiom dependencies](lean/polysat/Counterexample.lean). For
 a ranking with $`k\ge1`$ adjacent pairs, the chain-first order reaches
 exactly $`2^k`$ distinct clauses after $`3k-2`$ rounds. The next round charges
 for that entire list. No polynomial in the original clause and literal
 count bounds this procedure's `sweepFuel`.
 [Read the argument](notes/POLYSAT_AUDIT.md) ·
 [Replay the proof](notes/POLYSAT_AUDIT.md#lean-4350) ·
-[Check the axioms](results/polysat_lean.txt)
+[Check the axioms](results/polysat_lean.txt) ·
+[Recovered NatPrelude](notes/POLYSAT_AUDIT.md#where-the-missing-file-was-found)
 
 ## Who gets to move?
 

@@ -5,8 +5,10 @@
 - Added exact shortest addition path and endpoint counts for unanimous
   profiles, checked against subset DP through six candidates.
 - Formalized the Kemeny counterexample for every positive k in Lean
-  4.35.0. The PolySatElim v0.3.0 compatibility replay checks the exact
-  clause list and disproves a polynomial bound on the sweep counter.
+  4.35.0 with zero axiom dependencies. The proof checks the exact clause
+  list and rules out a polynomial bound on the released sweep counter.
+- Recovered NatPrelude.lean from three copies in the PolySatElim v0.3.0
+  Zenodo trace. Added hash verification, a Lean axiom audit and five export checks.
 - Characterized when a ranking needs a strict majority to win and proved
   a sharp size bound for counterexamples at a prescribed deficit and radius.
 - Added subset DP and stability certificates for integer ballot counts.
