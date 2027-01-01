@@ -1,10 +1,14 @@
 Lean (version 4.35.0, x86_64-unknown-linux-gnu, commit eb6cafb7290e8bd5f2937522d8d804f58f02bafc, Release)
-Compatibility replay passed. All 108 receipt names are axiom-free.
-Kemeny examples passed. The k=2 kernel check is axiom-free.
-Chain-first (k, sweepFuel) from Lean
+NatPrelude.lean matches three source copies in the verified Zenodo trace.
+NatPrelude.lean bbf5d064757bf20da54cd5b7edc20f8d5c4ea6869f4583aa7b32077201b4a7f2
+Verified SHA-256 for 541 sources. Building 183 modules.
+Focused replay omits ResidualClauseMerging.cplxDeclaredSize and its import.
+NatPrelude.olean 987f1fdd45f4d5434bb9f30e346c9ec7c4199ad64d7bde0b6732c9753b7cc5d5 matches receipt
+PolySatElim.olean eec23b40b3c121cc09bdaf57036f3ce8cd91ed841afc3c5fef5b1369b1de051c DIFFERS from receipt
+Both clause orders passed for k = 1 through 10. Chain-first (k, sweepFuel)
 [(1, 25), (2, 105), (3, 283), (4, 651), (5, 1417), (6, 3045), (7, 6559), (8, 14199), (9, 30829), (10, 66945)]
+PolySatElim matched all 108 receipt theorems with zero axioms.
 
-Arbitrary-k Kemeny proof passed. Theorem statements and dependencies
 KemenyAudit.kemeny_counterexample (k : Nat) (hk : 0 < k) :
   have cs := tieCNF k false;
   SFT.EchoContributions.ResidualClauseMerging.listLength cs = 3 * k ∧
@@ -31,12 +35,32 @@ KemenyAudit.no_polynomial_sweep_bound (C d N : Nat) :
           (SFT.EchoContributions.ResidualClauseMerging.listLength cs + SFT.EchoContributions.PolySatElim.fsize cs + 1) ^
             d <
         SFT.EchoContributions.PolySatElim.sweepFuel (SFT.EchoContributions.PolySatElim.varList cs) cs
+'KemenyAudit.two_edges' does not depend on any axioms
 'KemenyAudit.cut_zero' does not depend on any axioms
-'KemenyAudit.pool_eq' depends on axioms: [propext, Classical.choice, Quot.sound]
-'KemenyAudit.input_bounds' depends on axioms: [propext, Classical.choice, Quot.sound]
-'KemenyAudit.run_block' depends on axioms: [propext, Classical.choice, Quot.sound]
-'KemenyAudit.cut_eq_cube' depends on axioms: [propext, Classical.choice, Quot.sound]
-'KemenyAudit.cut_semantics' depends on axioms: [propext, Classical.choice, Quot.sound]
-'KemenyAudit.fuel_lower_bound' depends on axioms: [propext, Classical.choice, Quot.sound]
-'KemenyAudit.kemeny_counterexample' depends on axioms: [propext, Classical.choice, Quot.sound]
-'KemenyAudit.no_polynomial_sweep_bound' depends on axioms: [propext, Classical.choice, Quot.sound]
+'KemenyAudit.pool_eq' does not depend on any axioms
+'KemenyAudit.input_bounds' does not depend on any axioms
+'KemenyAudit.run_block' does not depend on any axioms
+'KemenyAudit.cut_eq_cube' does not depend on any axioms
+'KemenyAudit.cut_semantics' does not depend on any axioms
+'KemenyAudit.fuel_lower_bound' does not depend on any axioms
+'KemenyAudit.kemeny_counterexample' does not depend on any axioms
+'KemenyAudit.no_polynomial_sweep_bound' does not depend on any axioms
+SFT.EchoContributions.NatPrelude  150 declarations  48 theorems  zero axioms
+Examples  3 declarations  1 theorems  zero axioms
+Basis  24 declarations  0 theorems  zero axioms
+Input  40 declarations  31 theorems  zero axioms
+Pivot  22 declarations  20 theorems  zero axioms
+Cube  22 declarations  19 theorems  zero axioms
+Transitions  40 declarations  36 theorems  zero axioms
+Growth  5 declarations  5 theorems  zero axioms
+Counterexample  30 declarations  26 theorems  zero axioms
+Kemeny total  186 declarations  zero axioms
+
+External checks of KemenyAudit.kemeny_counterexample, KemenyAudit.no_polynomial_sweep_bound, KemenyAudit.cut_semantics
+Export SHA-256 485506398f9806ad23e7396e90a7ebec082c792f48672190813a109acca1b2cc
+331 definitions, 291 theorems, 38 inductive groups, 0 axiom entries
+lean4lean checked 660 declarations
+leanchecker-paranoid Lean default kernel accepts the solution
+con-leche con-leche: accepted 660 declarations (--verified)
+con-ron con-ron: accepted 660 declarations (--verified)
+nanoda_bin Checked 744 declarations with no errors
