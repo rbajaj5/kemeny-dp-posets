@@ -1,0 +1,127 @@
+Lean (version 4.35.0, x86_64-unknown-linux-gnu, commit eb6cafb7290e8bd5f2937522d8d804f58f02bafc, Release)
+NatPrelude.lean matches three source copies in the verified Zenodo trace.
+NatPrelude.lean bbf5d064757bf20da54cd5b7edc20f8d5c4ea6869f4583aa7b32077201b4a7f2
+Verified SHA-256 for 541 sources. Building 183 modules.
+Focused replay omits ResidualClauseMerging.cplxDeclaredSize and its import.
+NatPrelude.olean 987f1fdd45f4d5434bb9f30e346c9ec7c4199ad64d7bde0b6732c9753b7cc5d5 matches receipt
+PolySatElim.olean eec23b40b3c121cc09bdaf57036f3ce8cd91ed841afc3c5fef5b1369b1de051c DIFFERS from receipt
+Both clause orders passed for k = 1 through 10. Chain-first (k, sweepFuel)
+[(1, 25), (2, 105), (3, 283), (4, 651), (5, 1417), (6, 3045), (7, 6559), (8, 14199), (9, 30829), (10, 66945)]
+PolySatElim matched all 108 receipt theorems with zero axioms.
+
+KemenyAudit.kemeny_counterexample (k : Nat) (hk : 0 < k) :
+  have cs := tieCNF k false;
+  SFT.EchoContributions.ResidualClauseMerging.listLength cs = 3 * k ∧
+    SFT.EchoContributions.PolySatElim.fsize cs = 7 * k - 2 ∧
+      (∀ (c : SFT.EchoContributions.ResidualClauseMerging.Clause), c ∈ cs → List.length c ≤ 3) ∧
+        (∀ (v : Nat), List.count v (SFT.EchoContributions.PolySatElim.varList cs) ≤ 3) ∧
+          cut k = cube k ∧
+            SFT.EchoContributions.ResidualClauseMerging.listLength (cut k) = 2 ^ k ∧
+              SFT.EchoContributions.PolySatElim.fsize (cut k) = k * 2 ^ k ∧
+                (cut k).Nodup ∧
+                  (∀ (c : SFT.EchoContributions.ResidualClauseMerging.Clause), c ∈ cut k → List.length c = k) ∧
+                    (∀ (c : SFT.EchoContributions.ResidualClauseMerging.Clause),
+                        c ∈ cut k → List.Pairwise (fun a b => a.fst < b.fst) c) ∧
+                      (∀ (c : SFT.EchoContributions.ResidualClauseMerging.Clause),
+                          c ∈ cut k →
+                            ∀ (d : SFT.EchoContributions.ResidualClauseMerging.Clause), d ∈ cut k → c ⊆ d → c = d) ∧
+                        (k + 1) * 2 ^ k + 1 ≤
+                          SFT.EchoContributions.PolySatElim.sweepFuel (SFT.EchoContributions.PolySatElim.varList cs) cs
+KemenyAudit.no_polynomial_sweep_bound (C d N : Nat) :
+  ∃ k,
+    N < k ∧
+      have cs := tieCNF k false;
+      C *
+          (SFT.EchoContributions.ResidualClauseMerging.listLength cs + SFT.EchoContributions.PolySatElim.fsize cs + 1) ^
+            d <
+        SFT.EchoContributions.PolySatElim.sweepFuel (SFT.EchoContributions.PolySatElim.varList cs) cs
+'KemenyAudit.two_edges' does not depend on any axioms
+'KemenyAudit.cut_zero' does not depend on any axioms
+'KemenyAudit.pool_eq' does not depend on any axioms
+'KemenyAudit.input_bounds' does not depend on any axioms
+'KemenyAudit.run_block' does not depend on any axioms
+'KemenyAudit.cut_eq_cube' does not depend on any axioms
+'KemenyAudit.cut_semantics' does not depend on any axioms
+'KemenyAudit.fuel_lower_bound' does not depend on any axioms
+'KemenyAudit.kemeny_counterexample' does not depend on any axioms
+'KemenyAudit.no_polynomial_sweep_bound' does not depend on any axioms
+SFT.EchoContributions.NatPrelude  150 declarations  48 theorems  zero axioms
+Examples  3 declarations  1 theorems  zero axioms
+Basis  24 declarations  0 theorems  zero axioms
+Input  40 declarations  31 theorems  zero axioms
+Pivot  22 declarations  20 theorems  zero axioms
+Cube  22 declarations  19 theorems  zero axioms
+Transitions  40 declarations  36 theorems  zero axioms
+Growth  5 declarations  5 theorems  zero axioms
+Counterexample  30 declarations  26 theorems  zero axioms
+Kemeny total  186 declarations  zero axioms
+
+ResidualClauseMerging source SHA-256 9c71540abe07ff6f9e0857329d8b328b4bfcaedff35f0dae5fbb956a4b011e93
+ResidualClauseMerging build input SHA-256 f262c5379e9d2f01e3eaa4a93e99add2046ef3dde61845388feac2bd79e5dd7a
+CertificateGap.compatible_iff (ps : List Assignment) (cs : List Clause) :
+  (∃ b, (∀ (a : Assignment), a ∈ ps → Extends a b) ∧ satAll b cs) ↔
+    ∃ b, (∀ (a : Assignment), a ∈ ps → Extends a b) ∧ cnfCertificate_check (canonicalizePrefixes ps cs) b = true
+CertificateGap.check_iff (cs : List Clause) (b : Assignment) : cnfCertificate_check cs b = true ↔ satAll b cs
+CertificateGap.sat_iff_exists_check (cs : List Clause) : SAT cs ↔ ∃ b, cnfCertificate_check cs b = true
+CertificateGap.decide_iff_exists_check (cs : List Clause) : polyDecide cs = true ↔ ∃ b, cnfCertificate_check cs b = true
+CertificateGap.run_returns_certificate (cs : List Clause) :
+  run (cnfRulesOf cs) [] (cnfTasksOf cs) = some (cnfCertificate cs)
+CertificateGap.observe_eq_iff (xs ys : List Clause) : observe xs = observe ys ↔ listLength xs = listLength ys
+CertificateGap.collision :
+  pendingCanonicalize [] yesCNF = yesCNF ∧
+    pendingCanonicalize [] noCNF = noCNF ∧
+      observe yesCNF = observe noCNF ∧
+        SAT yesCNF ∧
+          ¬SAT noCNF ∧
+            cnfCertificate_check yesCNF [(0, true), (1, true)] = true ∧
+              cnfCertificate_check noCNF [(0, true), (1, true)] = false
+CertificateGap.no_trace_decider : ¬∃ readout, ∀ (cs : List Clause), readout (observe cs) = true ↔ SAT cs
+CertificateGap.no_certificate_decider : ¬∃ readout, ∀ (cs : List Clause), readout (cnfCertificate cs) = true ↔ SAT cs
+CertificateGap.no_trace_selector :
+  ¬∃ pick, ∀ (cs : List Clause), SAT cs → cnfCertificate_check cs (pick (observe cs)) = true
+CertificateGap.incompatible_prefix :
+  ¬SAT noCNF ∧
+    ¬Extends [(0, true)] [(0, false)] ∧
+      canonicalizePrefixes [[(0, true)]] noCNF = [negative] ∧
+        cnfCertificate_check (canonicalizePrefixes [[(0, true)]] noCNF) [(0, false)] = true
+CertificateGap.cnfFuel_exact (cs : List Clause) :
+  have n := listLength cs;
+  cnfFuel cs = n * (2 + n) + triangle n
+CertificateGap.fuel_bounds (cs : List Clause) (h : 2 ≤ listLength cs) :
+  have n := listLength cs;
+  n * (2 + n) < cnfFuel cs ∧ cnfFuel cs ≤ 2 * n + 2 * (n * n)
+CertificateGap.two_clause_fuel : cnfFuel yesCNF = 9 ∧ cnfFuel noCNF = 9
+'CertificateGap.compatible_iff' does not depend on any axioms
+'CertificateGap.check_iff' does not depend on any axioms
+'CertificateGap.sat_iff_exists_check' does not depend on any axioms
+'CertificateGap.decide_iff_exists_check' does not depend on any axioms
+'CertificateGap.run_returns_certificate' does not depend on any axioms
+'CertificateGap.observe_eq_iff' does not depend on any axioms
+'CertificateGap.collision' does not depend on any axioms
+'CertificateGap.no_trace_decider' does not depend on any axioms
+'CertificateGap.no_certificate_decider' does not depend on any axioms
+'CertificateGap.no_trace_selector' does not depend on any axioms
+'CertificateGap.incompatible_prefix' does not depend on any axioms
+'CertificateGap.cnfFuel_exact' does not depend on any axioms
+'CertificateGap.fuel_bounds' does not depend on any axioms
+'CertificateGap.two_clause_fuel' does not depend on any axioms
+SFT.EchoContributions.ResidualClauseMerging  488 declarations  243 theorems  zero axioms
+CertificateGap  35 declarations  22 theorems  zero axioms
+
+External checks of KemenyAudit.kemeny_counterexample, KemenyAudit.no_polynomial_sweep_bound, KemenyAudit.cut_semantics
+Export SHA-256 485506398f9806ad23e7396e90a7ebec082c792f48672190813a109acca1b2cc
+331 definitions, 291 theorems, 38 inductive groups, 0 axiom entries
+lean4lean checked 660 declarations
+leanchecker-paranoid Lean default kernel accepts the solution
+con-leche con-leche: accepted 660 declarations (--verified)
+con-ron con-ron: accepted 660 declarations (--verified)
+nanoda_bin Checked 744 declarations with no errors
+
+External checks of CertificateGap.compatible_iff, CertificateGap.check_iff, CertificateGap.sat_iff_exists_check, CertificateGap.decide_iff_exists_check, CertificateGap.run_returns_certificate, CertificateGap.observe_eq_iff, CertificateGap.collision, CertificateGap.no_trace_decider, CertificateGap.no_certificate_decider, CertificateGap.no_trace_selector, CertificateGap.incompatible_prefix, CertificateGap.cnfFuel_exact, CertificateGap.fuel_bounds, CertificateGap.two_clause_fuel
+Export SHA-256 1035e14dd7748c75608c518ed92a35712e7e2d2b76db6f1099b7ca19ebb73ef9
+543 definitions, 331 theorems, 51 inductive groups, 0 axiom entries
+lean4lean checked 925 declarations
+leanchecker-paranoid Lean default kernel accepts the solution
+con-leche con-leche: accepted 925 declarations (--verified)
+con-ron con-ron: accepted 925 declarations (--verified)
+nanoda_bin Checked 1039 declarations with no errors
