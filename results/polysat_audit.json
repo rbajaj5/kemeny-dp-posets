@@ -1,0 +1,296 @@
+{
+  "source": "https://doi.org/10.5281/zenodo.25848114",
+  "version": "0.3.0",
+  "method": "Python list replay, exact counts, no timing claims",
+  "growth": [
+    {
+      "k": 1,
+      "input_clauses": 3,
+      "rounds": 5,
+      "max_input_occurrences": 3,
+      "projection_after_round": 1,
+      "projection_clauses": 2,
+      "chain_first": {
+        "peak_clauses": 3,
+        "peak_literals": 5,
+        "sweep_fuel": 25
+      },
+      "implications_first": {
+        "peak_clauses": 3,
+        "peak_literals": 5,
+        "sweep_fuel": 21
+      }
+    },
+    {
+      "k": 2,
+      "input_clauses": 6,
+      "rounds": 12,
+      "max_input_occurrences": 3,
+      "projection_after_round": 4,
+      "projection_clauses": 4,
+      "chain_first": {
+        "peak_clauses": 6,
+        "peak_literals": 12,
+        "sweep_fuel": 105
+      },
+      "implications_first": {
+        "peak_clauses": 6,
+        "peak_literals": 12,
+        "sweep_fuel": 90
+      }
+    },
+    {
+      "k": 3,
+      "input_clauses": 9,
+      "rounds": 19,
+      "max_input_occurrences": 3,
+      "projection_after_round": 7,
+      "projection_clauses": 8,
+      "chain_first": {
+        "peak_clauses": 9,
+        "peak_literals": 24,
+        "sweep_fuel": 283
+      },
+      "implications_first": {
+        "peak_clauses": 9,
+        "peak_literals": 19,
+        "sweep_fuel": 199
+      }
+    },
+    {
+      "k": 4,
+      "input_clauses": 12,
+      "rounds": 26,
+      "max_input_occurrences": 3,
+      "projection_after_round": 10,
+      "projection_clauses": 16,
+      "chain_first": {
+        "peak_clauses": 16,
+        "peak_literals": 64,
+        "sweep_fuel": 651
+      },
+      "implications_first": {
+        "peak_clauses": 12,
+        "peak_literals": 26,
+        "sweep_fuel": 348
+      }
+    },
+    {
+      "k": 5,
+      "input_clauses": 15,
+      "rounds": 33,
+      "max_input_occurrences": 3,
+      "projection_after_round": 13,
+      "projection_clauses": 32,
+      "chain_first": {
+        "peak_clauses": 32,
+        "peak_literals": 160,
+        "sweep_fuel": 1417
+      },
+      "implications_first": {
+        "peak_clauses": 15,
+        "peak_literals": 33,
+        "sweep_fuel": 537
+      }
+    },
+    {
+      "k": 6,
+      "input_clauses": 18,
+      "rounds": 40,
+      "max_input_occurrences": 3,
+      "projection_after_round": 16,
+      "projection_clauses": 64,
+      "chain_first": {
+        "peak_clauses": 64,
+        "peak_literals": 384,
+        "sweep_fuel": 3045
+      },
+      "implications_first": {
+        "peak_clauses": 18,
+        "peak_literals": 40,
+        "sweep_fuel": 766
+      }
+    },
+    {
+      "k": 8,
+      "input_clauses": 24,
+      "rounds": 54,
+      "max_input_occurrences": 3,
+      "projection_after_round": 22,
+      "projection_clauses": 256,
+      "chain_first": {
+        "peak_clauses": 256,
+        "peak_literals": 2048,
+        "sweep_fuel": 14199
+      },
+      "implications_first": {
+        "peak_clauses": 24,
+        "peak_literals": 54,
+        "sweep_fuel": 1344
+      }
+    },
+    {
+      "k": 10,
+      "input_clauses": 30,
+      "rounds": 68,
+      "max_input_occurrences": 3,
+      "projection_after_round": 28,
+      "projection_clauses": 1024,
+      "chain_first": {
+        "peak_clauses": 1024,
+        "peak_literals": 10240,
+        "sweep_fuel": 66945
+      },
+      "implications_first": {
+        "peak_clauses": 30,
+        "peak_literals": 68,
+        "sweep_fuel": 2082
+      }
+    },
+    {
+      "k": 12,
+      "input_clauses": 36,
+      "rounds": 82,
+      "max_input_occurrences": 3,
+      "projection_after_round": 34,
+      "projection_clauses": 4096,
+      "chain_first": {
+        "peak_clauses": 4096,
+        "peak_literals": 49152,
+        "sweep_fuel": 313347
+      },
+      "implications_first": {
+        "peak_clauses": 36,
+        "peak_literals": 82,
+        "sweep_fuel": 2980
+      }
+    },
+    {
+      "k": 14,
+      "input_clauses": 42,
+      "rounds": 96,
+      "max_input_occurrences": 3,
+      "projection_after_round": 40,
+      "projection_clauses": 16384,
+      "chain_first": {
+        "peak_clauses": 16384,
+        "peak_literals": 229376,
+        "sweep_fuel": 1444605
+      },
+      "implications_first": {
+        "peak_clauses": 42,
+        "peak_literals": 96,
+        "sweep_fuel": 4038
+      }
+    },
+    {
+      "k": 16,
+      "input_clauses": 48,
+      "rounds": 110,
+      "max_input_occurrences": 3,
+      "projection_after_round": 46,
+      "projection_clauses": 65536,
+      "chain_first": {
+        "peak_clauses": 65536,
+        "peak_literals": 1048576,
+        "sweep_fuel": 6557295
+      },
+      "implications_first": {
+        "peak_clauses": 48,
+        "peak_literals": 110,
+        "sweep_fuel": 5256
+      }
+    },
+    {
+      "k": 18,
+      "input_clauses": 54,
+      "rounds": 124,
+      "max_input_occurrences": 3,
+      "projection_after_round": 52,
+      "projection_clauses": 262144,
+      "chain_first": {
+        "peak_clauses": 262144,
+        "peak_literals": 4718592,
+        "sweep_fuel": 29364825
+      },
+      "implications_first": {
+        "peak_clauses": 54,
+        "peak_literals": 124,
+        "sweep_fuel": 6634
+      }
+    }
+  ],
+  "subset_dp_checks": [
+    {
+      "candidate_count": 2,
+      "copies": 2,
+      "path_count": 1,
+      "endpoint_count": 1,
+      "ordered_pairs": 4,
+      "profiles_solved": 3,
+      "adjacent_mask_pairs": 4
+    },
+    {
+      "candidate_count": 3,
+      "copies": 2,
+      "path_count": 17,
+      "endpoint_count": 11,
+      "ordered_pairs": 36,
+      "profiles_solved": 21,
+      "adjacent_mask_pairs": 16
+    },
+    {
+      "candidate_count": 4,
+      "copies": 2,
+      "path_count": 365,
+      "endpoint_count": 194,
+      "ordered_pairs": 576,
+      "profiles_solved": 300,
+      "adjacent_mask_pairs": 64
+    },
+    {
+      "candidate_count": 5,
+      "copies": 2,
+      "path_count": 10749,
+      "endpoint_count": 5434,
+      "ordered_pairs": 14400,
+      "profiles_solved": 7260,
+      "adjacent_mask_pairs": 256
+    },
+    {
+      "candidate_count": 6,
+      "copies": 2,
+      "path_count": 427479,
+      "endpoint_count": 214099,
+      "ordered_pairs": 518400,
+      "profiles_solved": 259560,
+      "adjacent_mask_pairs": 1024
+    }
+  ],
+  "recurrence_only": [
+    {
+      "candidate_count": 6,
+      "copies": 3,
+      "path_count": 193466819,
+      "endpoint_count": 32458449
+    },
+    {
+      "candidate_count": 10,
+      "copies": 2,
+      "path_count": 12639610278647,
+      "endpoint_count": 6319806953723
+    },
+    {
+      "candidate_count": 20,
+      "copies": 5,
+      "path_count": 39381290833382991545925751581645107287934224954352360127116998879346025909566629868717497799,
+      "endpoint_count": 328177423611524931668540028012919847301255493821356273100358408011964305726030662922517461
+    },
+    {
+      "candidate_count": 50,
+      "copies": 10,
+      "path_count": 31688514748534929763002704714941618815091184927597731933400206096718330306805266239314050660711997200574934522781442742657171949395539402148635612277800684106136230307739872886066826165910970390671085654960285654671586067255248714954582148125911038300813792595348759806899311412321588600058539519385299838303549009210530726043105075995267659918295541015975274433709065254783496248641359351974408796937758836342215589989104439595249756882751163075845108618081195345248998980725919414505495715797951568144510724321326659514380317921703355175643597291027060867043693212423816154004240202785407440870182836571817931707603735252323505474600256218977,
+      "endpoint_count": 8732505166593620415289546052397932874529096375550521366126600029877522064120311534985799970423777524047211449188473824655853028121676716781660811400743999368128262999803673870240533108361552940552429271869977169862849247899340808908047032995444170248317511182753934875932708722013597094132401732152133896239995285856138427399280234203369734143772416519722572028184399415776669589595736733199183617671670219405006666259708099359784715343869377030491550395453308550734430064739413459281721643188809912166722937803616797303760217544258339221726573694804018792565709564026943906659576526358205434811317630243203375289118681374981419108240808
+    }
+  ]
+}

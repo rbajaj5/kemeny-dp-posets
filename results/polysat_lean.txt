@@ -1,0 +1,5 @@
+Lean (version 4.35.0, x86_64-unknown-linux-gnu, commit eb6cafb7290e8bd5f2937522d8d804f58f02bafc, Release)
+Compatibility replay passed. All 108 receipt names are axiom-free.
+Kemeny examples passed. The k=2 kernel check is axiom-free.
+Chain-first (k, sweepFuel) from Lean
+[(1, 25), (2, 105), (3, 283), (4, 651), (5, 1417), (6, 3045), (7, 6559), (8, 14199), (9, 30829), (10, 66945)]
