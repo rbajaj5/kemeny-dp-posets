@@ -8,6 +8,8 @@ Unzip the download and open `Echo-Source-Atlas.html` in a browser. Choose **Auto
 
 **[How to read Echo’s progress log](Echo-Progress-Addendum.md)** · Two requests carried identical Lean code. Only the manuscript changed. See [all nine outcomes](progress-output.txt) or [run the check](Echo-Progress-Addendum.md#reproduce-the-check).
 
+**[Kemeny research task for Echo](Kemeny-S7-Task.md)** · Can adding one allowed ranking produce every odd minimum panel size from 3 through 59? The task includes a one-page brief and two runnable examples.
+
 ## How Echo keeps a task going
 
 An answer can end a turn while the research task stays active. Echo saves the answer and checks whether the run still has permission to continue. If it does and all tool results are accounted for, the runtime can put the same task back in the queue without another human message.
