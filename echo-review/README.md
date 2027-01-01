@@ -6,6 +6,8 @@
 
 Unzip the download and open `Echo-Source-Atlas.html` in a browser. Choose **Autonomy** to find the code that starts the next turn, or **Resumption** to see how work restarts. Search and filtering work offline across 2,536 files and 5,747 Ernos definitions. Source links open the reviewed revisions on GitHub. [View the atlas source](Echo-Source-Atlas.html).
 
+**[How to read Echo’s progress log](Echo-Progress-Addendum.md)** · Two requests carried identical Lean code. Only the manuscript changed. See [all nine outcomes](progress-output.txt) or [run the check](Echo-Progress-Addendum.md#reproduce-the-check).
+
 ## How Echo keeps a task going
 
 An answer can end a turn while the research task stays active. Echo saves the answer and checks whether the run still has permission to continue. If it does and all tool results are accounted for, the runtime can put the same task back in the queue without another human message.

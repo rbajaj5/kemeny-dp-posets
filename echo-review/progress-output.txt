@@ -1,0 +1,22 @@
+Pinned Git revision eae8e718f79cf42e17ba4e24a228b778855391aa
+Compact JSON SHA-256 9dcb0caab604e1626b8ec61ffa516c33306db5e2f6fb0a5863ae0053670c7ed8
+Receipt-formatted JSON SHA-256 e4f21344594ee550120f1efa3eb13c816ba14c8d25a38f55887d41d22c2c9634
+Released Lean SHA-256 deaaf7edf1998393e65914f24c30ba80f1028d16aa375b02c6a1c591b2ff0c17
+Trace records 4915
+
+Call      Result    Result time (UTC)     Status                     Theorems
+13943039  13943043  2027-01-01T16:45:40Z  verified                   72
+13966436  13966441  2027-01-01T16:59:28Z  rejected-sft-constraints   -
+13982779  13982784  2027-01-01T17:10:07Z  verified                   72
+14005999  14006003  2027-01-01T17:27:47Z  rejected-sft-constraints   -
+14024047  14024052  2027-01-01T17:39:28Z  compile-error              -
+14033267  14033271  2027-01-01T17:48:11Z  compile-error              -
+14038320  14038324  2027-01-01T17:51:06Z  verified                   74
+14054529  14054555  2027-01-01T18:02:16Z  rejected-sft-constraints   -
+14066435  -         -                     unmatched                  -
+
+Draft SHA-256 9e878219ab3ba526358e48ba596304b78336bb8481cbba8a58ac8e6b6724e9a6
+13966441 and 13982784 | 25334 identical Lean bytes | only paper_markdown changed
+Release verification 2027-01-01T17:51:06Z | saved receipt 2027-01-01T18:09:29Z
+Elapsed 0:18:23 | 74 distinct theorem names and release source match
+PASS | 9 requests | 3 verified | 3 manuscript rejections | 2 compile errors | 1 unmatched
