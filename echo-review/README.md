@@ -26,7 +26,11 @@ An answer can end a turn while the research task stays active. Echo saves the an
 
 ## Case study · How Echo used Lean
 
-Lean is one of Echo’s research tools. Pages 6–7 follow a proof request from the agent to an external verifier. The checks below concern the v0.2.0 and v0.3.0 research artifacts.
+Lean is one of Echo’s research tools. Pages 6–7 follow a proof request from the agent to an external verifier.
+
+**[v0.5.0 verification log](SaturationAccountingV2-replay.md)** · Lean 4.35.0 replayed all 74 theorems in `SaturationAccountingV2`. All 74 names matched the published receipt, and each theorem had zero axiom dependencies.
+
+The archive and language checks below concern the earlier v0.2.0 and v0.3.0 research artifacts.
 
 [Reproduce the checks](REPRODUCE.md) · [Recorded output](review-output.txt) · [Zero-axiom Lean audit][audit] · [Download proof and language checks](Echo-Review-Checks.zip?raw=true)
 
