@@ -1,4 +1,4 @@
-"""Build PolySatElim with its original imports, then audit the Kemeny proof.
+"""Build PolySatElim and audit the Kemeny proof and optionally the certificate results.
 
 Run with --download or provide --root and --receipt for offline use.
 The default run omits one unused theorem in ResidualClauseMerging and its
@@ -35,6 +35,13 @@ NAT = "EchoContributions/NatPrelude.lean"
 TARGET = "EchoContributions/PolySatElim.lean"
 NAT_OLEAN = "987f1fdd45f4d5434bb9f30e346c9ec7c4199ad64d7bde0b6732c9753b7cc5d5"
 PROOF_MODULES = ("Examples", "Basis", "Input", "Pivot", "Cube", "Transitions", "Growth", "Counterexample")
+RESIDUAL = "EchoContributions/ResidualClauseMerging.lean"
+CERTIFICATE_ROOTS = tuple("CertificateGap." + name for name in (
+    "compatible_iff", "check_iff", "sat_iff_exists_check", "decide_iff_exists_check",
+    "run_returns_certificate", "observe_eq_iff", "collision", "no_trace_decider",
+    "no_certificate_decider", "no_trace_selector", "incompatible_prefix", "cnfFuel_exact",
+    "fuel_bounds", "two_clause_fuel",
+))
 
 
 def manifest():
@@ -89,7 +96,7 @@ def prepare(work, root, pins, full=False):
         path = "SFT/" + name
         dest = work / path
         dest.parent.mkdir(exist_ok=True, parents=True)
-        if not full and name == "EchoContributions/ResidualClauseMerging.lean":
+        if not full and name == RESIDUAL:
             # Only cplxDeclaredSize uses this unrelated eight-axis census.
             # Leave line numbers intact and never edit the checkout itself.
             lines = data.splitlines(keepends=True)
@@ -186,14 +193,30 @@ def audit_build(work, run, receipt):
     check_proof(work, run, receipt["theorems"])
 
 
-def external_checks(work):
-    """Check just the three stated results and their transitive dependencies."""
-    roots = ("KemenyAudit.kemeny_counterexample", "KemenyAudit.no_polynomial_sweep_bound",
-             "KemenyAudit.cut_semantics")
+def check_certificate(work, run, pins):
+    """Compile the audit separately and require a report for every public theorem."""
+    print("\nResidualClauseMerging source SHA-256", pins[RESIDUAL])
+    print("ResidualClauseMerging build input SHA-256",
+          sha256((work / "SFT" / RESIDUAL).read_bytes()).hexdigest())
+    for name in ("CertificateGap.lean", "CertificateAudit.lean"):
+        shutil.copyfile(HERE / name, work / name)
+    run("-j1", "-DwarningAsError=true", "-o", "CertificateGap.olean", "CertificateGap.lean")
+    report = run("-j1", "-DwarningAsError=true", "CertificateAudit.lean")
+    for theorem in CERTIFICATE_ROOTS:
+        if f"'{theorem}' does not depend on any axioms" not in report.splitlines():
+            raise RuntimeError(f"Missing zero-axiom report for {theorem}")
+    for module in ("SFT.EchoContributions.ResidualClauseMerging", "CertificateGap"):
+        if not re.search(rf"^{re.escape(module)}  \d+ declarations  \d+ theorems  zero axioms$", report, re.M):
+            raise RuntimeError(f"Missing declaration audit for {module}")
+    print(report.strip())
+
+
+def external_checks(work, module, roots):
+    """Check the selected results and their transitive dependencies."""
     env = dict(os.environ, LEAN_PATH=str(work.resolve()), RUST_MIN_STACK="268435456")
-    export = work / "kemeny.ndjson"
+    export = work / (module + ".ndjson")
     with export.open("wb") as out:
-        subprocess.run(["leanexport", "Counterexample", "--", *roots], cwd=work, env=env,
+        subprocess.run(["leanexport", module, "--", *roots], cwd=work, env=env,
                        stdout=out, check=True)
     with export.open(encoding="utf-8") as records:
         kinds = Counter(key for line in records if line.strip() for key in json.loads(line))
@@ -255,8 +278,14 @@ def main(args):
             print("Focused replay omits ResidualClauseMerging.cplxDeclaredSize and its import.", flush=True)
         build(graph, run, args.jobs)
         audit_build(work, run, receipt)
+        if args.certificate:
+            check_certificate(work, run, pins)
         if args.external:
-            external_checks(work)
+            external_checks(work, "Counterexample", (
+                "KemenyAudit.kemeny_counterexample", "KemenyAudit.no_polynomial_sweep_bound",
+                "KemenyAudit.cut_semantics"))
+            if args.certificate:
+                external_checks(work, "CertificateGap", CERTIFICATE_ROOTS)
 
 
 if __name__ == "__main__":
@@ -266,6 +295,7 @@ if __name__ == "__main__":
     parser.add_argument("--trace", type=Path, help="also verify the original trace offline")
     parser.add_argument("--download", action="store_true", help="fetch pinned inputs into temporary storage")
     parser.add_argument("--lean", default="lean", help="Lean 4.35.0 executable")
+    parser.add_argument("--certificate", action="store_true", help="also audit ResidualClauseMerging and CertificateGap")
     parser.add_argument("--external", action="store_true", help="also run five export checkers on PATH")
     parser.add_argument("--full", action="store_true", help="include the unrelated census and its dependencies")
     parser.add_argument("--jobs", type=int, default=2, help="parallel upstream compiler processes")
