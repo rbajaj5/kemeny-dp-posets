@@ -97,20 +97,21 @@ and handles this example correctly.
 
 ## What the quadratic bound counts
 
-**Proved.** With $n$ summary clauses, [`cnfFuel_exact`](../lean/polysat/CertificateGap.lean#L166-L206)
-gives $n(2+n)$ plus the sum of the prior table lengths. The Lean proof
-uses the recurrence $T(0)=0$ and $T(n+1)=n+T(n)$. Summing gives
+Let $F(n)$ be the `cnfFuel` count for $n$ summary clauses. Each task
+costs $2+n$ units plus the number of rows already in the table.
+The first task sees zero rows, the second sees one, and the last sees
+$n-1$. The [Lean proof of `cnfFuel_exact`](../lean/polysat/CertificateGap.lean#L166-L206)
+adds those row counts using $T(0)=0$ and $T(n+1)=n+T(n)$. Summing gives
 
 ```math
-\operatorname{cnfFuel}=n(2+n)+\sum_{i=0}^{n-1} i
-                     =\frac{3n(n+1)}{2}.
+F(n)=n(2+n)+\sum_{i=0}^{n-1}i=\frac{3n(n+1)}{2}.
 ```
 
-The [comment at lines 2973–2975][comment] gives $n(2+n)$, which omits
-the table term in [`runFuel`][fuel]. The theorem `fuel_bounds` proves
-that this expression is strictly too small for every $n\ge 2$ and
-retains the [formal bound][bound] $2n+2n^2$. At $n=2$ the comparison
-is $8 < 9 \le 12$.
+**Two clauses cost 9 units.** The first task costs 4 and the second
+costs 5. The [source comment][comment] gives 8 because it leaves out
+the table charge in [`runFuel`][fuel]. The [proved upper bound][bound]
+gives 12 and remains valid. More generally, `fuel_bounds` proves
+$n(2+n) < F(n) \le 2n+2n^2$ whenever $n\ge 2$.
 
 **Source audit.** The constructor supplies empty dependency lists, so
 `inputs` performs no dependency lookups on these tasks. The evaluator
