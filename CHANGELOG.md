@@ -2,6 +2,10 @@
 
 ## Unreleased
 
+- Audited the residual-clause trace in Lean. Proved exactly what its
+  table records, why candidate verification needs additional inputs
+  and how much fuel the concrete constructor charges.
+  See the [proof and replay](notes/RESIDUAL_CLAUSE_AUDIT.md).
 - Added exact shortest addition path and endpoint counts for unanimous
   profiles, checked against subset DP through six candidates.
 - Formalized the Kemeny counterexample for every positive k in Lean

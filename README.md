@@ -82,6 +82,12 @@ count bounds this procedure's `sweepFuel`.
 [Check the axioms](results/polysat_lean.txt) ·
 [Recovered NatPrelude](notes/POLYSAT_AUDIT.md#where-the-missing-file-was-found)
 
+**Can the residual-clause table answer SAT on its own?** The formulas
+`x AND y` and `x AND NOT x` give identical tables. One is satisfiable.
+The other is inconsistent. Our [follow-up audit](notes/RESIDUAL_CLAUSE_AUDIT.md)
+proves in Lean that the trace captures exactly the summary count and
+shows where the checker reads the clauses and the candidate assignment.
+
 ## Who gets to move?
 
 Max adds ballots to disrupt the result. Min adds ballots to defend it.
