@@ -50,6 +50,30 @@ Allowing removals gives **14 shortest paths to nine profiles**. The
 orders of edits, recover the endpoint distribution by Möbius inversion
 and compute the distance back to a unique lead.
 
+### What if the starting voters agree?
+
+With two identical ABC ballots, two additions create a tie exactly when
+both reverse AB or both reverse BC. That happens in **17 of 36** ordered
+pairs. With six candidates, **427,479 of 518,400** ordered pairs tie the
+original ranking. The [counting proof](notes/UNANIMOUS_PATHS.md) works
+for any number of identical starting ballots and counts distinct final
+profiles separately.
+
+```python
+from kemeny_dp import unanimous_loss_counts
+
+loss = unanimous_loss_counts(candidate_count=6, copies=2)
+assert (loss.path_count, loss.endpoint_count) == (427_479, 214_099)
+```
+
+**Why can an easy tie test produce 262,144 clauses?** We encoded the
+same question for 19 candidates and ran the elimination order from
+[PolySatElim v0.3.0](https://zenodo.org/records/25848114). Reordering
+the same 54 input clauses changed the peak from 54 to 262,144 in
+exactly 124 rounds either way. The [audit and proof](notes/POLYSAT_AUDIT.md)
+show exponential growth in the release's own counter and explain
+what the [Lean check](results/polysat_lean.txt) verifies.
+
 ## Who gets to move?
 
 Max adds ballots to disrupt the result. Min adds ballots to defend it.
@@ -221,6 +245,7 @@ python scripts/crossover_witnesses.py
 python scripts/run_experiments.py
 python scripts/run_subset_dp_certificates.py
 python scripts/run_panel_dependence.py
+python scripts/run_polysat_audit.py --check
 ```
 
 The [provenance ledger](PROVENANCE.md) separates proofs, finite computations

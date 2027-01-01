@@ -2,6 +2,10 @@
 
 ## Unreleased
 
+- Added exact shortest addition path and endpoint counts for unanimous
+  profiles, checked against subset DP through six candidates.
+- Audited PolySatElim v0.3.0 on Kemeny ties, with a proof of exponential
+  list growth for the released order and a Lean compatibility replay.
 - Characterized when a ranking needs a strict majority to win and proved
   a sharp size bound for counterexamples at a prescribed deficit and radius.
 - Added subset DP and stability certificates for integer ballot counts.
