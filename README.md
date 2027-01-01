@@ -1,6 +1,6 @@
 # Kemeny DP Posets
 
-**Ravi Andrew Bajaj and Alexander Burns** · [Paper](paper/PAPER.md) · [Proofs](notes/RESULTS.md) · [Adversarial games](notes/ADVERSARIAL_BALLOTS.md) · [Results](results/) · [Citation](CITATION.cff)
+**Ravi Andrew Bajaj and Alexander Burns** · [Paper](paper/PAPER.md) · [Proofs](notes/RESULTS.md) · [Adversarial games](notes/ADVERSARIAL_BALLOTS.md) · [Results](results/) · [Citation](CITATION.cff) · [Echo architecture](echo-review/README.md)
 
 How many ballots would it take to change the consensus? A **Kemeny ranking**
 minimizes the total number of pairwise disagreements with the voters.
@@ -66,6 +66,17 @@ loss = unanimous_loss_counts(candidate_count=6, copies=2)
 assert (loss.path_count, loss.endpoint_count) == (427_479, 214_099)
 ```
 
+### How does Echo run a research task?
+
+The [Echo architecture review](echo-review/README.md) follows the research
+agent through autonomous turns, delegation, memory and a restart after a
+code change. It includes a [12-page report](echo-review/Echo-System-Review.pdf)
+and an [interactive source atlas](https://github.com/rbajaj5/kemeny-dp-posets/raw/refs/heads/main/echo-review/Echo-Source-Atlas.html).
+Open the downloaded HTML file in a browser to explore the code.
+
+The following SAT examples examine research produced with Echo.
+[Replay the archive and language checks](echo-review/REPRODUCE.md).
+
 **Why can an easy tie test produce 262,144 clauses?** We encoded the
 same question for 19 candidates and ran the elimination order from
 [PolySatElim v0.3.0](https://zenodo.org/records/25848114). Reordering
@@ -87,10 +98,6 @@ count bounds this procedure's `sweepFuel`.
 The other is inconsistent. Our [follow-up audit](notes/RESIDUAL_CLAUSE_AUDIT.md)
 proves in Lean that the trace captures exactly the summary count and
 shows where the checker reads the clauses and the candidate assignment.
-
-**How did Echo check those proofs?** The [Echo and ErnosPlain review](echo-review/README.md)
-follows a proof request from the agent to the verifier. It includes the
-[archive replay and language tests](echo-review/REPRODUCE.md).
 
 ## Who gets to move?
 
