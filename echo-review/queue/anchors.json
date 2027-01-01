@@ -1,0 +1,20 @@
+{
+  "repository": "MettaMazza/Echo",
+  "revision": "ef5d179cdb1b6a1b1c976f5c05114ce05fa5d527",
+  "durations_us": {
+    "calculation": 12155000,
+    "followup": 28013000,
+    "cold": 105304000,
+    "research": 345950000,
+    "delegation": 2795441000
+  },
+  "intervening_request_us": 75780590,
+  "sources": {
+    "calculation": "docs/releases/1.9/retained-verification.json#L15-L16",
+    "research": "docs/releases/1.9/retained-verification.json#L15-L16",
+    "followup": "docs/latency-verification-20261101.md#L11",
+    "cold": "docs/latency-verification-20261101.md#L13",
+    "delegation": "docs/phase2/DELEGATION-BROWSER-20261018.json#L96-L97",
+    "intervening_request": "docs/phase2/FOUNDATION-VERIFICATION.json#L257-L265"
+  }
+}
