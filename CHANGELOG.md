@@ -2,6 +2,9 @@
 
 ## Unreleased
 
+- Added an [Echo and ErnosPlain review](echo-review/README.md) with
+  reproducible archive counts, a Lean receipt comparison and a Linux
+  test of UTF-8 string length.
 - Audited the residual-clause trace in Lean. Proved exactly what its
   table records, why candidate verification needs additional inputs
   and how much fuel the concrete constructor charges.

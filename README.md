@@ -88,6 +88,10 @@ The other is inconsistent. Our [follow-up audit](notes/RESIDUAL_CLAUSE_AUDIT.md)
 proves in Lean that the trace captures exactly the summary count and
 shows where the checker reads the clauses and the candidate assignment.
 
+**How did Echo check those proofs?** The [Echo and ErnosPlain review](echo-review/README.md)
+follows a proof request from the agent to the verifier. It includes the
+[archive replay and language tests](echo-review/REPRODUCE.md).
+
 ## Who gets to move?
 
 Max adds ballots to disrupt the result. Min adds ballots to defend it.
