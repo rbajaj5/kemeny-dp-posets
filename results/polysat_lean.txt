@@ -3,3 +3,40 @@ Compatibility replay passed. All 108 receipt names are axiom-free.
 Kemeny examples passed. The k=2 kernel check is axiom-free.
 Chain-first (k, sweepFuel) from Lean
 [(1, 25), (2, 105), (3, 283), (4, 651), (5, 1417), (6, 3045), (7, 6559), (8, 14199), (9, 30829), (10, 66945)]
+
+Arbitrary-k Kemeny proof passed. Theorem statements and dependencies
+KemenyAudit.kemeny_counterexample (k : Nat) (hk : 0 < k) :
+  have cs := tieCNF k false;
+  SFT.EchoContributions.ResidualClauseMerging.listLength cs = 3 * k ∧
+    SFT.EchoContributions.PolySatElim.fsize cs = 7 * k - 2 ∧
+      (∀ (c : SFT.EchoContributions.ResidualClauseMerging.Clause), c ∈ cs → List.length c ≤ 3) ∧
+        (∀ (v : Nat), List.count v (SFT.EchoContributions.PolySatElim.varList cs) ≤ 3) ∧
+          cut k = cube k ∧
+            SFT.EchoContributions.ResidualClauseMerging.listLength (cut k) = 2 ^ k ∧
+              SFT.EchoContributions.PolySatElim.fsize (cut k) = k * 2 ^ k ∧
+                (cut k).Nodup ∧
+                  (∀ (c : SFT.EchoContributions.ResidualClauseMerging.Clause), c ∈ cut k → List.length c = k) ∧
+                    (∀ (c : SFT.EchoContributions.ResidualClauseMerging.Clause),
+                        c ∈ cut k → List.Pairwise (fun a b => a.fst < b.fst) c) ∧
+                      (∀ (c : SFT.EchoContributions.ResidualClauseMerging.Clause),
+                          c ∈ cut k →
+                            ∀ (d : SFT.EchoContributions.ResidualClauseMerging.Clause), d ∈ cut k → c ⊆ d → c = d) ∧
+                        (k + 1) * 2 ^ k + 1 ≤
+                          SFT.EchoContributions.PolySatElim.sweepFuel (SFT.EchoContributions.PolySatElim.varList cs) cs
+KemenyAudit.no_polynomial_sweep_bound (C d N : Nat) :
+  ∃ k,
+    N < k ∧
+      have cs := tieCNF k false;
+      C *
+          (SFT.EchoContributions.ResidualClauseMerging.listLength cs + SFT.EchoContributions.PolySatElim.fsize cs + 1) ^
+            d <
+        SFT.EchoContributions.PolySatElim.sweepFuel (SFT.EchoContributions.PolySatElim.varList cs) cs
+'KemenyAudit.cut_zero' does not depend on any axioms
+'KemenyAudit.pool_eq' depends on axioms: [propext, Classical.choice, Quot.sound]
+'KemenyAudit.input_bounds' depends on axioms: [propext, Classical.choice, Quot.sound]
+'KemenyAudit.run_block' depends on axioms: [propext, Classical.choice, Quot.sound]
+'KemenyAudit.cut_eq_cube' depends on axioms: [propext, Classical.choice, Quot.sound]
+'KemenyAudit.cut_semantics' depends on axioms: [propext, Classical.choice, Quot.sound]
+'KemenyAudit.fuel_lower_bound' depends on axioms: [propext, Classical.choice, Quot.sound]
+'KemenyAudit.kemeny_counterexample' depends on axioms: [propext, Classical.choice, Quot.sound]
+'KemenyAudit.no_polynomial_sweep_bound' depends on axioms: [propext, Classical.choice, Quot.sound]
