@@ -1,7 +1,7 @@
 # What does a linear number of elimination rounds buy?
 
 **A Kemeny stress test for [PolySatElim v0.3.0](https://zenodo.org/records/25848114)**
-[Lean theorem](../lean/polysat/Counterexample.lean) · [How to audit](#auditing-the-general-theorem) · [Python replay](../scripts/run_polysat_audit.py) · [Exact counts](../results/polysat_audit.json) · [Lean replay](../lean/polysat/replay.py) · [Lean output](../results/polysat_lean.txt)
+[Zero-axiom Lean proof](../lean/polysat/Counterexample.lean) · [How to audit](#auditing-the-general-theorem) · [Python replay](../scripts/run_polysat_audit.py) · [Exact counts](../results/polysat_audit.json) · [Lean replay](../lean/polysat/replay.py) · [Lean output](../results/polysat_lean.txt)
 
 The same 54 clauses in two different orders gave the same correct
 answer. In one order the largest list had **54 clauses**. In the other
@@ -239,39 +239,121 @@ unordered pair of additions for two through six candidates.
 
 ### Lean 4.35.0
 
-**Compatibility replay.** The Lean source in the [Zenodo deposit](https://zenodo.org/records/25848114)
-matches the [pinned GitHub file](https://github.com/MettaMazza/SFT-v4-LEAN-VERIFIED/blob/b3c5654184a15cd1985ed828943a3778516404e8/model/SFT/EchoContributions/PolySatElim.lean).
-Its SHA-256 is `cb524d4b833befe268de64beddd4cf38b02944e16a67a49d07b83749d2d0f2ed`.
-Line 3 imports `SFT.EchoContributions.NatPrelude`. The [corresponding
-directory at that commit](https://github.com/MettaMazza/SFT-v4-LEAN-VERIFIED/tree/b3c5654184a15cd1985ed828943a3778516404e8/model/SFT/EchoContributions)
-lacks `NatPrelude.lean`.
+**Zero-axiom replay.** The [main proof](../lean/polysat/Counterexample.lean)
+keeps the same hypotheses and conclusions as the
+[first formalization](https://github.com/rbajaj5/kemeny-dp-posets/blob/723f9965f0fab0b03e3893265cb3bba981dded0f/lean/polysat/Counterexample.lean).
+Structural inductions on lists and natural numbers replace uses of
+library lemmas and tactics that introduced `propext`, `Quot.sound` or
+`Classical.choice`. For example, `assoc0` proves associativity of append
+by induction on the first list.
 
-The [replay script](../lean/polysat/replay.py) checks SHA-256 for four
-source files and the Zenodo receipt before compilation. It replaces the
-three imports with one local module containing selected pinned declarations
-and [14 arithmetic lemmas](../lean/polysat/NatCompatibility.lean) proved
-from Lean's natural number library. It keeps the entire target body
-after the imports unchanged. It then checks the names and axiom reports
-against the 108 entries in **Zenodo's** `04_PolySatElim.receipt.json`.
-
-With Lean 4.35.0 available via Elan, run
+Run from the repository root with Python 3.10 or newer and Lean 4.35.0.
 
 ```bash
 ELAN_TOOLCHAIN=leanprover/lean4:v4.35.0 python lean/polysat/replay.py --download
 ```
 
-Alternatively supply `--root /path/to/model/SFT --receipt /path/to/04_PolySatElim.receipt.json`
-in place of `--download`. The option `--lean` takes an explicit compiler
-path. The online check uses temporary storage and needs access to
-Zenodo and raw.githubusercontent.com.
+The [replay](../lean/polysat/replay.py) verifies the
+[manifest](../lean/polysat/upstream.sha256) and source bytes, compiles in
+an empty directory and imports the proof into a separate
+[audit module](../lean/polysat/Audit.lean). The proof never imports the
+auditor. See the [output](../results/polysat_lean.txt) for the two theorem
+statements, `#print axioms` reports and declaration counts.
 
-The [recorded output](../results/polysat_lean.txt) separates the 108
-receipt names, the finite examples and the arbitrary-size proof. All
-108 names reported no axiom dependencies. The [examples](../lean/polysat/Examples.lean)
-check the nonpivot tautology and the two-edge case by kernel reduction,
-then evaluate both orderings for $`1\le k\le10`$. This compatibility replay
-does not reproduce the original import graph, compiled module hash or
-external checker suite.
+| What Lean checks | Scope |
+|---|---|
+| Kemeny proof and examples | All 186 declarations in the eight modules, including private helpers and generated declarations |
+| Recovered `NatPrelude` | All 150 declarations, including 48 theorems |
+| `PolySatElim` | All 108 theorem names on the Zenodo receipt, including private pattern-matching equations |
+
+The auditor calls `Lean.collectAxioms` and fails on **any** dependency
+in those checks. The [examples](../lean/polysat/Examples.lean) also
+evaluate both orders for $`1\le k\le 10`$. The universal proof does
+not depend on these finite evaluations.
+
+#### Where the missing file was found
+
+The [pinned directory](https://github.com/MettaMazza/SFT-v4-LEAN-VERIFIED/tree/b3c5654184a15cd1985ed828943a3778516404e8/model/SFT/EchoContributions)
+lacks `NatPrelude.lean`. The [Zenodo trace](https://zenodo.org/records/25848114/files/06_PolySatElim.trace.json?download=1)
+contains the complete source in three tool results. Their sequence numbers
+are **8573989**, **8864093** and **9245890**. Each result has a
+`source_text` field and a matching embedded receipt.
+
+[recover.py](../lean/polysat/recover.py) verifies the trace against the
+digest in the [release receipt](https://zenodo.org/records/25848114/files/04_PolySatElim.receipt.json?download=1).
+It then checks all three UTF-8 copies against the embedded source hash
+and the [committed file](../lean/polysat/NatPrelude.lean). To check just
+the recovery, without installing Lean, run
+
+```bash
+python lean/polysat/recover.py
+```
+
+The recovered file is 17,198 bytes. Its SHA-256 is
+`bbf5d064757bf20da54cd5b7edc20f8d5c4ea6869f4583aa7b32077201b4a7f2`.
+The compiled `NatPrelude.olean` also matches the embedded receipt.
+
+**Attribution.** `NatPrelude.lean` is reproduced unchanged from
+[PolySatElim v0.3.0](https://doi.org/10.5281/zenodo.25848114), Maria
+Smith, Ernos Labs, with Lean work credited to Echo Ernos Smith.
+The deposit's [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/)
+license applies to that file. The repository's MIT license covers our code.
+
+#### Build scope
+
+The [original target](https://github.com/MettaMazza/SFT-v4-LEAN-VERIFIED/blob/b3c5654184a15cd1985ed828943a3778516404e8/model/SFT/EchoContributions/PolySatElim.lean)
+and all three of its import lines are unchanged. Its SHA-256 is
+`cb524d4b833befe268de64beddd4cf38b02944e16a67a49d07b83749d2d0f2ed`.
+The recovered file and all of its imports also build unchanged.
+
+The default check uses 183 modules. In a temporary copy of
+[ResidualClauseMerging.lean](https://github.com/MettaMazza/SFT-v4-LEAN-VERIFIED/blob/b3c5654184a15cd1985ed828943a3778516404e8/model/SFT/EchoContributions/ResidualClauseMerging.lean#L3163-L3168)
+it omits one unused theorem, `cplxDeclaredSize` (lines 3163–3168), and its
+import (line 2). That theorem counts a separate 256-element product.
+No replacement assumption is introduced. All other lines are retained.
+The counterexample uses the original implementations of `elimVar`,
+`elimAll`, `varList`, `fsize` and `sweepFuel`.
+
+**Binary comparison.** The focused build reproduced the source hash of
+`PolySatElim.lean` and all 108 theorem reports. Its `PolySatElim.olean`
+hash **differs** from the receipt. The recorded hash starts with
+`eec23b40` and the released hash with `55798e04`. Only the recovered
+`NatPrelude` is claimed to match at both source and compiled levels.
+
+The optional `--full --jobs 1` requests all 541 modules unchanged. Our
+parallel attempt stopped after compiler failures in `ElectronCountSpinGrammar`
+and `GeneratorThreeCensus1`. We verified the full list of source hashes
+and did not complete that build.
+
+For offline use, replace `--download` with
+`--root /path/to/model/SFT --receipt /path/to/04_PolySatElim.receipt.json`.
+The checkout must be at the pinned commit. The replay supplies the
+recovered file from this repository. Add `--trace /path/to/06_PolySatElim.trace.json`
+to verify all three copies offline. The online command uses
+[the SFT archive](https://zenodo.org/records/25265019) for 477 matching
+files and downloads the remaining 63 GitHub files at the pinned commit.
+
+#### Independent checks of the exported proofs
+
+To repeat the extra checks, put the Lean 4.35.0 binaries on `PATH` and run
+
+```bash
+python lean/polysat/replay.py --download --external
+```
+
+The [exporter](https://github.com/leanprover/lean4export) starts at
+`kemeny_counterexample`, `no_polynomial_sweep_bound` and `cut_semantics`.
+Their dependencies produced 331 definitions, 291 theorems, 38 inductive
+groups and **zero axiom entries**. All five checks passed on that export.
+`lean4lean`, `con-leche` and `con-ron` each reported 660 declarations.
+`nanoda_bin` reported 744 under its own counting convention with an
+empty list of permitted axioms. `leanchecker-paranoid` reported kernel
+acceptance. The [transcript](../results/polysat_lean.txt) includes the
+export hash. These checks concern our three results and their dependencies.
+
+As a negative control, a temporary private lemma using `propext` caused
+the module audit to fail. Removing that lemma restored a clean audit.
+The recovery script also rejected a trace shortened by one byte.
 
 ## Auditing the general theorem
 
@@ -297,12 +379,6 @@ degree $`d`$ and cutoff $`N`$, there exists $`k>N`$ with
 C(M_0+S_0+1)^d < \mathrm{sweepFuel}(\mathrm{varList}(cs),cs),
 \qquad cs=\mathrm{tieCNF}(k,\mathrm{false}).
 ```
-
-The replay compiles the new modules with warnings treated as errors,
-imports the result afresh and prints the two main theorem statements.
-It checks nine axiom reports against an allowlist. The general theorems
-use Lean's standard `propext`, `Classical.choice` and `Quot.sound`.
-No proof placeholders or additional axioms are required.
 
 **Scope.** The ballot-to-bit argument, the minimum clause count over all
 equivalent projections, the variants with ballot units and the exact fuel
