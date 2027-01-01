@@ -13,25 +13,32 @@ def cut (k : Nat) : List Clause :=
 /-- At zero there is no chain, so the product formula requires positive k. -/
 theorem cut_zero : cut 0 = [] := by decide
 
+private theorem append_empty (cs : List Clause) : cs ++ [] = cs := by
+  induction cs with
+  | nil => rfl
+  | cons c cs ih => exact congrArg (List.cons c) ih
+
 private theorem run_chain (n : Nat) :
     elimAll (pivots 0 n) (tieCNF (n+1) false) = cube (n+1) := by
   rw [tie_eq]
-  have h := run_block 0 n [row 0 n] [] (by simp [active, cube])
-  simpa only [List.append_nil, List.cons_append, List.nil_append, Nat.zero_add] using h
+  have h := run_block 0 n [row 0 n] [] rfl
+  rw [append_empty, Nat.zero_add] at h
+  exact h
 
 /-- Equality of lists, including order and multiplicity. -/
 theorem cut_eq_cube (k : Nat) (hk : 0 < k) : cut k = cube k := by
   cases k with
-  | zero => omega
+  | zero => exact False.elim (Nat.not_lt_zero _ hk)
   | succ n =>
     unfold cut
     dsimp only
-    rw [pool_eq, show 3*(n+1)-2 = (pivots 0 n).length by rw [pivots_length]; omega,
+    rw [pool_eq, show 3*(n+1)-2 = (pivots 0 n).length by rw [pivots_length]; rfl,
       List.take_left, run_chain]
 
 theorem cut_semantics (k : Nat) (hk : 0 < k) (a : Assignment) :
     satAll a (cut k) ↔ ∃ j < k, Holds a (A j) ∧ Holds a (B j) := by
-  rw [cut_eq_cube k hk, cube_semantics]
+  rw [cut_eq_cube k hk]
+  exact cube_semantics k a
 
 private theorem length_eq {α : Type} (xs : List α) : listLength xs = xs.length := by
   induction xs with
@@ -49,7 +56,7 @@ private theorem uniform_size (k : Nat) (cs : List Clause) (h : ∀ c ∈ cs, c.l
 private theorem fuel_append (vs ws : List Nat) (cs : List Clause) :
     sweepFuel (vs ++ ws) cs = sweepFuel vs cs + sweepFuel ws (elimAll vs cs) := by
   induction vs generalizing cs with
-  | nil => simp [sweepFuel, elimAll]
+  | nil => exact (Nat.zero_add _).symm
   | cons v vs ih =>
     rw [List.cons_append, sweepFuel, sweepFuel, elimAll, ih, Nat.add_assoc]
 
@@ -58,12 +65,12 @@ even though it disappears before the end of the decision procedure. -/
 theorem fuel_lower_bound (k : Nat) (hk : 0 < k) :
     (k+1)*2^k+1 ≤ sweepFuel (varList (tieCNF k false)) (tieCNF k false) := by
   cases k with
-  | zero => omega
+  | zero => exact False.elim (Nat.not_lt_zero _ hk)
   | succ n =>
     rw [pool_eq, fuel_append, run_chain]
     have h : roundFuel (cube (n+1)) = (n+1+1)*2^(n+1)+1 := by
       rw [roundFuel, length_eq, uniform_size _ _ (cube_width (n+1)), cube_length, Nat.succ_mul (n+1)]
-      omega
+      rw [Nat.add_comm (2^(n+1))]
     rw [← h]
     apply Nat.le_add_left_of_le
     change _ ≤ sweepFuel (X 0 :: _) _
@@ -82,7 +89,7 @@ theorem kemeny_counterexample (k : Nat) (hk : 0 < k) :
     (∀ c ∈ cut k, ∀ d ∈ cut k, c ⊆ d → c = d) ∧
     (k+1)*2^k+1 ≤ sweepFuel (varList cs) cs := by
   cases k with
-  | zero => omega
+  | zero => exact False.elim (Nat.not_lt_zero _ hk)
   | succ n =>
     dsimp only
     obtain ⟨hl,hw,hv⟩ := input_bounds n
@@ -98,16 +105,20 @@ theorem no_polynomial_sweep_bound (C d N : Nat) :
       let cs := tieCNF k false
       C * (listLength cs + fsize cs + 1)^d < sweepFuel (varList cs) cs := by
   obtain ⟨k,hk,hbig⟩ := beats_polynomials C d N
-  have hp : 0 < k := by omega
+  have hp : 0 < k := Nat.lt_of_le_of_lt (Nat.zero_le N) hk
   obtain ⟨hm,hs,_⟩ := kemeny_counterexample k hp
   refine ⟨k,hk,?_⟩
   dsimp only
   rw [hm, hs]
-  apply Nat.lt_of_le_of_lt (Nat.mul_le_mul_left C (Nat.pow_le_pow_left
-    (show 3*k + (7*k-2) + 1 ≤ 10*k+1 by omega) d))
+  have hsize : 3*k + (7*k-2) + 1 ≤ 10*k+1 := by
+    have hadd : 3*k + 7*k = 10*k := by
+      rw [Nat.mul_comm 3 k, Nat.mul_comm 7 k, ← Nat.mul_add, Nat.mul_comm k 10]
+    rw [← hadd]
+    exact Nat.succ_le_succ (Nat.add_le_add_left (Nat.sub_le _ _) _)
+  apply Nat.lt_of_le_of_lt (Nat.mul_le_mul_left C (Nat.pow_le_pow_left hsize d))
   apply Nat.lt_of_lt_of_le hbig
   apply Nat.le_trans _ (fuel_lower_bound k hp)
   rw [Nat.succ_mul]
-  omega
+  exact Nat.le.step (Nat.le_add_left _ _)
 
 end KemenyAudit

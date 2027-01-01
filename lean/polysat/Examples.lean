@@ -1,4 +1,5 @@
--- Appended by replay.py after the verified release body.
+import SFT.EchoContributions.PolySatElim
+
 -- These finite evaluations use the actual upstream definitions.
 namespace KemenyAudit
 open SFT.EchoContributions.ResidualClauseMerging SFT.EchoContributions.PolySatElim

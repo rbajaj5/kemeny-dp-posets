@@ -1,13 +1,15 @@
-"""Replay the 108 Zenodo names and the arbitrary-k Kemeny counterexample.
+"""Build PolySatElim with its original imports, then audit the Kemeny proof.
 
 Run with --download or provide --root and --receipt for offline use.
-The local compatibility module is compiled separately so Lean generates fresh
-private pattern matchers in the target module, as in the original compilation.
-This checks names and axiom lists, not byte identity or other receipt fields.
+The default run omits one unused theorem in ResidualClauseMerging and its
+import. --full builds all 541 modules untouched, requiring much more memory.
 """
 import argparse
 from collections import Counter
+from concurrent.futures import FIRST_COMPLETED, ThreadPoolExecutor, wait
+from graphlib import TopologicalSorter
 from hashlib import sha256
+from io import BytesIO
 import json
 import os
 from pathlib import Path
@@ -15,158 +17,263 @@ import re
 import shutil
 import subprocess
 import tempfile
-
+from urllib.error import URLError
 from urllib.request import urlopen
+from zipfile import ZipFile
 
+from recover import DEPOSIT, NAT_FILE, NAT_SHA256, TRACE_SHA256, fetch_trace, recover, verify
+
+HERE = Path(__file__).resolve().parent
+RECEIPT = "04_PolySatElim.receipt.json"
 RECEIPT_SHA256 = "3bbea731f7bf3a68ac7fca41675c7ce8a1ed1c10a72a423438785de807169eb9"
-MODULE = "SFT.EchoContributions.PolySatElim"
-PROOF_MODULES = ("Basis", "Input", "Pivot", "Cube", "Transitions", "Growth", "Counterexample")
-THEOREMS = (
-    "cut_zero", "pool_eq", "input_bounds", "run_block", "cut_eq_cube",
-    "cut_semantics", "fuel_lower_bound", "kemeny_counterexample", "no_polynomial_sweep_bound",
-)
-STANDARD_AXIOMS = {"propext", "Classical.choice", "Quot.sound"}
-HASHES = {
-    "InformationScience/EncodingMaps": "e6f973233ccdd04fe6a48849ac5985a89dad4d31e8f42b9c209b20d0edb4bff2",
-    "Mathematics/DiscreteObjects": "1b82bd93333ff9e73474101481c2630a781ee5833aaedabc4345a8a5ca8251be",
-    "EchoContributions/ResidualClauseMerging": "9c71540abe07ff6f9e0857329d8b328b4bfcaedff35f0dae5fbb956a4b011e93",
-    "EchoContributions/PolySatElim": "cb524d4b833befe268de64beddd4cf38b02944e16a67a49d07b83749d2d0f2ed",
-}
+MANIFEST_SHA256 = "1b8e36d906fadf87807256c3402c6884342eee03fccafefa3c0ed493cd9daf4f"
+ARCHIVE = "https://zenodo.org/api/records/25265019/files/SFT-2781-Lean-build-sources.zip/content"
+ARCHIVE_SHA256 = "072dc049376673ab61ddcee4d0109ca5c64e2da607844bef6fd305f8721d825c"
+COMMIT = "b3c5654184a15cd1985ed828943a3778516404e8"
+BASE = f"https://raw.githubusercontent.com/MettaMazza/SFT-v4-LEAN-VERIFIED/{COMMIT}/model/SFT"
+NAT = "EchoContributions/NatPrelude.lean"
+TARGET = "EchoContributions/PolySatElim.lean"
+NAT_OLEAN = "987f1fdd45f4d5434bb9f30e346c9ec7c4199ad64d7bde0b6732c9753b7cc5d5"
+PROOF_MODULES = ("Examples", "Basis", "Input", "Pivot", "Cube", "Transitions", "Growth", "Counterexample")
 
 
-def read(root, name):
-    path = root / (name + ".lean")
-    data = path.read_bytes()
-    if sha256(data).hexdigest() != HASHES[name]:
-        raise ValueError(f"SHA-256 mismatch for {path}")
-    return data.decode("utf-8")
+def manifest():
+    data = verify((HERE / "upstream.sha256").read_bytes(), MANIFEST_SHA256, "manifest")
+    return {path: digest for digest, path in (line.split() for line in data.decode().splitlines())}
 
 
-def extract(root, name, ranges, opening=""):
-    """Copy 1-based inclusive line ranges of the pinned declarations."""
-    lines = read(root, name).splitlines(keepends=True)
-    namespace = "SFT." + name.replace("/", ".")
-    parts = [f"namespace {namespace}\n", opening]
-    for first, last in ranges:
-        parts.append(f"-- {name}.lean lines {first}–{last}\n")
-        parts.append("".join(lines[first - 1:last]))
-    parts.append(f"end {namespace}\n")
-    return "\n".join(parts)
+def download(url, limit):
+    for attempt in range(3):
+        try:
+            with urlopen(url, timeout=180) as response:
+                return response.read(limit + 1)
+        except (TimeoutError, URLError):
+            if attempt == 2:
+                raise
 
 
-def compatibility_module(root):
-    return "\n".join([
-        extract(root, "InformationScience/EncodingMaps", [(6, 8)]),
-        extract(root, "Mathematics/DiscreteObjects", [(9, 11), (45, 46), (54, 69)]),
-        extract(root, "EchoContributions/ResidualClauseMerging",
-                [(12, 20), (138, 140), (151, 152), (173, 203), (267, 310), (473, 475)],
-                "open SFT.InformationScience.EncodingMaps SFT.Mathematics.DiscreteObjects\n"),
-        Path(__file__).with_name("NatCompatibility.lean").read_text(encoding="utf-8"),
-    ])
+def fetch_sources(root, pins):
+    """Use the 2781-source archive as a cache. Fetch only different files from GitHub."""
+    archive = verify(download(ARCHIVE, 44_792_909), ARCHIVE_SHA256, "SFT archive")
+    missing = []
+    with ZipFile(BytesIO(archive)) as z:
+        for name, digest in pins.items():
+            if name == NAT:
+                continue
+            try:
+                data = z.read("SFT/" + name)
+            except KeyError:
+                data = b""
+            if sha256(data).hexdigest() != digest:
+                missing.append(name)
+                continue
+            path = root / name
+            path.parent.mkdir(exist_ok=True, parents=True)
+            path.write_bytes(data)
+
+    def fetch_one(name):
+        path = root / name
+        path.parent.mkdir(exist_ok=True, parents=True)
+        path.write_bytes(verify(download(f"{BASE}/{name}", 2_000_000), pins[name], name))
+
+    with ThreadPoolExecutor(max_workers=5) as pool:
+        list(pool.map(fetch_one, missing))
 
 
-def check_counterexample(work, run):
-    """Compile from source, then inspect the public results from a fresh import."""
+def prepare(work, root, pins, full=False):
+    """Copy only verified source files, excluding any precompiled .oleans."""
+    graph = {}
+    for name, digest in pins.items():
+        source = NAT_FILE if name == NAT else root / name
+        data = verify(source.read_bytes(), digest, name)
+        path = "SFT/" + name
+        dest = work / path
+        dest.parent.mkdir(exist_ok=True, parents=True)
+        if not full and name == "EchoContributions/ResidualClauseMerging.lean":
+            # Only cplxDeclaredSize uses this unrelated eight-axis census.
+            # Leave line numbers intact and never edit the checkout itself.
+            lines = data.splitlines(keepends=True)
+            for i in (2, *range(3163, 3169)):
+                lines[i - 1] = b"\n"
+            data = b"".join(lines)
+        dest.write_bytes(data)
+        imports = re.findall(r"^\s*(?:(?:public|private)\s+)?import\s+(SFT\.[\w.]+)",
+                             data.decode("utf-8"), re.M)
+        graph[path] = [s.replace(".", "/") + ".lean" for s in imports]
+    needed = {}
+
+    def visit(module):
+        if module not in needed:
+            needed[module] = graph[module]
+            for parent in graph[module]:
+                visit(parent)
+
+    visit("SFT/" + TARGET)
+    if len(needed) != (541 if full else 183):
+        raise ValueError("Unexpected module closure")
+    return needed
+
+
+def build(graph, run, jobs):
+    """Compile modules in dependency order. A failed compiler invocation aborts the run."""
+    todo = TopologicalSorter(graph)
+    todo.prepare()
+    pending = {}
+    with ThreadPoolExecutor(max_workers=jobs) as pool:
+        while todo.is_active():
+            for name in todo.get_ready():
+                output = str(Path(name).with_suffix(".olean"))
+                pending[pool.submit(run, "-j1", "-o", output, name)] = name
+            done, _ = wait(pending, return_when=FIRST_COMPLETED)
+            for job in done:
+                job.result()
+                todo.done(pending.pop(job))
+
+
+def check_proof(work, run, names):
+    """Compile the proof, then inspect its declarations from a separate Lean module."""
+    shutil.copyfile(HERE / "Audit.lean", work / "Audit.lean")
     for name in PROOF_MODULES:
-        filename = name + ".lean"
-        shutil.copyfile(Path(__file__).with_name(filename), work / filename)
-        run("-DwarningAsError=true", "-o", name + ".olean", filename)
-    commands = ["import Counterexample", "open KemenyAudit"]
-    commands += ["#check " + name for name in THEOREMS[-2:]]
-    commands += ["#print axioms " + name for name in THEOREMS]
-    (work / "Audit.lean").write_text("\n".join(commands) + "\n", encoding="utf-8")
-    report = run("-DwarningAsError=true", "Audit.lean")
-    rows = re.findall(
-        r"^'KemenyAudit\.([\w]+)' (?:does not depend on any axioms|depends on axioms: \[([^\]]+)\])$",
-        report, re.M,
-    )
-    if [name for name, _ in rows] != list(THEOREMS):
-        raise RuntimeError("Missing or unexpected theorem reports\n" + report)
-    for name, axioms in rows:
-        extra = set(axioms.split(", ")) - STANDARD_AXIOMS if axioms else set()
-        if extra:
-            raise RuntimeError(f"Unexpected axioms in {name}: {sorted(extra)}")
-    print("\nArbitrary-k Kemeny proof passed. Theorem statements and dependencies")
-    print(report.strip())
+        src = name + ".lean"
+        shutil.copyfile(HERE / src, work / src)
+        output = run("-j1", "-DwarningAsError=true", "-o", name + ".olean", src)
+        if name == "Examples":
+            print("Both clause orders passed for k = 1 through 10. Chain-first (k, sweepFuel)")
+            print(output.strip().splitlines()[-1])
+
+    report = run("-j1", "-DwarningAsError=true", "Audit.lean")
+    verified = re.findall(r"^receipt (\S+)$", report, re.M)
+    if Counter(verified) != Counter(names):
+        raise RuntimeError("Lean's theorem names differ from the Zenodo receipt")
+    for theorem in ("two_edges", "kemeny_counterexample", "no_polynomial_sweep_bound"):
+        if f"'KemenyAudit.{theorem}' does not depend on any axioms" not in report.splitlines():
+            raise RuntimeError(f"Missing zero-axiom report for {theorem}")
+    if "Kemeny total  " not in report or "SFT.EchoContributions.NatPrelude  150 " not in report:
+        raise RuntimeError("Incomplete module audit")
+    print(f"PolySatElim matched all {len(verified)} receipt theorems with zero axioms.\n")
+    print("\n".join(line for line in report.splitlines() if not line.startswith("receipt ")))
 
 
-def check(root, receipt, lean):
-    data = receipt.read_bytes()
-    if sha256(data).hexdigest() != RECEIPT_SHA256:
-        raise ValueError("Expected the pinned Zenodo receipt")
-    names = json.loads(data)["theorems"]
-    if len(names) != 108 or len(set(names)) != 108:
-        raise ValueError("Unexpected theorem list")
+def compiler(lean, work):
     path = shutil.which(lean)
     if not path:
         raise FileNotFoundError(lean)
-    compiler = os.path.abspath(path)
-    # Keep private numeric name components out of Lean source. Lean resolves
-    # these local names and prints the complete internal names for comparison.
-    commands = ["#print axioms " + n.removeprefix(f"_private.{MODULE}.0.") for n in names]
-    body = read(root, "EchoContributions/PolySatElim").split("\n", 3)[3]
-    compatibility = compatibility_module(root)
-    with tempfile.TemporaryDirectory() as tmp:
-        work = Path(tmp)
-        env = dict(os.environ, LEAN_PATH=tmp)
+    executable = os.path.abspath(path)
+    env = dict(os.environ, LEAN_PATH=str(work.resolve()))
 
-        def run(*args):
-            result = subprocess.run(
-                [compiler, *args], cwd=work, env=env, stdout=subprocess.PIPE,
-                stderr=subprocess.STDOUT, encoding="utf-8", check=False,
-            )
-            if result.returncode:
-                raise RuntimeError(result.stdout)
-            return result.stdout
+    def run(*args):
+        result = subprocess.run(
+            [executable, *args], cwd=work, env=env, stdout=subprocess.PIPE,
+            stderr=subprocess.STDOUT, encoding="utf-8", check=False,
+        )
+        if result.returncode:
+            raise RuntimeError(f"Lean exited {result.returncode} on {args[-1]}\n{result.stdout}")
+        return result.stdout
 
-        version = run("--version")
-        if "version 4.35.0," not in version:
-            raise RuntimeError("Expected Lean 4.35.0, got " + version)
-        print(version.strip())
-        (work / "Compat.lean").write_text(compatibility, encoding="utf-8")
-        run("-o", "Compat.olean", "Compat.lean")
-        target = Path(*MODULE.split(".")).with_suffix(".lean")
-        (work / target).parent.mkdir(parents=True)
-        source = "import Compat\n" + body + "\n" + "\n".join(commands) + "\n"
-        source += Path(__file__).with_name("Examples.lean").read_text(encoding="utf-8")
-        (work / target).write_text(source, encoding="utf-8")
-        result = run("-o", str(target.with_suffix(".olean")), str(target))
-        reports = re.findall(r"^'([^'\n]+)' does not depend on any axioms$", result, re.M)
-        if Counter(reports) != Counter(names + ["KemenyAudit.two_edges"]):
-            raise RuntimeError("Unexpected axiom reports\n" + result)
-        print(f"Compatibility replay passed. All {len(names)} receipt names are axiom-free.")
-        print("Kemeny examples passed. The k=2 kernel check is axiom-free.")
-        print("Chain-first (k, sweepFuel) from Lean")
-        print(result.split("any axioms")[-1].strip())
-        check_counterexample(work, run)
+    version = run("--version")
+    if "version 4.35.0," not in version:
+        raise RuntimeError("Expected Lean 4.35.0, got " + version)
+    print(version.strip())
+    return run
 
 
-def download(directory):
-    """Fetch only the pinned public inputs. check() verifies bytes before compilation."""
-    commit = "b3c5654184a15cd1985ed828943a3778516404e8"
-    base = f"https://raw.githubusercontent.com/MettaMazza/SFT-v4-LEAN-VERIFIED/{commit}/model/SFT"
-    receipt = "04_PolySatElim.receipt.json"
-    files = {name + ".lean": f"{base}/{name}.lean" for name in HASHES}
-    files[receipt] = f"https://zenodo.org/records/25848114/files/{receipt}?download=1"
-    for name, url in files.items():
-        path = directory / name
-        path.parent.mkdir(parents=True, exist_ok=True)
-        with urlopen(url, timeout=60) as response:
-            path.write_bytes(response.read(1_000_000))
-    return directory / receipt
+def audit_build(work, run, receipt):
+    # Binary identity is a separate observation. It can vary with toolchain build or platform.
+    for name, expected in ((NAT, NAT_OLEAN), (TARGET, receipt["olean_sha256"])):
+        path = (work / "SFT" / name).with_suffix(".olean")
+        digest = sha256(path.read_bytes()).hexdigest()
+        print(path.name, digest, "matches receipt" if digest == expected else "DIFFERS from receipt")
+    check_proof(work, run, receipt["theorems"])
+
+
+def external_checks(work):
+    """Check just the three stated results and their transitive dependencies."""
+    roots = ("KemenyAudit.kemeny_counterexample", "KemenyAudit.no_polynomial_sweep_bound",
+             "KemenyAudit.cut_semantics")
+    env = dict(os.environ, LEAN_PATH=str(work.resolve()), RUST_MIN_STACK="268435456")
+    export = work / "kemeny.ndjson"
+    with export.open("wb") as out:
+        subprocess.run(["leanexport", "Counterexample", "--", *roots], cwd=work, env=env,
+                       stdout=out, check=True)
+    with export.open(encoding="utf-8") as records:
+        kinds = Counter(key for line in records if line.strip() for key in json.loads(line))
+    if kinds["axiom"] or kinds["thm"] < len(roots):
+        raise ValueError("Export contains axioms or lacks theorem declarations")
+    print("\nExternal checks of " + ", ".join(roots))
+    print("Export SHA-256", sha256(export.read_bytes()).hexdigest())
+    print(f'{kinds["def"]} definitions, {kinds["thm"]} theorems, '
+          f'{kinds["inductive"]} inductive groups, {kinds["axiom"]} axiom entries')
+    config = {
+        "export_file_path": export.name, "permitted_axioms": [], "num_threads": 1,
+        "unpermitted_axiom_hard_error": True, "nat_extension": True, "string_extension": True,
+        "pp_to_stdout": True, "print_success_message": True,
+    }
+    (work / "nanoda.json").write_text(json.dumps(config), encoding="utf-8")
+    for cmd in [
+        ["lean4lean", "--import", export.name],
+        ["leanchecker-paranoid", "--from-export", export.name],
+        ["con-leche", "--verified", export.name],
+        ["con-ron", "--verified", export.name],
+        ["nanoda_bin", "nanoda.json"],
+    ]:
+        result = subprocess.run(cmd, cwd=work, env=env, stdout=subprocess.PIPE,
+                                stderr=subprocess.STDOUT, encoding="utf-8")
+        if result.returncode:
+            raise RuntimeError(f"{cmd[0]} exited {result.returncode}\n{result.stdout}")
+        print(cmd[0], result.stdout.strip())
+
+
+def main(args):
+    pins = manifest()
+    with tempfile.TemporaryDirectory() as folder:
+        temp = Path(folder)
+        work = temp / "build"
+        work.mkdir()
+        run = compiler(args.lean, work)
+        if args.download:
+            root = temp / "sources"
+            data = download(DEPOSIT + RECEIPT + "?download=1", 100_000)
+            trace = fetch_trace()
+        else:
+            root = args.root
+            data = args.receipt.read_bytes()
+            trace = args.trace.read_bytes() if args.trace else None
+        receipt = json.loads(verify(data, RECEIPT_SHA256, RECEIPT))
+        if (len(receipt["theorems"]) != 108 or len(set(receipt["theorems"])) != 108
+                or receipt["source_sha256"] != pins[TARGET] or receipt["trace_sha256"] != TRACE_SHA256):
+            raise ValueError("Unexpected Zenodo receipt")
+        if trace is not None:
+            if recover(trace) != NAT_FILE.read_bytes():
+                raise ValueError("NatPrelude differs from the three archived copies")
+            print("NatPrelude.lean matches three source copies in the verified Zenodo trace.")
+        if args.download:
+            fetch_sources(root, pins)
+        graph = prepare(work, root, pins, args.full)
+        print("NatPrelude.lean", NAT_SHA256)
+        print(f"Verified SHA-256 for {len(pins)} sources. Building {len(graph)} modules.", flush=True)
+        if not args.full:
+            print("Focused replay omits ResidualClauseMerging.cplxDeclaredSize and its import.", flush=True)
+        build(graph, run, args.jobs)
+        audit_build(work, run, receipt)
+        if args.external:
+            external_checks(work)
 
 
 if __name__ == "__main__":
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--root", type=Path, help="pinned checkout's model/SFT directory")
-    parser.add_argument("--receipt", type=Path, help="Zenodo 04_PolySatElim.receipt.json")
+    parser.add_argument("--receipt", type=Path, help="Zenodo " + RECEIPT)
+    parser.add_argument("--trace", type=Path, help="also verify the original trace offline")
     parser.add_argument("--download", action="store_true", help="fetch pinned inputs into temporary storage")
     parser.add_argument("--lean", default="lean", help="Lean 4.35.0 executable")
+    parser.add_argument("--external", action="store_true", help="also run five export checkers on PATH")
+    parser.add_argument("--full", action="store_true", help="include the unrelated census and its dependencies")
+    parser.add_argument("--jobs", type=int, default=2, help="parallel upstream compiler processes")
     args = parser.parse_args()
-    if args.download and not (args.root or args.receipt):
-        with tempfile.TemporaryDirectory() as folder:
-            check(Path(folder), download(Path(folder)), args.lean)
-    elif not args.download and args.root and args.receipt:
-        check(args.root, args.receipt, args.lean)
-    else:
-        parser.error("use either --download or both --root and --receipt")
+    if args.jobs < 1:
+        parser.error("--jobs must be positive")
+    if args.download and (args.root or args.receipt or args.trace):
+        parser.error("choose --download or offline inputs")
+    if not args.download and not (args.root and args.receipt):
+        parser.error("supply --download or both --root and --receipt")
+    main(args)

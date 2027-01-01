@@ -1,4 +1,4 @@
-import SFT.EchoContributions.PolySatElim
+import Examples
 
 open SFT.EchoContributions.ResidualClauseMerging SFT.EchoContributions.PolySatElim
 namespace KemenyAudit
