@@ -1,4 +1,4 @@
-"""Check the axiom dependencies of all 108 names listed by Zenodo record 25848114.
+"""Replay the 108 Zenodo names and the arbitrary-k Kemeny counterexample.
 
 Run with --download or provide --root and --receipt for offline use.
 The local compatibility module is compiled separately so Lean generates fresh
@@ -20,6 +20,12 @@ from urllib.request import urlopen
 
 RECEIPT_SHA256 = "3bbea731f7bf3a68ac7fca41675c7ce8a1ed1c10a72a423438785de807169eb9"
 MODULE = "SFT.EchoContributions.PolySatElim"
+PROOF_MODULES = ("Basis", "Input", "Pivot", "Cube", "Transitions", "Growth", "Counterexample")
+THEOREMS = (
+    "cut_zero", "pool_eq", "input_bounds", "run_block", "cut_eq_cube",
+    "cut_semantics", "fuel_lower_bound", "kemeny_counterexample", "no_polynomial_sweep_bound",
+)
+STANDARD_AXIOMS = {"propext", "Classical.choice", "Quot.sound"}
 HASHES = {
     "InformationScience/EncodingMaps": "e6f973233ccdd04fe6a48849ac5985a89dad4d31e8f42b9c209b20d0edb4bff2",
     "Mathematics/DiscreteObjects": "1b82bd93333ff9e73474101481c2630a781ee5833aaedabc4345a8a5ca8251be",
@@ -57,6 +63,31 @@ def compatibility_module(root):
                 "open SFT.InformationScience.EncodingMaps SFT.Mathematics.DiscreteObjects\n"),
         Path(__file__).with_name("NatCompatibility.lean").read_text(encoding="utf-8"),
     ])
+
+
+def check_counterexample(work, run):
+    """Compile from source, then inspect the public results from a fresh import."""
+    for name in PROOF_MODULES:
+        filename = name + ".lean"
+        shutil.copyfile(Path(__file__).with_name(filename), work / filename)
+        run("-DwarningAsError=true", "-o", name + ".olean", filename)
+    commands = ["import Counterexample", "open KemenyAudit"]
+    commands += ["#check " + name for name in THEOREMS[-2:]]
+    commands += ["#print axioms " + name for name in THEOREMS]
+    (work / "Audit.lean").write_text("\n".join(commands) + "\n", encoding="utf-8")
+    report = run("-DwarningAsError=true", "Audit.lean")
+    rows = re.findall(
+        r"^'KemenyAudit\.([\w]+)' (?:does not depend on any axioms|depends on axioms: \[([^\]]+)\])$",
+        report, re.M,
+    )
+    if [name for name, _ in rows] != list(THEOREMS):
+        raise RuntimeError("Missing or unexpected theorem reports\n" + report)
+    for name, axioms in rows:
+        extra = set(axioms.split(", ")) - STANDARD_AXIOMS if axioms else set()
+        if extra:
+            raise RuntimeError(f"Unexpected axioms in {name}: {sorted(extra)}")
+    print("\nArbitrary-k Kemeny proof passed. Theorem statements and dependencies")
+    print(report.strip())
 
 
 def check(root, receipt, lean):
@@ -99,7 +130,7 @@ def check(root, receipt, lean):
         source = "import Compat\n" + body + "\n" + "\n".join(commands) + "\n"
         source += Path(__file__).with_name("Examples.lean").read_text(encoding="utf-8")
         (work / target).write_text(source, encoding="utf-8")
-        result = run(str(target))
+        result = run("-o", str(target.with_suffix(".olean")), str(target))
         reports = re.findall(r"^'([^'\n]+)' does not depend on any axioms$", result, re.M)
         if Counter(reports) != Counter(names + ["KemenyAudit.two_edges"]):
             raise RuntimeError("Unexpected axiom reports\n" + result)
@@ -107,6 +138,7 @@ def check(root, receipt, lean):
         print("Kemeny examples passed. The k=2 kernel check is axiom-free.")
         print("Chain-first (k, sweepFuel) from Lean")
         print(result.split("any axioms")[-1].strip())
+        check_counterexample(work, run)
 
 
 def download(directory):
