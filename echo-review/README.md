@@ -8,7 +8,7 @@ Unzip the download and open `Echo-Source-Atlas.html` in a browser. Choose **Auto
 
 **[How to read Echo’s progress log](Echo-Progress-Addendum.md)** · Two requests carried identical Lean code. Only the manuscript changed. See [all nine outcomes](progress-output.txt) or [run the check](Echo-Progress-Addendum.md#reproduce-the-check).
 
-**[Kemeny research task for Echo](Kemeny-S7-Task.md)** · Can adding one allowed ranking produce every odd minimum panel size from 3 through 59? The task includes a one-page brief and two runnable examples.
+**[Kemeny result for independent review](Kemeny-S7-Task.md)** · A panel of 57 ballots can win, yet 57 is never the smallest winning size under the seven-candidate rules. See [the argument](S7-Proof.md) and [replay all 5,032 cases](Kemeny-S7-Task.md#replay-the-checks).
 
 ## How Echo keeps a task going
 

@@ -1,0 +1,55 @@
+W = GFEDCAB GFEDBCA GFECDBA GFDECBA GEFDCBA FGEDCBA
+rotation quotas = [4, 6, 7, 7, 6, 4]
+eligible extra types = 5032
+n = 67 | B = 34 | s cost = 680 | minimum gap = 2 | rivals tested = 5039 | example rival = BCDEFGA
+n = 3 | B = 2 | s cost = 21 | minimum gap = 1 | rivals tested = 5039 | example rival = ABCDEGF
+PASS | 17 profiles x 5040 rankings | DP, swaps and expected values agree
+Both controls have 6 closest rivals. The reversal control ties all 5039.
+All six quota cuts yield a tie at 65 ballots and a loss at 63.
+PASS | 7 malformed profiles rejected
+PASS | 64 seeded panels x 5040 rankings | DP and swap costs agree
+PASS | 65 votes | strict adjacent margins, yet BCDEFGA ties at 660
+PASS | 57 votes | 576 vs 577 wins, lower certificate fails at z=3
+PASS | 14 corrupted rows plus duplicate and incomplete censuses rejected
+PASS | 20 doubles and 49 triples | all explicit profiles win
+PASS | 4963 larger agreement sets each contain a checked triple
+Nine exceptional types by rotation support
+12=GFEDACB 13=GFECDAB 14=GFDECAB 15=GEFDCAB 16=FGEDCAB 26=FGEDBCA 36=FGECDBA 46=FGDECBA 56=FEGDCBA
+PASS | 16 pairs outside a common endpoint star | each has B <= 28
+PASS | 65536 residual domains | {'59': 1280, '67': 2, 'at most 55': 26512, 'impossible': 37742}
+59-ballot domains by number of allowed non-targets {5: 29, 6: 153, 7: 331, 8: 383, 9: 258, 10: 102, 11: 22, 12: 2}
+PASS | regeneration agrees with the released CSV after normalizing line endings
+PASS | 29 summary rows match the complete census
+PASS | 5032 unique domains | DP costs, ties, lower bounds and reflection
+Lower certificate family counts {1: 2258, 2: 2774}
+n,domains
+3,6
+5,14
+7,34
+9,130
+11,327
+13,384
+15,533
+17,603
+19,555
+21,502
+23,422
+25,314
+27,262
+29,224
+31,184
+33,118
+35,113
+37,79
+39,40
+41,56
+43,32
+45,27
+47,19
+49,20
+51,4
+53,14
+55,7
+59,9
+Missing odd sizes from 3 through 59 [57]
+PASS | 5032 C++ witnesses verified and minima agree by extra ranking
